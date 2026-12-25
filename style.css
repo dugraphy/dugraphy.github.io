@@ -90,8 +90,8 @@ h3.sub small{font-size:.8rem;font-weight:400;color:var(--muted);margin-left:8px}
 
 /* 썸네일 */
 .thumbs{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-.thumb{display:flex;flex-direction:column;font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:0;overflow:hidden;transition:.2s}
-.thumb:hover{transform:translateY(-3px);border-color:var(--accent)}
+.thumb{display:flex;flex-direction:column;font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:0;overflow:hidden}
+.thumb:hover{border-color:var(--accent)}
 .thumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;background:var(--line)}
 .thumb .t-title{display:block;padding:12px 14px 2px;font-weight:600}
 .thumb .t-stats{display:block;margin-top:auto;padding:0 14px 14px;font-size:.78rem;color:var(--muted)}
@@ -124,8 +124,8 @@ dialog#modal::backdrop{background:rgba(0,0,0,.6)}
 /* 포스터 · 카드뉴스 */
 .dgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 .dgrid.sns{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-.dgrid button{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;background:var(--card);transition:.2s}
-.dgrid button:hover{transform:translateY(-3px);border-color:var(--accent)}
+.dgrid button{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;background:var(--card)}
+.dgrid button:hover{border-color:var(--accent)}
 .dgrid img{display:block;width:100%;height:auto;aspect-ratio:1/1.4;object-fit:cover}
 .dgrid.sns img{aspect-ratio:1/1}
 dialog#lightbox{width:min(1080px,96vw);height:fit-content;max-height:92vh;padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--fg);overflow:hidden}

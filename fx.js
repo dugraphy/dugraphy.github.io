@@ -63,7 +63,7 @@
   }
 
   // 5) 스크롤 등장 (순서대로 떠오름)
-  const sel = "section > h2, .sub, .about-text, .studio-stats li, .grid > .card, .thumbs .thumb, .dgrid button, .steps li, .chips > *, .skill-desc li, .timeline .row, .contact-list li, #viewer, #mail";
+  const sel = "section > h2, .sub, .about-text, .studio-stats li, .grid > .card, .steps li, .chips > *, .skill-desc li, .timeline .row, .contact-list li, #viewer, #mail";
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.add("in"); io.unobserve(e.target);
