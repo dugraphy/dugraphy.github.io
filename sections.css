@@ -139,11 +139,9 @@ section[id]{scroll-margin-top:64px}
 html,body{overscroll-behavior-y:none}
 
 /* 터치 기기: 히어로 고정(sticky)·스크롤 연동 해제 — 카톡 등 인앱 브라우저에서 주소창/하단바가 접히며 흔들리는 문제 방지 */
-@media (pointer:coarse){
-  section.hero.fx-hero-wrap{min-height:0;padding:0}
-  .hero-pin{position:relative;height:auto;justify-content:flex-start;padding:56px 0 20px}
-  .hero-cue{display:none}
-}
+html.inapp section.hero.fx-hero-wrap{min-height:0;padding:0}
+html.inapp .hero-pin{position:relative;height:auto;justify-content:flex-start;padding:56px 0 20px}
+html.inapp .hero-cue{display:none}
 
 /* 작업 카드/팝업의 페이지 바로가기 링크 */
 .thumb .t-links,.v-links{display:flex;flex-wrap:wrap;gap:6px 14px;padding:6px 0 4px}

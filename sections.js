@@ -10,6 +10,9 @@
   // 카톡·인스타 등 인앱 브라우저는 스크롤할 때 위아래 바가 접혔다 펴지며 innerHeight가 계속 변함
   // → 터치 기기에서는 가로 폭이 바뀔 때(회전)만 화면 높이를 갱신해 레이아웃이 흔들리지 않게 고정
   const coarse = matchMedia("(pointer:coarse)").matches;
+  // 카톡·인스타·네이버 등 인앱 브라우저는 스크롤 중 상·하단 바가 변해 고정(sticky) 연출이 흔들림 → 이 연출만 끔
+  const inapp = /KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\/|DaumApps|everytimeApp/i.test(navigator.userAgent);
+  if (inapp) document.documentElement.classList.add("inapp");
   let lastW = innerWidth;
   const setVH = () => { window.__vh = innerHeight; document.documentElement.style.setProperty("--hvh", innerHeight + "px"); };
   setVH();
@@ -127,7 +130,7 @@
   const trimGap = () => {
     const hero = $(".hero"), pin = $(".hero-pin"), cta = $(".hero .cta");
     if (!hero || !pin || !cta) return;
-    if (coarse) { hero.style.marginBottom = ""; return; }
+    if (inapp) { hero.style.marginBottom = ""; return; }
     hero.style.marginBottom = "0px";
     const gap = pin.offsetHeight - (cta.offsetTop + cta.offsetHeight);
     hero.style.marginBottom = -Math.max(0, gap - 8) + "px";

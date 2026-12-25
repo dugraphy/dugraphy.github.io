@@ -178,7 +178,7 @@
     if (hero) {
       // 반대 방향: 흩어지고 큰 상태에서 시작 → 스크롤할수록 모여서 제자리로
       const total = Math.max(1, hero.offsetHeight - vh());
-      const p = matchMedia("(pointer:coarse)").matches ? 1 : clamp(y / total);   // 터치 기기(인앱 브라우저 포함)는 고정·스크롤 연동 없이 완성된 상태로
+      const p = document.documentElement.classList.contains("inapp") ? 1 : clamp(y / total);   // 인앱 브라우저만 고정·스크롤 연동 없이 완성된 상태로
       const a1 = clamp(p / .6);                         // 글자가 모이는 정도
       const a2 = clamp((p - .5) / .5);                  // 나머지 문구가 나타나는 정도
       const eb = $(".eyebrow", pin), ld = $(".lead", pin), ct = $(".cta", pin);
