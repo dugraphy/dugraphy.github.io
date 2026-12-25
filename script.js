@@ -173,6 +173,8 @@ const MO_H = 844;    // 모바일 화면 세로 (iPhone 15 Pro 비율)
 
 // el 안에 "페이지 탭 + PC/모바일 전환 + iframe" 뷰어를 만든다 (모바일은 아이폰 15 Pro 3D 모델)
 function mountViewer(el, item, { lazy = true } = {}) {
+  const phoneOnly = matchMedia("(max-width:700px)").matches;
+  const pages = phoneOnly && item.pages.some(p => p.device !== "pc") ? item.pages.filter(p => p.device !== "pc") : item.pages;
   el.innerHTML = `
     <div class="v-bar">
       <div class="v-pages"></div>
@@ -200,7 +202,7 @@ function mountViewer(el, item, { lazy = true } = {}) {
   const tick = () => { const d = new Date(); clock.textContent = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
   tick(); const clockTimer = setInterval(tick, 10000);
 
-  let device = item.pages[0].device || (matchMedia("(max-width:700px)").matches ? "mo" : "pc"), cur = 0, loaded = false;
+  let device = pages[0].device || (phoneOnly ? "mo" : "pc"), cur = 0, loaded = false;
   let ctrl = null, ctrlState = "none", dead = false;   // ctrlState: none | loading | ready | failed
 
   hint.textContent = "화면에 손을 대면 폰이 멈추고 바로 조작할 수 있어요";
@@ -230,6 +232,7 @@ function mountViewer(el, item, { lazy = true } = {}) {
 
   function layout() {
     const inModal = !!stage.closest(".in-modal");
+    if (phoneOnly) device = "mo";
     stage.dataset.device = device;
     // 모바일은 실제 폰처럼 세로로 길게(메인 뷰어), PC는 16:9 비율
     const narrow = matchMedia("(max-width:700px)").matches;     // 폰 화면
@@ -254,7 +257,7 @@ function mountViewer(el, item, { lazy = true } = {}) {
   }
   function show(i, load = true) {
     cur = i;
-    const p = item.pages[i];
+    const p = pages[i];
     const was = device;
     if (p.device) device = p.device;
     [...pagesEl.children].forEach((b, k) => b.classList.toggle("on", k === i));
@@ -262,10 +265,10 @@ function mountViewer(el, item, { lazy = true } = {}) {
     layout();
     if (device === "mo" && was !== "mo" && ctrl) ctrl.enter();
   }
-  pagesEl.innerHTML = item.pages.map(p => `<button>${esc(p.label)}</button>`).join("");
-  if (item.pages.length < 2) pagesEl.style.display = "none";
+  pagesEl.innerHTML = pages.map(p => `<button>${esc(p.label)}</button>`).join("");
+  if (pages.length < 2) pagesEl.style.display = "none";
   // 페이지마다 PC/모바일이 정해진 작업(적응형)은 전환 버튼을 숨겨 중복을 없앤다
-  if (item.pages.every(p => p.device)) el.querySelector(".seg").style.display = "none";
+  if (phoneOnly || pages.every(p => p.device)) el.querySelector(".seg").style.display = "none";
   [...pagesEl.children].forEach((b, i) => b.onclick = () => show(i));
   segBtns.forEach(b => b.onclick = () => {
     const was = device; device = b.dataset.d; layout();
