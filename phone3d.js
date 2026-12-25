@@ -52,7 +52,7 @@ export async function create({ stage, host, dev }) {
   const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(2, 3, 4); scene.add(key);
 
   const FOV = 24;
-  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 50);
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 10, 20000);
   const flatScene = new THREE.Scene();
   const flatCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 5000);
   flatCam.position.z = 1000;
@@ -61,9 +61,12 @@ export async function create({ stage, host, dev }) {
   const model = root.clone(true);
   const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
   model.position.copy(center).negate();
-  const spin = new THREE.Group(); spin.add(model); spin.scale.setScalar(1 / size.y);
+  // 1 월드 단위 = 화면 1px 이 되도록 키운다(화면 가로 = 390). 아주 작은 숫자를 쓰면 iOS 사파리에서 CSS 3D 위치가 어긋난다.
+  const sSize0 = sbox.getSize(new THREE.Vector3());
+  const U = MO_W / sSize0.x;
+  const spin = new THREE.Group(); spin.add(model); spin.scale.setScalar(U);
   const pivot = new THREE.Group(); pivot.add(spin); scene.add(pivot);
-  const PH = 1, PW = size.x / size.y;
+  const PH = size.y * U, PW = size.x * U;
 
   // 화면(iframe) 위치 = 모델의 화면 메쉬 중심
   const sc = sbox.getCenter(new THREE.Vector3()).sub(center), ss = sbox.getSize(new THREE.Vector3());
@@ -133,6 +136,7 @@ export async function create({ stage, host, dev }) {
     layout({ device, w, h, s }) {
       W = Math.max(1, w); H = Math.max(1, h);
       mobile = device === "mo";
+      canvas.style.display = mobile ? "block" : "none";   // three.js가 inline display:block을 넣어서 CSS로는 못 숨긴다
       css.setSize(W, H); renderer.setSize(W, H, false);
       flatCam.left = -W / 2; flatCam.right = W / 2; flatCam.top = H / 2; flatCam.bottom = -H / 2; flatCam.updateProjectionMatrix();
       place(mobile, W, H, s);
