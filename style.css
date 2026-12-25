@@ -25,7 +25,8 @@ h2 small{font-size:.8rem;font-weight:400;color:var(--muted);margin-left:10px}
 .eyebrow{color:var(--accent);font-weight:700;letter-spacing:.15em;font-size:.8rem}
 h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.1;letter-spacing:-.04em;margin:.3em 0}
 h1 em{font-style:normal;color:var(--accent)}
-.lead{font-size:1.2rem;color:var(--muted);max-width:560px}
+.lead{font-size:1.2rem;color:var(--muted);max-width:none}
+@media(min-width:701px){.hero .lead{white-space:nowrap}}
 .cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
 .btn{display:inline-block;padding:12px 22px;border-radius:999px;border:1px solid var(--line);font-weight:600;transition:.2s}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
