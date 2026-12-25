@@ -135,15 +135,15 @@
       const big = innerWidth < 700 ? .3 : .55;
       h1.style.transform = `scale(${1 + (1 - p) * big})`;
       h1.style.letterSpacing = `${-.04 + (1 - p) * .07}em`;
-      const k = 1 - a1, mix = clamp((a1 - .75) / .25);      // mix: 자모 → 완성 글자로 바뀌는 정도
+      const conv = clamp(a1 / .85), k = Math.pow(1 - conv, 2), mix = clamp((a1 - .88) / .07);      // mix: 자모 → 완성 글자로 바뀌는 정도
       const scatter = (c, i, o) => {
         const dir = i % 2 ? 1 : -1;
         c.style.transform = k ? `translate3d(${dir * k * (24 + (i % 4) * 16)}px,${k * (70 + (i % 5) * 40) * (i % 3 ? 1 : -1)}px,0) rotate(${dir * k * 28}deg)` : "";
         c.style.opacity = o;
-        c.style.filter = k ? `blur(${k * 4}px)` : "";
+        c.style.filter = k > .02 ? `blur(${k * 3}px)` : "";
       };
-      $$(".ch", h1).forEach((c, i) => scatter(c, i, .3 + .7 * a1));
-      $$(".jm", h1).forEach((c, i) => scatter(c, i * 7 + 3, (.3 + .7 * a1) * (1 - mix)));
+      $$(".ch", h1).forEach((c, i) => scatter(c, i, .3 + .7 * conv));
+      $$(".jm", h1).forEach((c, i) => scatter(c, i * 7 + 3, (.35 + .65 * conv) * (1 - mix)));
       $$(".syl .real", h1).forEach(r => { r.style.opacity = mix; });
       pin.style.setProperty("--gs", 3.6 - p * 2.6);
       pin.style.setProperty("--go", 1 - p * .3);
