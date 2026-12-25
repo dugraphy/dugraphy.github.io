@@ -90,3 +90,22 @@
   #method > h2,#career > h2{grid-column:1;grid-row:1/span 12;position:sticky;top:100px;margin-bottom:0}
   #method > :not(h2),#career > :not(h2){grid-column:2;min-width:0}
 }
+
+/* SVG 티커: 코드로 그린 원형 일러스트 */
+.svg-ticker{overflow:hidden;width:100vw;margin:56px 0 24px calc(50% - 50vw)}
+.st-track{display:flex;gap:28px;width:max-content;will-change:transform}
+.svg-ticker svg{flex:none;width:clamp(150px,17vw,230px);height:auto;--f:var(--bg);--s:var(--fg)}
+.svg-ticker svg.inv{--f:var(--fg);--s:var(--bg)}
+.svg-ticker .bgc{fill:var(--f);stroke:var(--fg);stroke-width:1}
+.svg-ticker .art{fill:none;stroke:var(--s);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.svg-ticker .art .d{fill:var(--s);stroke:none}
+.svg-ticker .art .t{fill:var(--s);stroke:none;font-family:inherit}
+.svg-ticker .ring{transform-box:fill-box;transform-origin:center;animation:ringP 2.4s ease-out infinite}
+.svg-ticker .ring.r2{animation-delay:1.2s}
+@keyframes ringP{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.svg-ticker .draw{stroke-dasharray:260;animation:drawL 4s ease-in-out infinite}
+@keyframes drawL{0%{stroke-dashoffset:260}60%,100%{stroke-dashoffset:0}}
+.svg-ticker .pulse{animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.svg-ticker .ring,.svg-ticker .draw,.svg-ticker .pulse{animation:none}}
+@media(max-width:700px){.svg-ticker{margin-top:36px}.st-track{gap:18px}}
