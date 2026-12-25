@@ -317,3 +317,7 @@ section.hero.fx-hero-wrap{min-height:220vh;padding:0}
 /* 섹션 제목: 스크롤 연동이 아닌 등장 애니메이션 */
 section > h2.rv.in{animation:titleIn 1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes titleIn{from{opacity:0;clip-path:inset(0 100% 0 0);translate:-28px 0;letter-spacing:.06em}to{opacity:1;clip-path:inset(0 0 0 0);translate:0 0;letter-spacing:-.02em}}
+
+/* 히어로(반대 방향): 처음 등장 애니메이션 대신 스크롤이 상태를 결정 */
+h1.split .ch{animation:none;opacity:.12;translate:0 0;rotate:0deg;filter:none;will-change:transform,opacity,filter}
+.hero .eyebrow,.hero .lead,.hero .cta{animation:none}

@@ -110,21 +110,24 @@
     ticking = false;
     const y = scrollY;
     if (hero) {
+      // 반대 방향: 흩어지고 큰 상태에서 시작 → 스크롤할수록 모여서 제자리로
       const total = Math.max(1, hero.offsetHeight - vh());
-      const p = clamp(y / total);                       // 0 → 1 : 히어로 전체 진행도
-      const p1 = clamp(p / .45), p2 = clamp((p - .45) / .55);
+      const p = clamp(y / total);
+      const a1 = clamp(p / .6);                         // 글자가 모이는 정도
+      const a2 = clamp((p - .5) / .5);                  // 나머지 문구가 나타나는 정도
       const eb = $(".eyebrow", pin), ld = $(".lead", pin), ct = $(".cta", pin);
-      [eb, ld, ct].forEach((el, i) => { if (el) { el.style.opacity = 1 - clamp(p1 * 1.6 - i * .15); el.style.transform = `translate3d(0,${-p1 * (30 + i * 20)}px,0)`; } });
-      // 1단계: 제목이 커지며 글자 간격이 벌어짐 / 2단계: 글자가 흩어지며 사라짐
-      h1.style.transform = `scale(${1 + p1 * (innerWidth < 700 ? .28 : .5)})`;
-      h1.style.letterSpacing = `${-.04 + p1 * .06}em`;
+      [eb, ld, ct].forEach((el, i) => { if (el) { const q = clamp(a2 * 1.4 - i * .2); el.style.opacity = q; el.style.transform = `translate3d(0,${(1 - q) * 40}px,0)`; } });
+      const big = innerWidth < 700 ? .3 : .55;
+      h1.style.transform = `scale(${1 + (1 - p) * big})`;
+      h1.style.letterSpacing = `${-.04 + (1 - p) * .07}em`;
       $$(".ch", h1).forEach((c, i) => {
-        const dir = i % 2 ? 1 : -1;
-        c.style.transform = p2 ? `translate3d(${dir * p2 * (20 + (i % 4) * 14)}px,${-p2 * (60 + (i % 5) * 36)}px,0) rotate(${dir * p2 * 24}deg)` : "";
-        c.style.opacity = p2 ? 1 - p2 * 1.6 : "";
+        const dir = i % 2 ? 1 : -1, k = 1 - a1;
+        c.style.transform = k ? `translate3d(${dir * k * (24 + (i % 4) * 16)}px,${k * (70 + (i % 5) * 40) * (i % 3 ? 1 : -1)}px,0) rotate(${dir * k * 28}deg)` : "";
+        c.style.opacity = .3 + .7 * a1;
+        c.style.filter = k ? `blur(${k * 4}px)` : "";
       });
-      pin.style.setProperty("--gs", 1 + p * 2.6);
-      pin.style.setProperty("--go", .7 + p * .3);
+      pin.style.setProperty("--gs", 3.6 - p * 2.6);
+      pin.style.setProperty("--go", 1 - p * .3);
       if (cue) cue.style.opacity = 1 - clamp(p * 6);
     }
     if (marq) {
