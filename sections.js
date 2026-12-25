@@ -115,6 +115,10 @@
   setTimeout(place, 0);
 
   const ide = $(".ide", tk), pre = $(".ide-code", tk), run = $(".ide-run", tk);
+  // 폰(700px 이하)에서는 브라우저 바 없이 모바일 화면만, PC는 사파리 창 + PC 화면
+  const mq = matchMedia("(max-width:700px)"), shot = $(".ide-out img", tk);
+  const pickShot = () => { shot.src = mq.matches ? "img/dg/tireon-hero-m.jpg" : "img/dg/tireon-hero.jpg"; };
+  pickShot(); mq.addEventListener("change", pickShot);
   const tabEls = $$(".ide-tabs span", tk);
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   // 한 번에 토큰을 나눠 색을 입힘 (태그/선택자/키워드는 굵게, 문자열·주석은 회색)
