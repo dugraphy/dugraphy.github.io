@@ -232,13 +232,15 @@ function mountViewer(el, item, { lazy = true } = {}) {
     const inModal = !!stage.closest(".in-modal");
     stage.dataset.device = device;
     // 모바일은 실제 폰처럼 세로로 길게(메인 뷰어), PC는 16:9 비율
-    if (!inModal) stage.style.height = device === "mo" ? `${Math.round(Math.min(MO_H + 90, innerHeight * 0.88))}px` : "";
+    const narrow = matchMedia("(max-width:700px)").matches;     // 폰 화면
+    if (!inModal) stage.style.height = (device === "mo" || narrow) ? `${Math.round(Math.min(MO_H + 90, innerHeight * 0.88))}px` : "";
     const w = stage.clientWidth, h = stage.clientHeight;
     if (device === "pc") {
-      const s = w / PC_W;
-      // 메인 뷰어는 1920x1080 고정, 팝업은 창 높이에 맞춤
-      const ph = inModal ? h / s : PC_W * 9 / 16;
-      dev.style.width = PC_W + "px"; dev.style.height = ph + "px";
+      // 폰에서는 1280px 데스크톱 화면을 세로로 길게(모바일 폰 목업과 같은 높이) 보여준다. 그 외에는 1920x1080 고정, 팝업은 창 높이에 맞춤
+      const pcw = narrow && !inModal ? 1280 : PC_W;
+      const s = w / pcw;
+      const ph = inModal || narrow ? h / s : PC_W * 9 / 16;
+      dev.style.width = pcw + "px"; dev.style.height = ph + "px";
       if (ctrl) ctrl.layout({ device, w, h, s }); else dev.style.transform = `scale(${s})`;
     } else {
       dev.style.width = MO_W + "px"; dev.style.height = MO_H + "px";
