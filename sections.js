@@ -110,7 +110,7 @@
         <span class="sf-nav"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
         <a class="sf-url" href="https://tireon.co.kr/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>tireon.co.kr</a>
         <span class="sf-tools"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M6 12v7h12v-7"/></svg><svg viewBox="0 0 24 24"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M10 18h7a2 2 0 002-2V9"/></svg></span></div>
-      <img src="img/dg/tireon-hero.jpg" alt="타이어 온 메인 화면"></div></div>`;
+      <picture><source media="(max-width:700px)" srcset="img/dg/tireon-hero-m.jpg"><img src="img/dg/tireon-hero.jpg" alt="타이어 온 메인 화면"></picture></div></div>`;
   const place = () => { const m = $(".fx-marquee"), ab = $("#about"); if (m) m.after(tk); else if (ab) ab.before(tk); };
   setTimeout(place, 0);
 
