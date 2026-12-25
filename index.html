@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio 2027</title>
+  <meta name="description" content="2027 포트폴리오">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#top" id="logo">Portfolio<span>.27</span></a>
+    <nav>
+      <a href="#about">소개</a>
+      <a href="#works">작업</a>
+      <a href="#design">디자인</a>
+      <a href="#method">작업 방식</a>
+      <a href="#skills">기술</a>
+      <a href="#career">경력</a>
+      <a href="#contact">연락</a>
+      <button id="theme" aria-label="테마 전환">◐</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">2027 PORTFOLIO</p>
+      <h1 id="hero-title">안녕하세요,<br><em>이름</em>입니다.</h1>
+      <p class="lead" id="hero-sub"></p>
+      <div class="cta">
+        <a class="btn primary" href="#works">작업 보기</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>소개</h2>
+      <p id="about-text" class="about-text"></p>
+      <ul class="studio-stats" id="studio-stats"></ul>
+    </section>
+
+    <section id="works">
+      <h2>주요 작업 <small>웹 디자인 · 퍼블리싱 — 카드를 누르면 위 화면에서 바로 볼 수 있어요</small></h2>
+      <div class="viewer" id="viewer"></div>
+
+      <div class="v-tabs flat" id="case-filter"></div>
+      <div class="grid thumbs" id="case-grid"></div>
+
+      <h3 class="sub">행사 · 상세페이지 레퍼런스 <small>티몬 · 아이디어스</small></h3>
+      <div class="grid thumbs" id="ref-grid"></div>
+    </section>
+
+    <section id="design">
+      <h2>포스터 · 카드뉴스 <small>디자인 작업 (2022 ~ 2024) — 카드를 누르면 크게 볼 수 있어요</small></h2>
+      <div class="v-tabs flat" id="design-tabs"></div>
+      <div class="dgrid" id="design-grid"></div>
+    </section>
+
+    <section id="method">
+      <h2>작업 방식 <small>기획부터 유지보수까지 한 사람이 책임집니다</small></h2>
+      <div class="grid" id="studio-services"></div>
+
+      <h3 class="sub">진행 과정 <small>상담부터 유지보수까지 6단계</small></h3>
+      <ol class="steps" id="studio-process"></ol>
+    </section>
+
+    <section id="skills">
+      <h2>기술 스택</h2>
+      <div class="chips" id="skill-list"></div>
+      <ul class="skill-desc" id="skill-desc"></ul>
+    </section>
+
+    <section id="career">
+      <h2>경력 · 학력</h2>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section id="contact">
+      <h2>연락</h2>
+      <p id="contact-text"></p>
+      <ul class="contact-list" id="contact-list"></ul>
+      <a class="btn primary" id="mail" href="#">이메일 보내기</a>
+    </section>
+  </main>
+
+  <footer>© 2027 <span id="foot-name"></span>. All rights reserved.</footer>
+  <dialog id="modal">
+    <div class="m-head"><strong id="m-title"></strong><button id="m-close" aria-label="닫기">✕</button></div>
+    <div class="viewer in-modal" id="m-viewer"></div>
+  </dialog>
+  <dialog id="lightbox">
+    <div class="m-head"><strong id="lb-title"></strong>
+      <span class="lb-nav"><button id="lb-prev" aria-label="이전">‹</button><button id="lb-next" aria-label="다음">›</button><button id="lb-close" aria-label="닫기">✕</button></span>
+    </div>
+    <div class="lb-body" id="lb-body"></div>
+  </dialog>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script src="script.js"></script>
+  <script type="module" src="phone3d.js" onerror="window.Phone3DFailed=true;dispatchEvent(new Event('phone3d-fail'))"></script>
+</body>
+</html>

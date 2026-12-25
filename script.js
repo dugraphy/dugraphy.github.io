@@ -1,0 +1,399 @@
+// ============ 여기만 수정하세요 ============
+const CONFIG = {
+  name: "이동욱",
+  tagline: "웹 디자이너 · 퍼블리셔 — 홈페이지 제작 스튜디오 디유그래픽을 운영합니다.",
+  about: "먼저(First), 정확한(Right), 임팩트(Impact) 있게 웹사이트를 만듭니다. 병원 컨설팅 회사에서 웹 디자인과 퍼블리싱 경력을 쌓았고, 지금은 부산에서 홈페이지 제작 스튜디오 '디유그래픽'을 직접 운영하며 기획, 디자인, 개발, 검색 노출(SEO), 유지보수까지 한 사람이 처음부터 끝까지 책임집니다. 쇼핑몰, 병원, 숙박, 브랜딩 홈페이지를 만들고 오픈 이후에도 함께합니다.",
+
+  // 디유그래픽 실적 (dugraphic.com 기준)
+  stats: [
+    ["66+", "제작 웹사이트", "2026년 11월 기준"],
+    ["640+", "연간 유지보수 처리", "연간 처리 건수"],
+    ["85/100", "평균 SEO 점수", "PageSpeed Insights 기준"],
+    ["2.7s", "평균 페이지 속도", "PageSpeed Insights 기준"],
+    ["±30분", "평균 응답 시간", "영업시간 기준"],
+    ["95%", "크로스브라우징 호환", "PC 크롬·웨일·엣지 / 모바일 사파리·크롬"]
+  ],
+
+  // 주요 작업 — cat: commerce / clinic / lodging / branding
+  // pages: 페이지 탭 (device: "pc" 또는 "mo"로 고정하면 PC/모바일 전환 버튼 대신 탭으로 구분)
+  // type·period·share는 선택 항목
+  works: [
+    { title: "지유네피부과의원", cat: "clinic", img: "img/dg/jiune.jpg", type: "반응형 홈페이지 (26p)", period: "2023.06 ~ 2023.11 · 이후 유지보수", share: "기여도 100%",
+      tags: ["Photoshop", "HTML5", "CSS3", "JavaScript", "jQuery", "SEO"],
+      pages: [{ label: "메인", url: "https://dugraphy.github.io/jiune/main.html" }] },
+    { title: "로아르피부과의원", cat: "clinic", img: "img/dg/loar.jpg", type: "반응형 서브페이지 (3p)", period: "2024.08 ~ 2024.11 · 이후 유지보수", share: "기여도 100%",
+      tags: ["Photoshop", "HTML5", "CSS3", "JavaScript", "jQuery", "SEO"],
+      pages: [
+        { label: "울쎄라", url: "https://dugraphy.github.io/loar/ulthera.html" },
+        { label: "써마지", url: "https://dugraphy.github.io/loar/thermage.html" },
+        { label: "울써마지", url: "https://dugraphy.github.io/loar/ulthermage.html" }] },
+    { title: "온지프롤로의원", cat: "clinic", img: "img/dg/onzy.jpg", type: "반응형 랜딩페이지 (1p)", period: "2023.10 ~ 2024.01 · 이후 유지보수", share: "기여도 100%",
+      tags: ["Photoshop", "HTML5", "CSS3", "JavaScript", "jQuery", "SEO"],
+      pages: [{ label: "랜딩", url: "https://dugraphy.github.io/onzy/main.html" }] },
+    { title: "에스클래스성형외과의원", cat: "clinic", img: "img/sclass.jpg", type: "적응형 메인페이지 (PC, MO)", period: "2024.11 ~ 2024.12 · 이후 유지보수", share: "기여도 70%",
+      tags: ["HTML5", "CSS3", "JavaScript", "jQuery"],
+      pages: [
+        { label: "PC", url: "https://dugraphy.github.io/sclass/pc-index.html", device: "pc" },
+        { label: "모바일", url: "https://dugraphy.github.io/sclass/mo-index.html", device: "mo" }] },
+    { title: "리턴항노화센터", cat: "clinic", img: "img/dg/return.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+      pages: [{ label: "사이트", url: "https://aqua247201066982.imweb.me/" }] },
+    { title: "칠링세레머니클럽", cat: "commerce", img: "img/dg/chilling.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+      pages: [{ label: "사이트", url: "https://chillingceremony.club/" }] },
+    { title: "비브릭", cat: "commerce", img: "img/dg/bebrick.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+      pages: [{ label: "사이트", url: "https://bebrick.kr/" }] },
+    { title: "메종드파팡", cat: "commerce", img: "img/dg/maison.jpg", tags: ["HTML5", "CSS", "JavaScript", "Photoshop"],
+      pages: [{ label: "사이트", url: "https://maisondeparfum.co.kr/" }] },
+    { title: "리맵", cat: "commerce", img: "img/dg/remap.jpg", tags: ["상세이미지", "상품등록", "HTML5", "CSS", "JavaScript", "Photoshop"],
+      pages: [{ label: "사이트", url: "https://remap.kr/" }] },
+    { title: "타이어 온", cat: "commerce", img: "img/dg/tireon.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+      pages: [{ label: "사이트", url: "https://tireon.co.kr/" }] },
+    { title: "시네마스테이", cat: "lodging", img: "img/dg/cinemastay.jpg", tags: ["HTML5", "CSS", "JavaScript", "Photoshop"],
+      pages: [{ label: "사이트", url: "https://aqua2472010612054.imweb.me/" }] },
+    { title: "게스트하우스 디어문", cat: "lodging", img: "img/dg/dearmoon.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+      pages: [{ label: "사이트", url: "https://dearmoonhostel.com/" }] },
+    { title: "소중한마케팅", cat: "branding", img: "img/dg/sojung.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+      pages: [{ label: "사이트", url: "https://sojunghan.company/" }] },
+    { title: "온리그래퍼", cat: "branding", img: "img/dg/onlygrapher.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+      pages: [{ label: "사이트", url: "https://onlygrapher.co.kr/" }] }
+  ],
+
+  // 행사·상세페이지 레퍼런스 (카드를 누르면 팝업)
+  refs: [
+    { title: "티몬 (블랙딜)", img: "img/reference01.jpg", stats: "기여도 100% · 판매량 3,510 · 리뷰 1,483", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/200819.html" }] },
+    { title: "티몬 (필수특가)", img: "img/reference02.jpg", stats: "기여도 100% · 판매량 7,664 · 리뷰 2,782", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/200825.html" }] },
+    { title: "티몬 (필수특가)", img: "img/reference03.jpg", stats: "기여도 100% · 판매량 1,384 · 리뷰 534", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/201019.html" }] },
+    { title: "티몬 (블랙딜)", img: "img/reference04.jpg", stats: "기여도 100% · 판매량 1,476 · 리뷰 534", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/201111.html" }] },
+    { title: "티몬 (블랙딜)", img: "img/reference05.jpg", stats: "기여도 100% · 판매량 2,599 · 리뷰 1,040", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/210119.html" }] },
+    { title: "티몬 (블랙딜)", img: "img/reference06.jpg", stats: "기여도 100% · 판매량 872 · 리뷰 280", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/210316.html" }] },
+    { title: "티몬 (블랙딜)", img: "img/reference07.jpg", stats: "기여도 100% · 판매량 2,009 · 리뷰 896", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/200414.html" }] },
+    { title: "아이디어스 (작가)", img: "img/reference08.jpg", stats: "기여도 60% · 작품 찜 2.8만 · 팔로워 3.3천", pages: [{ label: "작가페이지", url: "https://dugraphy.github.io/reference/idus.html" }] }
+  ],
+
+  // 웹 리디자인 — 지금은 화면에 표시하지 않음 (다시 넣으려면 index.html에 #redesign-grid 영역을 만들고 thumbs("#redesign-grid", CONFIG.redesign)를 호출)
+  redesign: [
+    { title: "한국예술종합학교", img: "img/karts.jpg", pages: [{ label: "메인", url: "https://dugraphy.github.io/karts/index.html" }, { label: "스타일가이드", url: "https://dugraphy.github.io/karts/styleguied.html" }] },
+    { title: "데코뷰", img: "img/decoview.jpg", pages: [{ label: "메인", url: "https://dugraphy.github.io/decoview/index.html" }, { label: "스타일가이드", url: "https://dugraphy.github.io/decoview/styleguied.html" }] },
+    { title: "야놀자", img: "img/yanolja.jpg", pages: [{ label: "메인", url: "https://dugraphy.github.io/yanolja/index.html" }, { label: "스타일가이드", url: "https://dugraphy.github.io/yanolja/styleguied.html" }] },
+    { title: "CJ 제일제당", img: "img/cjchiljedang.jpg", pages: [{ label: "메인", url: "https://dugraphy.github.io/cjchiljedang/index.html" }, { label: "스타일가이드", url: "https://dugraphy.github.io/cjchiljedang/styleguied.html" }] }
+  ],
+
+  // 포스터·카드뉴스: 작은 썸네일은 img/design, 크게 볼 때는 기존 포트폴리오 저장소의 원본을 사용
+  designBase: "https://dugraphy.github.io/2025_pf/img/",
+  posterCount: 30,
+  snsCount: 14,
+
+  // 작업 방식 (디유그래픽)
+  services: [
+    ["COMMERCE", "쇼핑몰 제작", "구매까지 자연스럽게 이어지는 구조와 디자인. 상품 등록·상세페이지·SEO까지."],
+    ["CLINIC", "병원 홈페이지 제작", "진료 과목별 의료 지식과 의료법 이해를 바탕으로 제작. 의료진·진료과목 페이지, 팝업·포스터까지."],
+    ["BRANDING", "브랜딩 홈페이지 제작", "브랜드 정체성이 그대로 느껴지는 회사소개·서비스 페이지 구성."]
+  ],
+  process: [
+    ["상담", "비즈니스 목표·타겟·예산·일정 파악"],
+    ["기획", "메뉴 구성, 페이지 구조, 방문자 동선 설계"],
+    ["디자인", "브랜드 아이덴티티를 반영한 UI 시안 제작·수정"],
+    ["개발", "PC·모바일 반응형 구현, 기능 개발, 속도 개선"],
+    ["세팅", "도메인·호스팅·SSL, 검색엔진(SEO) 최적화, QC"],
+    ["유지보수", "콘텐츠 수정, 기능 추가, 오류 대응"]
+  ],
+
+  skills: ["Web Design", "Adobe Photoshop", "Adobe Illustrator", "Adobe Lightroom", "HTML5", "CSS3", "JavaScript", "jQuery", "반응형 웹", "SEO"],
+  skillDesc: [
+    ["HTML", "레이아웃 구성 및 위치 선정"],
+    ["CSS", "웹사이트 내 수정 및 디자인 구현"],
+    ["JavaScript", "동작, 슬라이드쇼 등 다양한 인터랙션 구현"],
+    ["Photoshop", "이미지 보정 및 누끼 작업"],
+    ["Illustrator", "브랜드 로고, 기업 IR/PR, 브로슈어 제작"],
+    ["Lightroom", "사진 촬영 및 이미지 보정"]
+  ],
+  career: [
+    ["운영 중", "디유그래픽(DUgraphic) 홈페이지 제작 스튜디오 · 부산"],
+    ["2022.02 ~ 2024.12", "병원컨설팅 컨펌 디자인팀 사원 ~ 대리"],
+    ["2019.02 ~ 2021.07", "주식회사 동심컴퍼니 디자인팀 사원 ~ 주임"],
+    ["수료", "그린컴퓨터아카데미 반응형 웹디자인(UIUX) & 웹퍼블리셔 과정"],
+    ["졸업", "동의과학대학교 산업디자인과 (3.8 / 4.5)"],
+    ["자격증", "컴퓨터그래픽스운용기능사 (2011.07)"]
+  ],
+
+  email: "aqua2470@naver.com",
+  phone: "010-5874-9316",
+  kakao: "@aplus2470",
+  contactText: "웹사이트 제작 문의, 협업 제안 모두 환영합니다. 편한 방법으로 연락주세요."
+};
+// ===========================================
+
+const CAT = { commerce: "COMMERCE", clinic: "CLINIC", lodging: "LODGING", branding: "BRANDING" };
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// 테마
+const root = document.documentElement;
+const saved = localStorage.getItem("theme") ||
+  (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+root.dataset.theme = saved;
+$("#theme").onclick = () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("theme", root.dataset.theme);
+};
+
+// 정적 텍스트
+function setName(name) {
+  $("#hero-title").innerHTML = `안녕하세요,<br><em>${esc(name)}</em>입니다.`;
+  $("#foot-name").textContent = name;
+  document.title = `${name} | Portfolio 2027`;
+}
+setName(CONFIG.name);
+$("#hero-sub").textContent = CONFIG.tagline;
+$("#about-text").textContent = CONFIG.about;
+$("#contact-text").textContent = CONFIG.contactText;
+$("#mail").href = "mailto:" + CONFIG.email;
+$("#contact-list").innerHTML = [
+  ["전화", CONFIG.phone, "tel:" + CONFIG.phone.replace(/-/g, "")],
+  ["이메일", CONFIG.email, "mailto:" + CONFIG.email],
+  ["카카오톡", CONFIG.kakao, ""],
+  ["인스타그램", "@dugraphic", "https://www.instagram.com/dugraphic/"],
+  ["디유그래픽", "dugraphic.com", "https://dugraphic.com/"]
+].map(([k, v, h]) => `<li><span>${esc(k)}</span>${h ? `<a href="${esc(h)}">${esc(v)}</a>` : esc(v)}</li>`).join("");
+$("#skill-list").innerHTML = CONFIG.skills.map(s => `<span>${esc(s)}</span>`).join("");
+$("#skill-desc").innerHTML = CONFIG.skillDesc.map(([k, v]) => `<li><b>${esc(k)}</b>${esc(v)}</li>`).join("");
+$("#timeline").innerHTML = CONFIG.career.map(([w, t]) =>
+  `<div class="row"><div class="when">${esc(w)}</div><div class="what">${esc(t)}</div></div>`).join("");
+$("#studio-stats").innerHTML = CONFIG.stats.map(([n, l, s]) =>
+  `<li><b>${esc(n)}</b><span>${esc(l)}</span><small>${esc(s)}</small></li>`).join("");
+$("#studio-services").innerHTML = CONFIG.services.map(([k, t, d]) =>
+  `<div class="card"><span class="period">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
+$("#studio-process").innerHTML = CONFIG.process.map(([t, d], i) =>
+  `<li><i>${String(i + 1).padStart(2, "0")}</i><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join("");
+
+// ---------- 작업 뷰어 (페이지 안에서 바로 보기) ----------
+const PC_W = 1920;   // PC 화면 해상도 1920 x 1080 (뷰어 비율 16:9)
+const MO_W = 390;    // 모바일 화면 가로폭
+const MO_H = 844;    // 모바일 화면 세로 (iPhone 15 Pro 비율)
+
+// el 안에 "페이지 탭 + PC/모바일 전환 + iframe" 뷰어를 만든다 (모바일은 아이폰 15 Pro 3D 모델)
+function mountViewer(el, item, { lazy = true } = {}) {
+  el.innerHTML = `
+    <div class="v-bar">
+      <div class="v-pages"></div>
+      <div class="seg"><button data-d="pc">PC</button><button data-d="mo">모바일</button></div>
+    </div>
+    <div class="stage">
+      <div class="floor"></div>
+      <div class="css-host"><div class="device">
+        <div class="sbar"><span class="clock"></span><span class="sicons">
+          <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+          <svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 2.3c2.3 0 4.4.9 6 2.4l1-1.1A10.4 10.4 0 0 0 8.5.8C5.8.8 3.3 1.8 1.5 3.6l1 1.1a8.8 8.8 0 0 1 6-2.4zm0 3.4c1.4 0 2.700.5 3.700 1.400l1-1.100a7.200 7.200 0 0 0-9.500 0l1 1.100c1-.9 2.300-1.400 3.800-1.400zm0 3.300c-.7 0-1.300.3-1.800.7L8.500 11.700l1.800-2c-.5-.4-1.100-.7-1.800-.7z"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.500" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2"/><path d="M25 4.500v4c.8-.3 1.500-1.100 1.500-2s-.7-1.700-1.500-2z" opacity=".45"/></svg>
+        </span></div>
+        <iframe title="${esc(item.title)}" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+        <div class="home-ind"><i></i></div>
+      </div></div>
+      <p class="hint"></p>
+      <p class="loading3d">3D 폰 불러오는 중…</p>
+    </div>`;
+  const stage = el.querySelector(".stage"), host = el.querySelector(".css-host"), dev = el.querySelector(".device");
+  const frame = el.querySelector("iframe"), hint = el.querySelector(".hint");
+  const pagesEl = el.querySelector(".v-pages"), segBtns = [...el.querySelectorAll(".seg button")];
+
+  const clock = el.querySelector(".clock");
+  const tick = () => { const d = new Date(); clock.textContent = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+  tick(); const clockTimer = setInterval(tick, 10000);
+
+  let device = item.pages[0].device || "pc", cur = 0, loaded = false;
+  let ctrl = null, ctrlState = "none", dead = false;   // ctrlState: none | loading | ready | failed
+
+  hint.textContent = "화면에 손을 대면 폰이 멈추고 바로 조작할 수 있어요 · 떼면 다시 움직여요";
+
+  function ensure3D() {
+    if (ctrlState !== "none" || dead) return;
+    ctrlState = "loading"; stage.classList.add("is-loading");
+    const start = () => {
+      window.Phone3D.create({ stage, host, dev }).then(c => {
+        if (dead) { c.dispose(); return; }
+        ctrl = c; ctrlState = "ready";
+        stage.classList.remove("is-loading"); stage.classList.add("three");
+        layout(); if (device === "mo") ctrl.enter();
+      }).catch(err => fail(err));
+    };
+    const fail = err => {
+      console.warn("3D 폰을 불러오지 못해 평면 폰으로 보여줍니다:", err);
+      ctrlState = "failed"; stage.classList.remove("is-loading"); stage.classList.add("flat-phone"); layout();
+    };
+    if (window.Phone3D) start();
+    else if (window.Phone3DFailed) fail(new Error("module load failed"));
+    else {
+      addEventListener("phone3d-ready", start, { once: true });
+      addEventListener("phone3d-fail", () => fail(new Error("module load failed")), { once: true });
+    }
+  }
+
+  function layout() {
+    const inModal = !!stage.closest(".in-modal");
+    stage.dataset.device = device;
+    // 모바일은 실제 폰처럼 세로로 길게(메인 뷰어), PC는 16:9 비율
+    if (!inModal) stage.style.height = device === "mo" ? `${Math.round(Math.min(MO_H + 90, innerHeight * 0.88))}px` : "";
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (device === "pc") {
+      const s = w / PC_W;
+      // 메인 뷰어는 1920x1080 고정, 팝업은 창 높이에 맞춤
+      const ph = inModal ? h / s : PC_W * 9 / 16;
+      dev.style.width = PC_W + "px"; dev.style.height = ph + "px";
+      if (ctrl) ctrl.layout({ device, w, h, s }); else dev.style.transform = `scale(${s})`;
+    } else {
+      dev.style.width = MO_W + "px"; dev.style.height = MO_H + "px";
+      if (ctrl) ctrl.layout({ device, w, h, s: 1 });
+      else if (ctrlState === "failed") {            // 3D를 못 불러왔을 때: 정면 폰 틀
+        const s = Math.min(1, (w - 60) / (MO_W + 20), (h - 40) / (MO_H + 20));
+        dev.style.transform = `translate(-50%,-50%) scale(${s})`;
+      } else ensure3D();
+    }
+    segBtns.forEach(b => b.classList.toggle("on", b.dataset.d === device));
+  }
+  function show(i, load = true) {
+    cur = i;
+    const p = item.pages[i];
+    const was = device;
+    if (p.device) device = p.device;
+    [...pagesEl.children].forEach((b, k) => b.classList.toggle("on", k === i));
+    if (load) { frame.src = p.url; loaded = true; }
+    layout();
+    if (device === "mo" && was !== "mo" && ctrl) ctrl.enter();
+  }
+  pagesEl.innerHTML = item.pages.map(p => `<button>${esc(p.label)}</button>`).join("");
+  if (item.pages.length < 2) pagesEl.style.display = "none";
+  // 페이지마다 PC/모바일이 정해진 작업(적응형)은 전환 버튼을 숨겨 중복을 없앤다
+  if (item.pages.every(p => p.device)) el.querySelector(".seg").style.display = "none";
+  [...pagesEl.children].forEach((b, i) => b.onclick = () => show(i));
+  segBtns.forEach(b => b.onclick = () => {
+    const was = device; device = b.dataset.d; layout();
+    if (device === "mo" && was !== "mo" && ctrl) ctrl.enter();
+  });
+  new ResizeObserver(layout).observe(stage);
+
+  if (lazy) {
+    show(cur, false);
+    new IntersectionObserver((ents, ob) => {
+      if (ents[0].isIntersecting) { if (!loaded) show(cur); ob.disconnect(); }
+    }, { rootMargin: "300px" }).observe(el);
+  } else show(0);
+  return { stop() { dead = true; clearInterval(clockTimer); frame.src = "about:blank"; if (ctrl) ctrl.dispose(); } };
+}
+
+// 메인 뷰어 + 작업 카드(카테고리 필터)
+(function () {
+  const W = CONFIG.works;
+  const viewer = $("#viewer");
+  viewer.innerHTML = `<div class="v-info"></div><div class="v-mount"></div>`;
+  const info = viewer.querySelector(".v-info"), mount = viewer.querySelector(".v-mount");
+  const filter = $("#case-filter"), grid = $("#case-grid");
+  let current = -1, cat = "all";
+
+  function pick(i, { lazy = false } = {}) {
+    current = i;
+    const s = W[i];
+    info.innerHTML = `<span class="period">${esc(CAT[s.cat])}</span>
+      <strong>${esc(s.title)}</strong>
+      ${s.type ? `<span class="muted">${esc(s.type)}</span>` : ""}
+      ${s.period ? `<span class="muted">${esc(s.period)}</span>` : ""}
+      ${s.share ? `<span class="share">${esc(s.share)}</span>` : ""}
+      <span class="tags">${s.tags.map(t => `<i>${esc(t)}</i>`).join("")}</span>`;
+    mount.innerHTML = "";
+    mountViewer(mount, s, { lazy });
+    [...grid.children].forEach(b => b.classList.toggle("on", +b.dataset.i === i));
+  }
+
+  const cats = [["all", "ALL"], ...Object.entries(CAT)];
+  filter.innerHTML = cats.map(([k, l]) => `<button data-c="${k}">${l}</button>`).join("");
+  function render(c) {
+    cat = c;
+    [...filter.children].forEach(b => b.classList.toggle("on", b.dataset.c === c));
+    grid.innerHTML = W.map((w, i) => ({ w, i })).filter(({ w }) => c === "all" || w.cat === c).map(({ w, i }) => `
+      <button class="thumb${i === current ? " on" : ""}" data-i="${i}">
+        <img src="${esc(w.img)}" alt="${esc(w.title)} 시안" loading="lazy">
+        <span class="t-title">${esc(w.title)}</span>
+        <span class="t-stats">${esc(CAT[w.cat])}${w.type ? " · " + esc(w.type) : ""}</span>
+      </button>`).join("");
+  }
+  filter.onclick = e => { const b = e.target.closest("button"); if (b) render(b.dataset.c); };
+  grid.onclick = e => {
+    const b = e.target.closest(".thumb");
+    if (!b) return;
+    pick(+b.dataset.i);
+    viewer.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  render("all");
+  pick(0, { lazy: true });
+})();
+
+// 레퍼런스 썸네일 → 팝업 뷰어
+const modal = $("#modal");
+let modalView = null;
+function openModal(item) {
+  $("#m-title").textContent = item.title;
+  modalView = mountViewer($("#m-viewer"), item, { lazy: false });
+  modal.showModal();
+}
+function closeModal() { modal.close(); }
+modal.addEventListener("close", () => {
+  if (modal.open) return;   // 닫자마자 다시 열린 경우(close 이벤트는 비동기)에는 지우지 않는다
+  modalView && modalView.stop(); $("#m-viewer").innerHTML = "";
+});
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+$("#m-close").onclick = closeModal;
+
+function thumbs(sel, list) {
+  $(sel).innerHTML = list.map((w, i) => `
+    <button class="thumb" data-i="${i}">
+      <img src="${esc(w.img)}" alt="${esc(w.title)} 시안" loading="lazy">
+      <span class="t-title">${esc(w.title)}</span>
+      ${w.stats ? `<span class="t-stats">${esc(w.stats)}</span>` : ""}
+    </button>`).join("");
+  $(sel).onclick = e => { const b = e.target.closest(".thumb"); if (b) openModal(list[b.dataset.i]); };
+}
+thumbs("#ref-grid", CONFIG.refs);
+
+// ---------- 포스터 · 카드뉴스 ----------
+(function () {
+  const pad = n => String(n).padStart(2, "0");
+  const base = CONFIG.designBase;
+  const sets = {
+    poster: Array.from({ length: CONFIG.posterCount }, (_, i) => ({
+      title: `포스터 ${i + 1}`, thumb: `img/design/poster/${pad(i + 1)}.jpg`, full: [`${base}poster/poster_${i + 1}.jpg`] })),
+    sns: Array.from({ length: CONFIG.snsCount }, (_, i) => ({
+      title: `카드뉴스 ${i + 1}`, thumb: `img/design/sns/${pad(i + 1)}_1.jpg`, full: [1, 2, 3].map(k => `${base}sns/${pad(i + 1)}/0${k}.jpg`) }))
+  };
+  const tabs = $("#design-tabs"), grid = $("#design-grid"), lb = $("#lightbox"), body = $("#lb-body");
+  let kind = "poster", idx = 0;
+
+  tabs.innerHTML = `<button data-k="poster">포스터 (${CONFIG.posterCount})</button><button data-k="sns">카드뉴스 (${CONFIG.snsCount})</button>`;
+  function render(k) {
+    kind = k;
+    [...tabs.children].forEach(b => b.classList.toggle("on", b.dataset.k === k));
+    grid.className = "dgrid " + k;
+    grid.innerHTML = sets[k].map((w, i) =>
+      `<button data-i="${i}"><img src="${esc(w.thumb)}" alt="${esc(w.title)}" loading="lazy"></button>`).join("");
+  }
+  function open(i) {
+    const list = sets[kind];
+    idx = (i + list.length) % list.length;
+    const w = list[idx];
+    $("#lb-title").textContent = `${w.title}  (${idx + 1} / ${list.length})`;
+    body.className = "lb-body " + kind;
+    body.innerHTML = w.full.map(u => `<img src="${esc(u)}" alt="${esc(w.title)}">`).join("");
+    body.scrollTop = 0;
+    if (!lb.open) lb.showModal();
+  }
+  tabs.onclick = e => { const b = e.target.closest("button"); if (b) render(b.dataset.k); };
+  grid.onclick = e => { const b = e.target.closest("button"); if (b) open(+b.dataset.i); };
+  $("#lb-prev").onclick = () => open(idx - 1);
+  $("#lb-next").onclick = () => open(idx + 1);
+  $("#lb-close").onclick = () => lb.close();
+  lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener("close", () => { if (!lb.open) body.innerHTML = ""; });
+  lb.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") open(idx - 1);
+    if (e.key === "ArrowRight") open(idx + 1);
+  });
+  render("poster");
+})();
