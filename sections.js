@@ -115,6 +115,15 @@
       <picture><source media="(max-width:700px)" srcset="img/dg/tireon-hero-m.jpg"><img src="img/dg/tireon-hero.jpg" alt="타이어 온 메인 화면"></picture></div></div>`;
   const place = () => { const m = $(".fx-marquee"), ab = $("#about"); if (m) m.after(tk); else if (ab) ab.before(tk); };
   setTimeout(place, 0);
+  // 히어로(100vh 고정 영역) 아래 남는 빈 공간을 없애 다른 섹션 간격과 맞춤
+  const trimGap = () => {
+    const hero = $(".hero"), pin = $(".hero-pin"), cta = $(".hero .cta");
+    if (!hero || !pin || !cta) return;
+    hero.style.marginBottom = "0px";
+    const gap = pin.offsetHeight - (cta.offsetTop + cta.offsetHeight);
+    hero.style.marginBottom = -Math.max(0, gap - 8) + "px";
+  };
+  setTimeout(trimGap, 60); addEventListener("load", trimGap); addEventListener("resize", trimGap);
 
   const ide = $(".ide", tk), pre = $(".ide-code", tk), run = $(".ide-run", tk);
   // 폰(700px 이하)에서는 브라우저 바 없이 모바일 화면만, PC는 사파리 창 + PC 화면
