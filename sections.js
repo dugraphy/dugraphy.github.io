@@ -94,12 +94,51 @@
   });
 
 
-  // ----- SVG 터미널: 코드를 치고 배포하는 모습을 SVG(+CSS)만으로 그림 (영상 없음) -----
+  // ----- SVG 터미널: 실제 작업물(타이어 온 메인 히어로 CSS)을 치는 모습. SVG+CSS만 사용 -----
   const tk = document.createElement("div");
   tk.className = "term-wrap";
-  tk.innerHTML = `<svg class="tm" viewBox="0 0 800 340" role="img" aria-label="터미널에서 코드를 작성하고 배포하는 애니메이션"><defs><clipPath id="tc0"><rect class="w0 wp" x="24" y="66" width="752" height="28"/></clipPath><clipPath id="tc1"><rect class="w1 wp" x="24" y="96" width="752" height="28"/></clipPath><clipPath id="tc2"><rect class="w2 wp" x="24" y="126" width="752" height="28"/></clipPath><clipPath id="tc3"><rect class="w3 wp" x="24" y="156" width="752" height="28"/></clipPath><clipPath id="tc4"><rect class="w4 wp" x="24" y="186" width="752" height="28"/></clipPath><clipPath id="tc5"><rect class="w5 wp" x="24" y="216" width="752" height="28"/></clipPath><clipPath id="tc6"><rect class="w6 wp" x="24" y="246" width="752" height="28"/></clipPath><clipPath id="tc7"><rect class="w7 wp" x="24" y="276" width="752" height="28"/></clipPath></defs><rect class="tw" x="1" y="1" width="798" height="338" rx="10"/><path class="tl" d="M1 44h798"/><circle class="td" cx="26" cy="23" r="6"/><circle class="td" cx="46" cy="23" r="6"/><circle class="td" cx="66" cy="23" r="6"/><text class="tt" x="400" y="28" text-anchor="middle">dongwook — portfolio — zsh</text><g clip-path="url(#tc0)"><text x="28" y="86" class="pr" xml:space="preserve">$ code portfolio/index.html</text></g><g clip-path="url(#tc1)"><text x="28" y="116" class="" xml:space="preserve">&lt;section class="hero"&gt;</text></g><g clip-path="url(#tc2)"><text x="28" y="146" class="" xml:space="preserve">  &lt;h1&gt;Hello, I'm Dongwook.&lt;/h1&gt;</text></g><g clip-path="url(#tc3)"><text x="28" y="176" class="" xml:space="preserve">  &lt;p&gt;Web Designer · Publisher&lt;/p&gt;</text></g><g clip-path="url(#tc4)"><text x="28" y="206" class="" xml:space="preserve">&lt;/section&gt;</text></g><g clip-path="url(#tc5)"><text x="28" y="236" class="pr" xml:space="preserve">$ git push origin portfolio</text></g><g clip-path="url(#tc6)"><text x="28" y="266" class="ok" xml:space="preserve">✓ deployed → dugraphy.github.io</text></g><g clip-path="url(#tc7)"><text x="28" y="296" class="pr" xml:space="preserve">$ </text><rect class="cur" x="46" y="281" width="9" height="19"/></g></svg>`;
+  tk.innerHTML = `<svg class="tm" viewBox="0 0 800 372" role="img" aria-label="타이어 온 메인 히어로 CSS 코드를 작성하는 터미널 애니메이션"><defs><clipPath id="tc0"><rect class="w0 wp" x="24" y="66" width="752" height="28"/></clipPath><clipPath id="tc1"><rect class="w1 wp" x="24" y="96" width="752" height="28"/></clipPath><clipPath id="tc2"><rect class="w2 wp" x="24" y="126" width="752" height="28"/></clipPath><clipPath id="tc3"><rect class="w3 wp" x="24" y="156" width="752" height="28"/></clipPath><clipPath id="tc4"><rect class="w4 wp" x="24" y="186" width="752" height="28"/></clipPath><clipPath id="tc5"><rect class="w5 wp" x="24" y="216" width="752" height="28"/></clipPath><clipPath id="tc6"><rect class="w6 wp" x="24" y="246" width="752" height="28"/></clipPath><clipPath id="tc7"><rect class="w7 wp" x="24" y="276" width="752" height="28"/></clipPath><clipPath id="tc8"><rect class="w8 wp" x="24" y="306" width="752" height="28"/></clipPath></defs><rect class="tw" x="1" y="1" width="798" height="370" rx="10"/><path class="tl" d="M1 44h798"/><circle class="td" cx="26" cy="23" r="6"/><circle class="td" cx="46" cy="23" r="6"/><circle class="td" cx="66" cy="23" r="6"/><text class="tt" x="400" y="28" text-anchor="middle">dongwook — tireon.co.kr — zsh</text><g clip-path="url(#tc0)"><text x="28" y="86" class="pr" xml:space="preserve">$ code tireon/hero.css</text></g><g clip-path="url(#tc1)"><text x="28" y="116" class="" xml:space="preserve">.th-hero { min-height: 640px; padding: 80px 40px; }</text></g><g clip-path="url(#tc2)"><text x="28" y="146" class="" xml:space="preserve">.th-heading { font-size: 40px; font-weight: 800; }</text></g><g clip-path="url(#tc3)"><text x="28" y="176" class="" xml:space="preserve">.th-heading .accent { color: #f5c11c; }</text></g><g clip-path="url(#tc4)"><text x="28" y="206" class="" xml:space="preserve">.th-card { border-radius: 10px; padding: 32px 30px; }</text></g><g clip-path="url(#tc5)"><text x="28" y="236" class="" xml:space="preserve">.th-tab.active { color: #2e5cb1; font-weight: 800; }</text></g><g clip-path="url(#tc6)"><text x="28" y="266" class="pr" xml:space="preserve">$ open https://tireon.co.kr</text></g><g clip-path="url(#tc7)"><text x="28" y="296" class="ok" xml:space="preserve">✓ live → tireon.co.kr (main hero)</text></g><g clip-path="url(#tc8)"><text x="28" y="326" class="pr" xml:space="preserve">$ </text><rect class="cur" x="46" y="311" width="9" height="19"/></g></svg><div class="term-actions"><button type="button" class="term-share">이미지로 공유</button><span class="term-note"></span></div>`;
   const place = () => { const m = $(".fx-marquee"), ab = $("#about"); if (m) m.after(tk); else if (ab) ab.before(tk); };
   setTimeout(place, 0);
+
+  // 공유: 터미널을 같은 크기의 PNG 이미지로 만들어 공유(지원 기기) 또는 저장
+  async function termToPng() {
+    const src = $(".tm", tk), rs = getComputedStyle(document.documentElement);
+    const col = n => rs.getPropertyValue(n).trim();
+    const fg = col("--fg") || "#111", bg = col("--bg") || "#f7f7f7", mu = col("--muted") || "#737373";
+    const vb = src.viewBox.baseVal, W = vb.width, H = vb.height;
+    const c = src.cloneNode(true);
+    c.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    c.setAttribute("width", W); c.setAttribute("height", H);
+    $$(".wp", c).forEach(r => r.setAttribute("style", "transform:none"));
+    const st = document.createElementNS("http://www.w3.org/2000/svg", "style");
+    st.textContent = `text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:17px;fill:${bg}}
+.tw{fill:${fg};stroke:${fg}}.tl{stroke:${mu};stroke-width:1;opacity:.5}.td{fill:${mu}}
+.tt{font-size:13px;fill:${mu}}.pr{fill:${mu}}.ok{font-weight:700}.cur{fill:${bg}}`;
+    c.insertBefore(st, c.firstChild);
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)], { type: "image/svg+xml;charset=utf-8" }));
+    const img = new Image(); img.src = url; await img.decode();
+    const k = 2, cv = document.createElement("canvas"); cv.width = W * k; cv.height = H * k;
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    URL.revokeObjectURL(url);
+    return new Promise(res => cv.toBlob(res, "image/png"));
+  }
+  const note = $(".term-note", tk);
+  $(".term-share", tk).addEventListener("click", async () => {
+    try {
+      const blob = await termToPng();
+      const file = new File([blob], "tireon-hero-css.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: "타이어 온 · 메인 히어로 CSS" });
+        note.textContent = "공유했어요";
+      } else {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+        note.textContent = "이미지(PNG)로 저장했어요";
+      }
+    } catch (e) { if (e && e.name !== "AbortError") note.textContent = "이미지를 만들지 못했어요"; }
+    setTimeout(() => (note.textContent = ""), 3000);
+  });
 
   // ----- 스크롤 연동 -----
   const timeline = $("#timeline"), steps = $$("#studio-process li");
