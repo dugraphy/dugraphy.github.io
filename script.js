@@ -298,14 +298,21 @@ function mountViewer(el, item, { lazy = true } = {}) {
   function render(c) {
     [...filter.children].forEach(b => b.classList.toggle("on", b.dataset.c === c));
     grid.innerHTML = W.map((w, i) => ({ w, i })).filter(({ w }) => c === "all" || w.cat === c).map(({ w, i }) => `
-      <button class="thumb" data-i="${i}">
+      <div class="thumb" role="button" tabindex="0" data-i="${i}">
         <img src="${esc(w.img)}" alt="${esc(w.title)} 시안" loading="lazy" decoding="async" onload="this.classList.add('ld')">
         <span class="t-title">${esc(w.title)}</span>
         <span class="t-stats">${esc(CAT[w.cat])}${w.type ? " · " + esc(w.type) : ""}</span>
-      </button>`).join("");
+        <span class="t-links">${w.pages.map(p => `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.label)} 바로가기 ↗</a>`).join("")}</span>
+      </div>`).join("");
   }
   filter.onclick = e => { const b = e.target.closest("button"); if (b) render(b.dataset.c); };
   grid.onclick = e => {
+    if (e.target.closest("a")) return;   // 바로가기 링크는 팝업 없이 새 탭으로
+    const b = e.target.closest(".thumb");
+    if (b) openWork(W[+b.dataset.i]);
+  };
+  grid.onkeydown = e => {
+    if (e.key !== "Enter" || e.target.closest("a")) return;
     const b = e.target.closest(".thumb");
     if (b) openWork(W[+b.dataset.i]);
   };
@@ -322,7 +329,8 @@ function openWork(s) {
       ${s.type ? `<span class="muted">${esc(s.type)}</span>` : ""}
       ${s.period ? `<span class="muted">${esc(s.period)}</span>` : ""}
       ${s.share ? `<span class="share">${esc(s.share)}</span>` : ""}
-      <span class="tags">${s.tags.map(t => `<i>${esc(t)}</i>`).join("")}</span></div><div class="v-mount"></div>`;
+      <span class="tags">${s.tags.map(t => `<i>${esc(t)}</i>`).join("")}</span>
+      <span class="v-links">${s.pages.map(p => `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.label)} 바로가기 ↗</a>`).join("")}</span></div><div class="v-mount"></div>`;
   modalView && modalView.stop();
   modalView = mountViewer(box.querySelector(".v-mount"), s, { lazy: false });
   modal.showModal();
