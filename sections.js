@@ -94,88 +94,65 @@
   });
 
 
-  // ----- 코드 에디터: 실제 작업물(타이어 온 메인 히어로)의 HTML · CSS · JS를 치고, ▶ 실행을 누르면 결과 화면이 영상처럼 재생됨 -----
-  const FILES = {
-    html: `<h1 class="th-heading" id="th-heading">
-  사이즈 하나로 찾는 타이어,<br>
-  가까운 <span class="accent">타이어 온</span>에서 믿고 빠르게
-</h1>
-<div class="th-tabs">
-  <span class="th-tab active" data-tab="size">사이즈로 찾고 있어요</span>
-  <span class="th-tab-sep"></span>
-  <span class="th-tab" data-tab="brand">브랜드로 찾고 있어요</span>
-</div>`,
-    css: `.th-hero { min-height: 640px; padding: 80px 40px; }
-.th-heading { font-size: 40px; font-weight: 800; line-height: 1.35; }
-.th-heading .accent { color: #f5c11c; }
-.th-card { border-radius: 10px; padding: 32px 30px 36px; }
-.th-tab { color: #9aa0a8; font-weight: 600; padding-bottom: 6px; }
-.th-tab.active { color: #2e5cb1; font-weight: 800;
-  border-bottom-color: #2e5cb1; }`,
-    js: `tabs.forEach(function(tab){
-  tab.addEventListener('click', function(){
-    var key = tab.getAttribute('data-tab');
-    tabs.forEach(function(t){ t.classList.remove('active'); });
-    tab.classList.add('active');
-    panels[key].classList.add('active');
-    heroHeading.innerHTML = HERO_COPY[key].heading;
-  });
-});`
-  };
+  // ----- 코드 에디터: 실제 작업물(타이어 온 메인 히어로) 원본 코드를 치고 → 자동 실행 → 결과 화면이 영상처럼 재생 (반복) -----
+  const FILES = {"html": "<div class=\"th-hero-inner\">\n  <h1 class=\"th-heading\" id=\"th-heading\">\n    사이즈 하나로 찾는 타이어,<br>가까운 <span class=\"accent\">타이어 온</span>에서 믿고 빠르게\n  </h1>\n  <p class=\"th-sub\" id=\"th-sub\">\n    단면폭·편평비·휠인치만 입력하면<br>딱 맞는 타이어를 바로 확인할 수 있어요.\n  </p>\n  <div class=\"th-card\">\n    <div class=\"th-tabs\">\n      <span class=\"th-tab active\" data-tab=\"size\">사이즈로 찾고 있어요</span>\n      <span class=\"th-tab-sep\"></span>\n      <span class=\"th-tab\" data-tab=\"brand\">브랜드로 찾고 있어요</span>\n    </div>", "css": ".th-hero {\n  position: relative;\n  width: 100%;\n  min-height: 640px;\n  background-image: url('…');\n  background-size: cover;\n  background-position: center;\n  background-repeat: no-repeat;\n  padding: 80px 40px 80px;\n  box-sizing: border-box;\n  font-family: inherit;\n}\n.th-hero::before {\n  content: '';\n  position: absolute;\n  top: 0;\n  left: 0;\n  right: 0;\n  height: 100%;\n  background: linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,.55) 70%, rgba(255,255,255,.2) 100%);\n  pointer-events: none;\n  z-index: 0;\n}\n.th-hero * {\n  box-sizing: border-box;\n}\n.th-hero .th-hero-inner {\n  max-width: 1280px;\n  margin: 0 auto;\n  position: relative;\n}\n.th-hero .th-hero-inner .th-heading {\n  color: #242424;\n  font-size: 40px;\n  font-weight: 800;\n  line-height: 1.35;\n  margin: 0 0 20px;\n}\n.th-hero .th-hero-inner .th-heading .accent {\n  color: #f5c11c;\n}\n.th-hero .th-hero-inner .th-sub {\n  color: #242424;\n  font-size: 18px;\n  font-weight: 400;\n  line-height: 1.8;\n  max-width: 420px;\n  margin: 0;\n}\n.th-hero .th-hero-inner .th-card {\n  background: #ffffff;\n  border-radius: 10px;\n  box-shadow: 0 20px 50px rgba(0,0,0,.35);\n  max-width: 1280px;\n  margin: 60px auto 0;\n  padding: 32px 30px 36px;\n  position: relative;\n}\n.th-hero .th-hero-inner .th-card .th-tabs {\n  display: flex;\n  align-items: normal;\n  gap: 14px;\n  margin-bottom: 22px;\n  font-size: 15px;\n}\n.th-hero .th-hero-inner .th-card .th-tabs .th-tab {\n  cursor: pointer;\n  color: #9aa0a8;\n  font-weight: 600;\n  padding-bottom: 6px;\n  border-bottom: 2px solid transparent;\n}\n.th-hero .th-hero-inner .th-card .th-tabs .th-tab:hover {\n  color: #2e5cb1;\n}\n.th-hero .th-hero-inner .th-card .th-tabs .th-tab.active {\n  color: #2e5cb1;\n  font-weight: 800;\n  border-bottom-color: #2e5cb1;\n}\n.th-hero .th-hero-inner .th-card .th-tabs .th-tab-sep {\n  display: block;\n  width: 1px;\n  height: 24px;\n  background-color: #2e5cb1;\n}", "js": "var heroHeading = document.getElementById('th-heading');\nvar heroSub = document.getElementById('th-sub');\n\n// 탭 전환\nvar tabs = document.querySelectorAll('.th-hero .th-tab');\nvar panels = {\n  size: document.getElementById('th-panel-size'),\n  brand: document.getElementById('th-panel-brand')\n};\ntabs.forEach(function(tab){\n  tab.addEventListener('click', function(){\n    var key = tab.getAttribute('data-tab');\n\n    tabs.forEach(function(t){ t.classList.remove('active'); });\n    Object.keys(panels).forEach(function(k){ panels[k].classList.remove('active'); });\n    tab.classList.add('active');\n    panels[key].classList.add('active');\n\n    var copy = HERO_COPY[key];\n    if(copy){\n      heroHeading.innerHTML = copy.heading;\n      heroSub.innerHTML = copy.sub;\n    }\n  });\n});"};
   const NAMES = { html: "index.html", css: "style.css", js: "script.js" };
   const tk = document.createElement("div");
   tk.className = "term-wrap";
   tk.innerHTML = `<div class="ide">
     <div class="ide-bar"><i></i><i></i><i></i>
-      <div class="ide-tabs">${Object.keys(NAMES).map(k => `<button type="button" data-f="${k}">${NAMES[k]}</button>`).join("")}</div>
-      <button type="button" class="ide-run" disabled>▶ 실행</button></div>
-    <div class="ide-body"><pre class="ide-code" aria-label="타이어 온 메인 히어로 코드"></pre>
+      <div class="ide-tabs">${Object.keys(NAMES).map(k => `<span data-f="${k}">${NAMES[k]}</span>`).join("")}</div>
+      <span class="ide-run">▶ 실행</span></div>
+    <div class="ide-body"><pre class="ide-code" aria-label="타이어 온 메인 히어로 원본 코드 (HTML, CSS, JS)"></pre>
       <div class="ide-out" aria-hidden="true"><img src="img/dg/tireon.jpg" alt="타이어 온 메인 화면">
-        <div class="ide-ctl"><span class="ide-prog"><b></b></span><a href="https://tireon.co.kr/" target="_blank" rel="noopener">tireon.co.kr ↗</a><button type="button" class="ide-back">↺ 코드 보기</button></div></div></div></div>`;
+        <div class="ide-ctl"><span class="ide-prog"><b></b></span><a href="https://tireon.co.kr/" target="_blank" rel="noopener">tireon.co.kr ↗</a></div></div></div></div>`;
   const place = () => { const m = $(".fx-marquee"), ab = $("#about"); if (m) m.after(tk); else if (ab) ab.before(tk); };
   setTimeout(place, 0);
 
   const ide = $(".ide", tk), pre = $(".ide-code", tk), run = $(".ide-run", tk);
-  const tabBtns = $$(".ide-tabs button", tk);
-  const hl = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/(&lt;\/?[a-z0-9]+)/g, '<b class="k">$1</b>')
-    .replace(/(&quot;|"[^"]*"|'[^']*')/g, '<span class="s">$1</span>')
-    .replace(/^(\.[\w\-. ]+)(?= \{)/gm, '<b class="k">$1</b>')
-    .replace(/\b(function|var|return)\b/g, '<b class="k">$1</b>');
-  const show = f => { tabBtns.forEach(b => b.classList.toggle("on", b.dataset.f === f)); };
-  const paint = (f, n, caret) => { pre.innerHTML = hl(FILES[f].slice(0, n)) + (caret ? '<span class="caret"></span>' : ""); };
-  let timer = null, started = false, done = false;
-  function typeAll() {
-    if (started) return; started = true;
-    const order = ["html", "css", "js"]; let fi = 0, n = 0;
-    show(order[0]);
-    const step = () => {
-      const f = order[fi]; n += 2;
-      if (n < FILES[f].length) { paint(f, n, true); return; }
-      paint(f, FILES[f].length, true); clearInterval(timer);
-      setTimeout(() => {
-        fi++;
-        if (fi >= order.length) { finish(); return; }
-        n = 0; show(order[fi]); timer = setInterval(step, 24);
-      }, 700);
-    };
-    timer = setInterval(step, 24);
-  }
-  function finish() { done = true; run.disabled = false; run.classList.add("ready"); }
-  // 탭을 직접 눌러도 해당 파일 전체를 볼 수 있음
-  tabBtns.forEach(b => b.addEventListener("click", () => {
-    clearInterval(timer); started = true; show(b.dataset.f); paint(b.dataset.f, FILES[b.dataset.f].length, false); if (!done) finish();
-  }));
-  if (reduce) { started = true; show("html"); paint("html", FILES.html.length, false); finish(); }
-  else new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(typeAll, 400); } }, { threshold: .4 }).observe(tk);
+  const tabEls = $$(".ide-tabs span", tk);
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  // 한 번에 토큰을 나눠 색을 입힘 (태그/선택자/키워드는 굵게, 문자열·주석은 회색)
+  const TOK = /(<\/?[a-zA-Z0-9]+)|("[^"\n]*"?|'[^'\n]*'?)|(\/\/[^\n]*)|(^[ \t]*\.[^{\n]*(?=\{))|\b(function|var|return|if)\b/gm;
+  const hl = s => {
+    let out = "", last = 0, m;
+    TOK.lastIndex = 0;
+    while ((m = TOK.exec(s))) {
+      out += esc(s.slice(last, m.index));
+      const cls = m[2] || m[3] ? "s" : "k";
+      out += `<span class="${cls}">${esc(m[0])}</span>`;
+      last = m.index + m[0].length;
+      if (m[0].length === 0) TOK.lastIndex++;
+    }
+    return out + esc(s.slice(last));
+  };
+  const show = f => tabEls.forEach(b => b.classList.toggle("on", b.dataset.f === f));
+  const paint = (f, n, caret) => {
+    pre.innerHTML = hl(FILES[f].slice(0, n)) + (caret ? '<span class="caret"></span>' : "");
+    pre.scrollTop = pre.scrollHeight;
+  };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-  // 실행: 결과 화면이 영상처럼 열리고(와이프) 천천히 움직이며 재생 막대가 참
-  run.addEventListener("click", () => {
-    if (run.disabled) return;
-    ide.classList.remove("play"); void ide.offsetWidth; ide.classList.add("play");
+  async function cycle() {
+    ide.classList.remove("play"); run.classList.remove("ready", "pressed");
+    $(".ide-out", tk).setAttribute("aria-hidden", "true");
+    for (const f of ["html", "css", "js"]) {
+      show(f);
+      const len = FILES[f].length;
+      for (let n = 0; n < len; n += 7) { paint(f, n, true); await sleep(22); }
+      paint(f, len, true);
+      await sleep(900);
+    }
+    run.classList.add("ready"); await sleep(900);      // 실행 버튼이 켜지고
+    run.classList.add("pressed"); await sleep(350);   // 눌리고
+    ide.classList.add("play");                          // 결과 화면 재생
     $(".ide-out", tk).setAttribute("aria-hidden", "false");
-  });
-  $(".ide-back", tk).addEventListener("click", () => { ide.classList.remove("play"); $(".ide-out", tk).setAttribute("aria-hidden", "true"); });
+    await sleep(10500);
+    ide.classList.remove("play"); await sleep(900);
+    cycle();
+  }
+  if (reduce) { show("html"); paint("html", FILES.html.length, false); }
+  else new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(cycle, 400); } }, { threshold: .4 }).observe(tk);
 
   // ----- 스크롤 연동 -----
   const timeline = $("#timeline"), steps = $$("#studio-process li");
