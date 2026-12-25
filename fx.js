@@ -1,7 +1,6 @@
-/* 인터랙션 효과: 스크롤 등장 · 히어로 글자 · 마퀴 · 숫자 카운트 · 카드 틸트 · 커서 링 · 마그넷 버튼 */
+/* 스크롤 효과 (마우스 효과 없음): 진행 바 · 히어로 · 마퀴 · 등장 · 카운트업 · 제목 슬라이드 · 항목 강조 · 스크롤 스파이 */
 (function () {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   if (reduce) return;
@@ -36,16 +35,11 @@
     h1.classList.add("split");
   }
 
-  // 3) 히어로 배경: 마우스를 따라오는 빛 (터치 기기는 천천히 떠다님)
+  // 3) 히어로 배경 빛 (스크롤에 따라 위치 이동)
   const hero = $(".hero");
   if (hero) {
     hero.classList.add("fx-hero");
-    if (fine) hero.addEventListener("pointermove", e => {
-      const r = hero.getBoundingClientRect();
-      hero.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      hero.style.setProperty("--my", (e.clientY - r.top) + "px");
-    });
-    else hero.classList.add("drift");
+    hero.classList.add("drift");
   }
 
   // 4) 마퀴(흐르는 큰 글자) — 스크롤 속도에 따라 빨라짐
@@ -57,16 +51,6 @@
     m.className = "fx-marquee"; m.setAttribute("aria-hidden", "true");
     m.innerHTML = `<div class="mq-track">${row}${row}${row}${row}</div>`;
     about.before(m);
-    const track = m.firstChild;
-    let x = 0, last = scrollY, boost = 0;
-    (function tick() {
-      boost += (Math.min(Math.abs(scrollY - last), 60) - boost) * .1; last = scrollY;
-      x -= 0.6 + boost * .25;
-      const w = track.scrollWidth / 4;
-      if (-x >= w) x += w;
-      track.style.transform = `translate3d(${x}px,0,0)`;
-      requestAnimationFrame(tick);
-    })();
   }
 
   // 5) 스크롤 등장 (순서대로 떠오름)
@@ -100,44 +84,43 @@
   }), { threshold: .6 });
   $$(".studio-stats b").forEach(b => cio.observe(b));
 
-  if (!fine) return;
+  // ===== 스크롤 연동 효과 =====
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const vh = () => innerHeight;
+  const enter = el => { const r = el.getBoundingClientRect(); return clamp((vh() - r.top) / (vh() * .6)); };
 
-  // 7) 카드 3D 틸트 + 빛 반사
-  const tiltSel = ".studio-stats li, .grid > .card, .thumbs .thumb";
-  document.addEventListener("pointermove", e => {
-    const el = e.target.closest && e.target.closest(tiltSel);
-    $$(".tilting").forEach(o => { if (o !== el) { o.classList.remove("tilting"); o.style.transform = ""; } });
-    if (!el) return;
-    const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-    el.classList.add("tilting");
-    el.style.setProperty("--gx", px * 100 + "%"); el.style.setProperty("--gy", py * 100 + "%");
-    el.style.transform = `perspective(700px) rotateX(${(.5 - py) * 8}deg) rotateY(${(px - .5) * 10}deg) translateY(-4px)`;
-  }, { passive: true });
-  document.addEventListener("pointerleave", () => $$(".tilting").forEach(o => { o.classList.remove("tilting"); o.style.transform = ""; }));
+  const heads = $$("section > h2");
+  const viewer = $("#viewer");
+  const par = $$(".studio-stats li, .grid > .card, .steps li").map((el, i) => ({ el, k: ((i % 3) - 1) * 14 }));
+  const focusItems = $$(".steps li, .timeline .row");
+  const secs = ["about", "works", "design", "method", "skills", "career", "contact"].map(id => $("#" + id)).filter(Boolean);
+  const links = $$(".nav nav a");
+  const marq = $(".mq-track");
 
-  // 8) 커서 링
-  const ring = document.createElement("div");
-  ring.className = "fx-ring";
-  document.body.appendChild(ring);
-  let tx = -100, ty = -100, rx = -100, ry = -100;
-  document.addEventListener("pointermove", e => {
-    tx = e.clientX; ty = e.clientY;
-    ring.classList.toggle("hot", !!e.target.closest("a,button,.thumb,[role=button]"));
-    ring.classList.add("on");
-  }, { passive: true });
-  document.documentElement.addEventListener("mouseleave", () => ring.classList.remove("on"));
-  (function loop() {
-    rx += (tx - rx) * .2; ry += (ty - ry) * .2;
-    ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
-    requestAnimationFrame(loop);
-  })();
-
-  // 9) 마그넷 버튼
-  $$(".btn").forEach(b => {
-    b.addEventListener("pointermove", e => {
-      const r = b.getBoundingClientRect();
-      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`;
-    });
-    b.addEventListener("pointerleave", () => { b.style.transform = ""; });
-  });
+  let ticking = false;
+  function frame() {
+    ticking = false;
+    const y = scrollY;
+    if (hero) {
+      const p = clamp(y / (vh() * .8));
+      const inner = [$(".hero .eyebrow"), h1, $(".hero .lead"), $(".hero .cta")];
+      inner.forEach((el, i) => { if (el) { el.style.transform = `translate3d(0,${-p * (50 + i * 16)}px,0) scale(${1 - p * .06})`; el.style.opacity = 1 - p * 1.05; } });
+      hero.style.setProperty("--py", y * .35 + "px");
+    }
+    if (marq) {
+      const w = marq.scrollWidth / 4;
+      marq.style.transform = `translate3d(${-((y * .9) % w)}px,0,0)`;
+    }
+    heads.forEach(h => { const p = enter(h); h.style.transform = `translate3d(${(1 - p) * -70}px,0,0)`; });
+    if (viewer) { const p = enter(viewer); viewer.style.transform = `scale(${.9 + p * .1})`; viewer.style.transformOrigin = "50% 0"; }
+    par.forEach(({ el, k }) => { const r = el.getBoundingClientRect(); const c = (r.top + r.height / 2 - vh() / 2) / vh(); el.style.setProperty("--py", (c * k * -2) + "px"); });
+    focusItems.forEach(el => { const r = el.getBoundingClientRect(); el.classList.toggle("focus", Math.abs(r.top + r.height / 2 - vh() * .55) < vh() * .22); });
+    let cur = "";
+    secs.forEach(s2 => { if (s2.getBoundingClientRect().top < vh() * .4) cur = s2.id; });
+    links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+  }
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener("scroll", req, { passive: true });
+  addEventListener("resize", req);
+  frame();
 })();
