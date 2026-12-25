@@ -5,6 +5,26 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   if (reduce) return;
 
+  // 0) 리니어 스크롤(Lenis): 휠을 부드럽게 보간. 터치 기기는 기본(네이티브) 스크롤 유지
+  let lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({ lerp: .09, wheelMultiplier: 1, smoothWheel: true });
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    document.addEventListener("click", e => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute("href") === "#") return;
+      const t = document.querySelector(a.getAttribute("href"));
+      if (!t) return;
+      e.preventDefault();
+      lenis.scrollTo(t, { offset: a.getAttribute("href") === "#top" ? 0 : -70, duration: 1.3 });
+    });
+    // 팝업이 열려 있는 동안엔 뒤 페이지 스크롤 정지
+    const dlgs = [...document.querySelectorAll("dialog")];
+    const sync = () => dlgs.some(d => d.open) ? lenis.stop() : lenis.start();
+    dlgs.forEach(d => { new MutationObserver(sync).observe(d, { attributes: true, attributeFilter: ["open"] }); });
+  }
+
   // 1) 스크롤 진행 바
   const bar = document.createElement("div");
   bar.className = "fx-bar";
@@ -152,7 +172,7 @@
   const enter = el => { const r = el.getBoundingClientRect(); return clamp((vh() - r.top) / (vh() * .6)); };
 
   const viewer = $("#viewer");
-  const par = $$(".studio-stats li, .grid > .card, .steps li").map((el, i) => ({ el, k: ((i % 3) - 1) * 14 }));
+  const par = $$(".grid > .card, .steps li").map((el, i) => ({ el, k: ((i % 3) - 1) * 14 }));
   const focusItems = $$(".steps li, .timeline .row");
   const secs = ["about", "works", "design", "method", "skills", "career", "contact"].map(id => $("#" + id)).filter(Boolean);
   const links = $$(".nav nav a");
@@ -191,7 +211,7 @@
       marq.style.transform = `translate3d(${-((y * .9) % w)}px,0,0)`;
     }
     if (viewer) { const p = enter(viewer); viewer.style.transform = `scale(${.9 + p * .1})`; viewer.style.transformOrigin = "50% 0"; }
-    par.forEach(({ el, k }) => { const r = el.getBoundingClientRect(); const c = (r.top + r.height / 2 - vh() / 2) / vh(); el.style.setProperty("--py", (c * k * -2) + "px"); });
+    par.forEach(({ el, k }) => { const r = el.getBoundingClientRect(); const c = (r.top + r.height / 2 - vh() / 2) / vh(); el.style.setProperty("--py", Math.max(-26, Math.min(26, c * k * -2)) + "px"); });
     focusItems.forEach(el => { const r = el.getBoundingClientRect(); el.classList.toggle("focus", Math.abs(r.top + r.height / 2 - vh() * .55) < vh() * .22); });
     let cur = "";
     secs.forEach(s2 => { if (s2.getBoundingClientRect().top < vh() * .4) cur = s2.id; });
