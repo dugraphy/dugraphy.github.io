@@ -174,7 +174,7 @@ const MO_H = 844;    // 모바일 화면 세로 (iPhone 15 Pro 비율)
 // 3D 폰(three.js)은 모바일 화면이 필요할 때 처음 불러온다 (처음 접속 속도를 위해)
 let phone3dPromise = null;
 const load3D = () => phone3dPromise ||= window.Phone3D ? Promise.resolve(window.Phone3D)
-  : import("./phone3d.js?v=10").then(() => window.Phone3D);
+  : import("./phone3d.js?v=11").then(() => window.Phone3D);
 
 // el 안에 "페이지 탭 + PC/모바일 전환 + iframe" 뷰어를 만든다 (모바일은 아이폰 15 Pro 3D 모델)
 function mountViewer(el, item, { lazy = true } = {}) {
@@ -391,9 +391,34 @@ thumbs("#ref-grid", CONFIG.refs, i => window.openLightboxSet("ref", i));
     const w = list[idx];
     $("#lb-title").textContent = `${w.title}  (${idx + 1} / ${list.length})`;
     body.className = "lb-body " + kind;
+    if (kind === "sns") {
+      body.innerHTML = `<div class="ig"><div class="ig-top"><i></i><b>dugraphic</b></div>
+        <div class="ig-track">${w.full.map(u => `<img src="${esc(u)}" alt="${esc(w.title)}" decoding="async" onload="this.classList.add('ld')">`).join("")}</div>
+        <button class="ig-a prev" aria-label="이전 장" hidden>‹</button><button class="ig-a next" aria-label="다음 장">›</button>
+        <span class="ig-n">1/${w.full.length}</span>
+        <div class="ig-dots">${w.full.map((_, k) => `<i${k ? "" : ' class="on"'}></i>`).join("")}</div></div>`;
+      igInit(body.querySelector(".ig"));
+      if (!lb.open) lb.showModal();
+      return;
+    }
     body.innerHTML = w.full.map((u, k) => `<img src="${esc(u)}" alt="${esc(w.title)}" decoding="async" onload="this.classList.add('ld')"${k === 0 ? ` style="background-image:url('${esc(w.thumb)}')"` : ""}>`).join("");
     body.scrollTop = 0;
     if (!lb.open) lb.showModal();
+  }
+  function igInit(ig) {
+    const tr = ig.querySelector(".ig-track"), n = tr.children.length, dots = ig.querySelectorAll(".ig-dots i");
+    const prev = ig.querySelector(".prev"), next = ig.querySelector(".next"), cnt = ig.querySelector(".ig-n");
+    const cur = () => Math.round(tr.scrollLeft / tr.clientWidth);
+    const go = k => tr.scrollTo({ left: k * tr.clientWidth, behavior: "smooth" });
+    tr.addEventListener("scroll", () => {
+      const c = Math.min(n - 1, Math.max(0, cur()));
+      dots.forEach((d, k) => d.classList.toggle("on", k === c));
+      cnt.textContent = `${c + 1}/${n}`;
+      prev.hidden = c === 0; next.hidden = c === n - 1;
+    }, { passive: true });
+    prev.onclick = () => go(cur() - 1);
+    next.onclick = () => go(cur() + 1);
+    ig.go = d => { const c = cur() + d; if (c < 0 || c >= n) return false; go(c); return true; };
   }
   tabs.onclick = e => { const b = e.target.closest("button"); if (b) render(b.dataset.k); };
   grid.onclick = e => { const b = e.target.closest("button"); if (b) { kind = gridKind; open(+b.dataset.i); } };
@@ -404,8 +429,9 @@ thumbs("#ref-grid", CONFIG.refs, i => window.openLightboxSet("ref", i));
   lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
   lb.addEventListener("close", () => { if (!lb.open) body.innerHTML = ""; });
   lb.addEventListener("keydown", e => {
-    if (e.key === "ArrowLeft") open(idx - 1);
-    if (e.key === "ArrowRight") open(idx + 1);
+    const ig = body.querySelector(".ig");
+    if (e.key === "ArrowLeft" && !(ig && ig.go(-1))) open(idx - 1);
+    if (e.key === "ArrowRight" && !(ig && ig.go(1))) open(idx + 1);
   });
   render("poster");
 })();

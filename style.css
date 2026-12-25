@@ -240,3 +240,19 @@ html{scroll-padding-top:84px}
 .stage[data-device="mo"] .skel i{display:none}
 .stage[data-device="mo"] .skel{background:linear-gradient(90deg,var(--sk) 30%,var(--sk2) 50%,var(--sk) 70%);background-size:300% 100%;animation:sk 1.5s ease-in-out infinite}
 .thumb img:not(.ld),.dgrid img:not(.ld){color:transparent}
+
+/* 카드뉴스: 인스타그램 게시물처럼 좌우 슬라이드 */
+.lb-body.sns{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:center}
+.ig{position:relative;width:min(470px,100%);background:#fff;color:#111;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ig-top{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:.9rem}
+.ig-top i{width:30px;height:30px;border-radius:50%;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}
+.ig-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;aspect-ratio:1/1;background:#eee}
+.ig-track::-webkit-scrollbar{display:none}
+.lb-body.sns .ig-track img{flex:0 0 100%;width:100%;min-width:0;height:100%;object-fit:cover;scroll-snap-align:center;border-radius:0}
+.ig-a{position:absolute;top:50%;margin-top:6px;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#111;font-size:1.2rem;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.ig-a[hidden]{display:none}
+.ig-a.prev{left:8px}.ig-a.next{right:8px}
+.ig-n{position:absolute;top:56px;right:12px;background:rgba(0,0,0,.6);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:12px}
+.ig-dots{display:flex;justify-content:center;gap:5px;padding:12px}
+.ig-dots i{width:6px;height:6px;border-radius:50%;background:#c7c7c7}
+.ig-dots i.on{background:#0095f6}
