@@ -105,7 +105,7 @@
       <span class="ide-run">▶ 실행</span></div>
     <div class="ide-body"><pre class="ide-code" aria-label="타이어 온 메인 히어로 원본 코드 (HTML, CSS, JS)"></pre>
       <div class="ide-out" aria-hidden="true"><img src="img/dg/tireon.jpg" alt="타이어 온 메인 화면">
-        <div class="ide-ctl"><span class="ide-prog"><b></b></span><a href="https://tireon.co.kr/" target="_blank" rel="noopener">tireon.co.kr ↗</a></div></div></div></div>`;
+        <div class="ide-ctl"><a href="https://tireon.co.kr/" target="_blank" rel="noopener">tireon.co.kr ↗</a></div></div></div></div>`;
   const place = () => { const m = $(".fx-marquee"), ab = $("#about"); if (m) m.after(tk); else if (ab) ab.before(tk); };
   setTimeout(place, 0);
 
@@ -147,7 +147,7 @@
     run.classList.add("pressed"); await sleep(350);   // 눌리고
     ide.classList.add("play");                          // 결과 화면 재생
     $(".ide-out", tk).setAttribute("aria-hidden", "false");
-    await sleep(10500);
+    await sleep(6000);
     ide.classList.remove("play"); await sleep(900);
     cycle();
   }
