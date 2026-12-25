@@ -162,8 +162,52 @@ dialog#lightbox::backdrop{background:rgba(0,0,0,.7)}
 footer{text-align:center;color:var(--muted);padding:80px 20px 40px;font-size:.85rem}
 @media(max-width:640px){.about-grid{grid-template-columns:1fr}.nav nav{gap:12px;font-size:.85rem}}
 
-/* 모바일 폰 안에서는 스크롤바(흰 세로줄)를 화면 밖으로 밀어내 보이지 않게 한다 (스크롤은 그대로 됨) */
-.stage[data-device="mo"] .device iframe{width:calc(100% + 24px);max-width:none}
+/* PC 브라우저에서만: 폰 안 스크롤바(흰 세로줄)를 화면 밖으로 밀어낸다. 스마트폰은 스크롤바가 없어 그대로 둔다 */
+@media(hover:hover) and (pointer:fine){.stage[data-device="mo"] .device iframe{width:calc(100% + 24px);max-width:none}}
 
 /* 폰 화면 모서리: 3D 모델 화면(약 60px)과 같은 곡률로 잘라, 네모난 흰 모서리가 프레임 밖으로 삐져나오지 않게 한다 */
 .stage[data-device="mo"].three .device{border-radius:62px}
+
+/* ---------- 모바일 / 태블릿 레이아웃 ---------- */
+html{scroll-padding-top:84px}
+@media(max-width:900px){
+  main{padding:0 clamp(16px,4vw,32px)}
+}
+@media(max-width:700px){
+  html{scroll-padding-top:96px}
+  .nav{flex-direction:column;align-items:stretch;gap:8px;padding:10px 16px}
+  .nav nav{overflow-x:auto;gap:18px;font-size:.9rem;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav nav::-webkit-scrollbar{display:none}
+  .nav nav a{flex:none;padding:2px 0}
+  #theme{flex:none;margin-left:auto;position:sticky;right:0}
+  section{padding:56px 0 8px}
+  .hero{padding:56px 0 20px}
+  h1{font-size:clamp(2.1rem,10vw,3rem)}
+  .lead{font-size:1.02rem}
+  h2{font-size:1.35rem;margin-bottom:18px}
+  h2 small,h3.sub small{display:block;margin:6px 0 0;line-height:1.5}
+  h3.sub{margin:40px 0 14px}
+  .about-text{font-size:1rem}
+  .studio-stats{grid-template-columns:repeat(2,1fr);gap:10px}
+  .studio-stats li{padding:14px}
+  .studio-stats b{font-size:1.45rem}
+  .grid{grid-template-columns:1fr}
+  .grid.thumbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .steps{grid-template-columns:1fr}
+  .v-bar{padding:0 12px 10px}
+  .v-info{padding:12px 14px;gap:4px 10px}
+  .v-tabs{padding:10px 12px}
+  .v-tabs.flat{padding:20px 0 12px}
+  .dgrid,.dgrid.sns{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .skill-desc b{display:block;min-width:0}
+  .contact-list li span{width:72px}
+  .contact-list li{word-break:break-all}
+  .lb-body{padding:10px}
+  .lb-body.sns img{width:100%;min-width:0}
+  .m-head{padding:10px 14px}
+  footer{padding:56px 16px 32px}
+}
+@media(max-width:380px){
+  .nav nav{gap:14px;font-size:.84rem}
+  .studio-stats{grid-template-columns:1fr 1fr}
+}

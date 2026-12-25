@@ -123,7 +123,8 @@ export async function create({ stage, host, dev }) {
   function frameCamera() {
     const t = Math.tan(FOV * DEG / 2);
     const aspect = W / H;
-    const d = Math.max((PH / 2) / (t * 0.92), (PW / 2) / (t * aspect * 0.9));
+    const fw = W < 600 ? 0.8 : 0.9;       // 좁은 화면은 좌우 여백을 남겨 페이지를 스크롤할 수 있게
+    const d = Math.max((PH / 2) / (t * (W < 600 ? 0.82 : 0.92)), (PW / 2) / (t * aspect * fw));
     camera.aspect = aspect; camera.position.set(0, 0, d); camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
   }
 

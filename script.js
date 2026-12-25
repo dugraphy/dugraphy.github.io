@@ -200,10 +200,10 @@ function mountViewer(el, item, { lazy = true } = {}) {
   const tick = () => { const d = new Date(); clock.textContent = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
   tick(); const clockTimer = setInterval(tick, 10000);
 
-  let device = item.pages[0].device || "pc", cur = 0, loaded = false;
+  let device = item.pages[0].device || (matchMedia("(max-width:700px)").matches ? "mo" : "pc"), cur = 0, loaded = false;
   let ctrl = null, ctrlState = "none", dead = false;   // ctrlState: none | loading | ready | failed
 
-  hint.textContent = "화면에 손을 대면 폰이 멈추고 바로 조작할 수 있어요 · 떼면 다시 움직여요";
+  hint.textContent = "화면에 손을 대면 폰이 멈추고 바로 조작할 수 있어요";
 
   function ensure3D() {
     if (ctrlState !== "none" || dead) return;
