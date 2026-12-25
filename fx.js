@@ -27,16 +27,20 @@
         const f = document.createDocumentFragment();
         [...c.textContent].forEach(ch => {
           const s = document.createElement("span"), code = ch.charCodeAt(0) - 0xAC00;
-          if (code >= 0 && code <= 11171) {          // 한글 음절 → 자음·모음으로 분해
-            const cho = CHO[Math.floor(code / 588)], jung = Math.floor((code % 588) / 28), jong = JONG[code % 28], f2 = !!jong;
+          if (code >= 0 && code <= 11171) {          // 한글 음절 → 같은 글꼴의 조각(초성·중성·종성)으로 분해
+            const jung = Math.floor((code % 588) / 28), f2 = code % 28 > 0;
             const vert = [0, 1, 2, 3, 4, 5, 6, 7, 20].includes(jung), horiz = [8, 12, 13, 17, 18].includes(jung);
-            const up = f2 ? .08 : 0, S = .6;
-            const parts = [[cho, vert ? .04 : horiz ? .2 : .02, (vert ? .16 : horiz ? .02 : .02) - up],
-                           [JUNG[jung], vert ? .5 : horiz ? .2 : .32, (vert ? .16 : horiz ? .38 : .3) - up]];
-            if (f2) parts.push([jong, .24, .56]);
+            const R = (a, b, c, d) => `polygon(${a}% ${b}%,${c}% ${b}%,${c}% ${d}%,${a}% ${d}%)`;
+            let clips;
+            if (vert) clips = f2 ? [R(0, 0, 52, 58), R(52, 0, 100, 58), R(0, 58, 100, 100)] : [R(0, 0, 52, 100), R(52, 0, 100, 100)];
+            else if (horiz) clips = f2 ? [R(0, 0, 100, 40), R(0, 40, 100, 66), R(0, 66, 100, 100)] : [R(0, 0, 100, 52), R(0, 52, 100, 100)];
+            else {
+              const y = f2 ? 34 : 48, e = f2 ? 62 : 100;
+              clips = [R(0, 0, 48, y), `polygon(48% 0,100% 0,100% ${e}%,0 ${e}%,0 ${y}%,48% ${y}%)`];
+              if (f2) clips.push(R(0, 62, 100, 100));
+            }
             s.className = "syl";
-            s.innerHTML = `<span class="real">${ch}</span>` + parts.map(([t, x, y]) =>
-              `<span class="jm" style="left:${(x / S).toFixed(3)}em;top:${(y / S).toFixed(3)}em">${t}</span>`).join("");
+            s.innerHTML = `<span class="real">${ch}</span>` + clips.map(cp => `<span class="jm" style="clip-path:${cp}">${ch}</span>`).join("");
           } else { s.className = "ch"; s.textContent = ch; }
           s.style.setProperty("--i", n++);
           f.appendChild(s);
@@ -143,8 +147,7 @@
         c.style.filter = k > .02 ? `blur(${k * 3}px)` : "";
       };
       $$(".ch", h1).forEach((c, i) => scatter(c, i, .3 + .7 * conv));
-      $$(".jm", h1).forEach((c, i) => scatter(c, i * 7 + 3, (.35 + .65 * conv) * (1 - mix)));
-      $$(".syl .real", h1).forEach(r => { r.style.opacity = mix; });
+      $$(".jm", h1).forEach((c, i) => scatter(c, i * 7 + 3, .35 + .65 * conv));
       pin.style.setProperty("--gs", 3.6 - p * 2.6);
       pin.style.setProperty("--go", 1 - p * .3);
       if (cue) cue.style.opacity = 1 - clamp(p * 6);

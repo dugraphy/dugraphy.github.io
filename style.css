@@ -324,5 +324,5 @@ h1.split .ch{animation:none;opacity:.12;translate:0 0;rotate:0deg;filter:none;wi
 
 /* 한글 자모 분해 */
 .syl{position:relative;display:inline-block}
-.syl .real{display:inline-block;opacity:0}
-.syl .jm{position:absolute;font-size:.6em;line-height:1;white-space:nowrap;will-change:transform,opacity,filter}
+.syl .real{display:inline-block;visibility:hidden}
+.syl .jm{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform,opacity,filter}
