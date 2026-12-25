@@ -346,7 +346,6 @@ function thumbs(sel, list, onOpen = (i, it) => openWork(it)) {
 }
 // 레퍼런스는 포스터처럼 긴 이미지 한 장으로 보여준다 (reference/○○.html 과 같은 이름의 .jpg)
 CONFIG.refs.forEach(r => { r.full = r.pages[0].url.replace(/\.html$/, ".jpg"); });
-thumbs("#ref-grid", CONFIG.refs, i => window.openLightboxSet("ref", i));
 
 // ---------- 포스터 · 카드뉴스 ----------
 (function () {
@@ -362,7 +361,7 @@ thumbs("#ref-grid", CONFIG.refs, i => window.openLightboxSet("ref", i));
   const tabs = $("#design-tabs"), grid = $("#design-grid"), lb = $("#lightbox"), body = $("#lb-body");
   let kind = "poster", idx = 0, gridKind = "poster";
 
-  tabs.innerHTML = `<button data-k="poster">포스터 (${CONFIG.posterCount})</button><button data-k="sns">카드뉴스 (${CONFIG.snsCount})</button>`;
+  tabs.innerHTML = `<button data-k="poster">포스터 (${CONFIG.posterCount})</button><button data-k="sns">카드뉴스 (${CONFIG.snsCount})</button><button data-k="ref">상세페이지 (${CONFIG.refs.length})</button>`;
   function render(k) {
     kind = gridKind = k;
     [...tabs.children].forEach(b => b.classList.toggle("on", b.dataset.k === k));

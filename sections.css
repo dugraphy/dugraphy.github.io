@@ -75,19 +75,15 @@
   .contact-list li span{grid-column:1/-1}
 }
 
-/* ===== 섹션마다 다른 디자인 (배경색은 모두 동일) ===== */
-/* 디자인: 아주 큰 제목 + 아래 굵은 선 */
-#design > h2{font-size:clamp(2.6rem,7.5vw,6rem);letter-spacing:-.06em;line-height:1;padding-bottom:28px;border-bottom:2px solid var(--fg)}
-#design > h2 small{letter-spacing:-.01em}
-/* 기술: 글자를 아주 크게 */
+/* ===== 섹션마다 다른 디자인 (배경색 동일, 섹션 제목 크기 동일) ===== */
+.dgrid.ref{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.dgrid.ref img{aspect-ratio:4/3;object-position:top}
 #skills .chips span{font-size:clamp(1.8rem,5vw,3.6rem);letter-spacing:-.05em}
-/* 연락: 아주 큰 제목과 큰 글씨 */
-#contact > h2{font-size:clamp(3rem,10vw,8rem);letter-spacing:-.06em;line-height:1}
 #contact-text{max-width:640px}
 .contact-list li{font-size:clamp(1.2rem,3vw,2.2rem)}
-/* 소개 · 작업 방식 · 경력: 제목은 왼쪽에 고정, 내용은 오른쪽 */
+/* 작업 방식 · 경력: 제목은 왼쪽에 고정, 내용은 오른쪽 */
 @media(min-width:960px){
   #method,#career{display:grid;grid-template-columns:260px 1fr;column-gap:48px;align-items:start}
-  #method > h2,#career > h2{grid-column:1;grid-row:1/span 12;position:sticky;top:100px;margin-bottom:0;font-size:clamp(1.8rem,3vw,2.6rem)}
+  #method > h2,#career > h2{grid-column:1;grid-row:1/span 12;position:sticky;top:100px;margin-bottom:0}
   #method > :not(h2),#career > :not(h2){grid-column:2;min-width:0}
 }
