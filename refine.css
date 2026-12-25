@@ -126,3 +126,21 @@ footer{text-align:left;max-width:1040px;margin:0 auto;padding:110px clamp(20px,5
   .thumb .t-title{padding:10px 0 2px;font-size:14px}
   .thumb .t-stats{padding:0 0 4px}
 }
+
+/* ===== 섹션 제목: 레퍼런스처럼 [ 번호 / 영문 라벨 ] + 큰 한글 제목 ===== */
+section > h2{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.15;letter-spacing:-.04em;margin-bottom:44px}
+section > h2::before{display:block;margin-bottom:22px;font-size:12px;font-weight:500;line-height:1;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#about > h2::before{content:"[ 01 / About ]"}
+#works > h2::before{content:"[ 02 / Works ]"}
+#design > h2::before{content:"[ 03 / Design ]"}
+#method > h2::before{content:"[ 04 / Method ]"}
+#skills > h2::before{content:"[ 05 / Skills ]"}
+#career > h2::before{content:"[ 06 / Career ]"}
+#contact > h2::before{content:"[ 07 / Contact ]"}
+section > h2 small{margin-top:18px;font-size:15px;letter-spacing:-.01em}
+h3.sub{padding-top:22px;border-top:1px solid var(--fg);font-size:1.4rem;letter-spacing:-.03em}
+@keyframes titleIn{from{opacity:0;clip-path:inset(0 100% 0 0);translate:-28px 0}to{opacity:1;clip-path:inset(0 0 0 0);translate:0 0}}
+@media(max-width:700px){
+  section > h2{font-size:1.9rem;margin-bottom:28px}
+  section > h2::before{margin-bottom:16px}
+}
