@@ -174,7 +174,7 @@ const MO_H = 844;    // 모바일 화면 세로 (iPhone 15 Pro 비율)
 // 3D 폰(three.js)은 모바일 화면이 필요할 때 처음 불러온다 (처음 접속 속도를 위해)
 let phone3dPromise = null;
 const load3D = () => phone3dPromise ||= window.Phone3D ? Promise.resolve(window.Phone3D)
-  : import("./phone3d.js?v=12").then(() => window.Phone3D);
+  : import("./phone3d.js?v=13").then(() => window.Phone3D);
 
 // el 안에 "페이지 탭 + PC/모바일 전환 + iframe" 뷰어를 만든다 (모바일은 아이폰 15 Pro 3D 모델)
 function mountViewer(el, item, { lazy = true } = {}) {

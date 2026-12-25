@@ -181,7 +181,12 @@ html{scroll-padding-top:84px}
   .nav{flex-wrap:wrap;align-items:center;padding:10px 16px}
   .nav .burger{display:flex}
   .nav nav{display:none;order:3;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;font-size:1rem;padding-top:8px}
-  .nav.open nav{display:flex}
+  .nav.open{position:fixed;inset:0;height:100dvh;overflow-y:auto;background:var(--bg);display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;align-items:center}
+  .nav.open nav{display:flex;grid-column:1/-1;min-height:0;align-self:stretch}
+  .nav.open nav #theme{margin-top:auto}
+  .gnb-foot{display:flex;flex-direction:column;gap:2px;padding:10px 4px 18px;font-size:.78rem;color:var(--muted,#888)}
+  .nav nav .gnb-foot a{border:0;padding:3px 0}
+  html:has(.nav.open){overflow:hidden}
   .nav nav a{padding:13px 4px;border-top:1px solid var(--line)}
   .nav nav #theme{align-self:flex-start;margin:8px 0 4px}
   #theme{flex:none;margin-left:auto;position:sticky;right:0}
@@ -263,3 +268,6 @@ html{scroll-padding-top:84px}
 .nav.open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .nav.open .burger i:nth-child(2){opacity:0}
 .nav.open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.gnb-foot{display:none}
+@media(max-width:700px){.nav nav .gnb-foot{display:flex}}
