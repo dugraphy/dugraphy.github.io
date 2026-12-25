@@ -172,7 +172,7 @@
   const enter = el => { const r = el.getBoundingClientRect(); return clamp((vh() - r.top) / (vh() * .6)); };
 
   const viewer = $("#viewer");
-  const par = $$(".grid > .card, .steps li").map((el, i) => ({ el, k: ((i % 3) - 1) * 14 }));
+  const par = [].map((el, i) => ({ el, k: ((i % 3) - 1) * 14 }));
   const focusItems = $$(".steps li, .timeline .row");
   const secs = ["about", "works", "design", "method", "skills", "career", "contact"].map(id => $("#" + id)).filter(Boolean);
   const links = $$(".nav nav a");

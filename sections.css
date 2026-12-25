@@ -1,0 +1,76 @@
+/* ===== 섹션별 디자인 + 인터랙션 (sections.js) — 스크롤·클릭 기반, 마우스 올림 효과 없음 ===== */
+
+/* 소개: 큰 문장, 스크롤하면 단어가 진해짐 */
+.about-text{max-width:900px;font-size:clamp(1.25rem,2.4vw,1.85rem);line-height:1.6;letter-spacing:-.03em;font-weight:500}
+.about-text.scrub .w{color:var(--muted);opacity:.38;transition:opacity .3s,color .3s}
+.about-text.scrub .w.lit{color:var(--fg);opacity:1}
+.studio-stats{margin-top:56px}
+
+/* 작업 방식: 서비스 = 클릭으로 펼치는 목록 */
+#studio-services.acc{grid-template-columns:1fr;gap:0;border-bottom:1px solid var(--fg)}
+#studio-services.acc .card{display:grid;grid-template-columns:140px 1fr 36px;column-gap:20px;align-items:baseline;padding:26px 0;border-top:1px solid var(--fg);cursor:pointer;position:static;top:auto}
+#studio-services.acc .card + .card{border-top-color:var(--line)}
+#studio-services.acc .card .period{grid-column:1;grid-row:1}
+#studio-services.acc .card h3{grid-column:2;grid-row:1;font-size:clamp(1.25rem,2.6vw,1.9rem);letter-spacing:-.035em}
+#studio-services.acc .card::after{content:"+";grid-column:3;grid-row:1;justify-self:end;font-size:1.6rem;font-weight:300;line-height:1;transition:transform .3s}
+#studio-services.acc .card.open::after{transform:rotate(45deg)}
+#studio-services.acc .card p{grid-column:2;grid-row:2;margin:0;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .3s,margin .3s}
+#studio-services.acc .card.open p{max-height:160px;opacity:1;margin-top:14px}
+#studio-services.acc .card:focus-visible{outline:1px dashed var(--fg);outline-offset:4px}
+
+/* 진행 과정: 번호가 큰 세로 목록, 스크롤하면 선이 그려지고 단계가 켜짐 */
+.steps{grid-template-columns:1fr;gap:0;position:relative}
+.steps::before,.steps::after{content:"";position:absolute;left:0;top:0;width:1px;height:100%;background:var(--line)}
+.steps::after{background:var(--fg);height:calc(var(--prog,0) * 100%)}
+.steps li{display:grid;grid-template-columns:110px minmax(140px,.7fr) 1.3fr;align-items:baseline;gap:6px 24px;padding:26px 0 26px 28px;border-top:0;border-bottom:1px solid var(--line);position:relative;top:auto;opacity:.4;transition:opacity .4s}
+.steps li.passed{opacity:1}
+.steps i{font-size:2.4rem;font-weight:600;letter-spacing:-.05em;color:var(--fg);line-height:1;text-transform:none}
+.steps b{font-size:1.3rem;letter-spacing:-.03em}
+.steps span{font-size:14.5px}
+
+/* 기술: 클릭하면 패널이 바뀜 */
+.chips{gap:6px 26px}
+.chips span{border:0;padding:0;font-size:clamp(1.3rem,3vw,2.2rem);font-weight:700;letter-spacing:-.04em;color:var(--muted);cursor:pointer;transition:color .2s;line-height:1.35}
+.chips span.on{color:var(--fg);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.chips span:focus-visible{outline:1px dashed var(--fg);outline-offset:4px}
+.skill-panel{margin-top:40px;padding-top:22px;border-top:1px solid var(--fg);display:grid;grid-template-columns:140px 1fr;gap:8px 20px;min-height:110px}
+.skill-panel small{grid-row:1/3;font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--muted);padding-top:8px}
+.skill-panel strong{font-size:1.5rem;letter-spacing:-.035em}
+.skill-panel p{margin:0;font-size:15px;color:var(--muted)}
+.skill-panel.swap strong,.skill-panel.swap p{animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* 경력: 스크롤하면 선이 그려짐 */
+.timeline{position:relative;border-left:0;margin-left:0}
+.timeline::before,.timeline::after{content:"";position:absolute;left:0;top:0;width:1px;height:100%;background:var(--line)}
+.timeline::after{background:var(--fg);height:calc(var(--prog,0) * 100%)}
+.timeline .row{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:0 0 38px 28px;align-items:baseline}
+.timeline .row::before{left:-3px;top:11px}
+.timeline .when{font-size:14px;color:var(--muted);letter-spacing:-.01em}
+.timeline .what{font-size:clamp(1.1rem,2vw,1.4rem);letter-spacing:-.03em;font-weight:600}
+
+/* 연락: 큰 문장 + 클릭하면 복사 */
+#contact-text{font-size:clamp(1.25rem,2.4vw,1.85rem);line-height:1.6;letter-spacing:-.03em;font-weight:500;max-width:900px;margin:0 0 44px}
+.contact-list{margin-bottom:36px;border-bottom:1px solid var(--line)}
+.contact-list li{display:grid;grid-template-columns:140px 1fr auto;align-items:center;gap:12px;padding:18px 0;border-top:1px solid var(--line);font-size:clamp(1.05rem,2vw,1.5rem);letter-spacing:-.03em;font-weight:600}
+.contact-list li span{width:auto;font-size:12px}
+.contact-list .cp{font:inherit;font-size:12px;font-weight:500;letter-spacing:.02em;padding:6px 14px;background:none;border:1px solid var(--fg);color:var(--fg);cursor:pointer;border-radius:0}
+.contact-list .cp:active{background:var(--fg);color:var(--bg)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--fg);color:var(--bg);padding:12px 20px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:.3s;z-index:70}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:700px){
+  #studio-services.acc .card{grid-template-columns:1fr 30px;row-gap:0;padding:20px 0}
+  #studio-services.acc .card .period{grid-column:1/-1;grid-row:1;margin-bottom:6px}
+  #studio-services.acc .card h3{grid-column:1;grid-row:2}
+  #studio-services.acc .card::after{grid-column:2;grid-row:2}
+  #studio-services.acc .card p{grid-column:1/-1;grid-row:3}
+  .steps li{grid-template-columns:64px 1fr;padding-left:20px}
+  .steps li span{grid-column:2}
+  .steps i{font-size:1.8rem}
+  .skill-panel{grid-template-columns:1fr}
+  .skill-panel small{grid-row:auto}
+  .timeline .row{grid-template-columns:1fr;gap:4px;padding-left:20px}
+  .contact-list li{grid-template-columns:1fr auto;row-gap:4px}
+  .contact-list li span{grid-column:1/-1}
+}
