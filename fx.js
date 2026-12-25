@@ -17,8 +17,6 @@
   onScroll();
 
   // 2) 히어로 제목: 글자가 한 자씩 튀어 오름
-  const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", JUNG = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ";
-  const JONG = ["", "ㄱ", "ㄲ", "ㄳ", "ㄴ", "ㄵ", "ㄶ", "ㄷ", "ㄹ", "ㄺ", "ㄻ", "ㄼ", "ㄽ", "ㄾ", "ㄿ", "ㅀ", "ㅁ", "ㅂ", "ㅄ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
   const h1 = $("#hero-title");
   if (h1) {
     let n = 0;
@@ -27,20 +25,9 @@
         const f = document.createDocumentFragment();
         [...c.textContent].forEach(ch => {
           const s = document.createElement("span"), code = ch.charCodeAt(0) - 0xAC00;
-          if (code >= 0 && code <= 11171) {          // 한글 음절 → 같은 글꼴의 조각(초성·중성·종성)으로 분해
-            const jung = Math.floor((code % 588) / 28), f2 = code % 28 > 0;
-            const vert = [0, 1, 2, 3, 4, 5, 6, 7, 20].includes(jung), horiz = [8, 12, 13, 17, 18].includes(jung);
-            const R = (a, b, c, d) => `polygon(${a}% ${b}%,${c}% ${b}%,${c}% ${d}%,${a}% ${d}%)`;
-            let clips;
-            if (vert) clips = f2 ? [R(0, 0, 52, 58), R(52, 0, 100, 58), R(0, 58, 100, 100)] : [R(0, 0, 52, 100), R(52, 0, 100, 100)];
-            else if (horiz) clips = f2 ? [R(0, 0, 100, 40), R(0, 40, 100, 66), R(0, 66, 100, 100)] : [R(0, 0, 100, 52), R(0, 52, 100, 100)];
-            else {
-              const y = f2 ? 34 : 48, e = f2 ? 62 : 100;
-              clips = [R(0, 0, 48, y), `polygon(48% 0,100% 0,100% ${e}%,0 ${e}%,0 ${y}%,48% ${y}%)`];
-              if (f2) clips.push(R(0, 62, 100, 100));
-            }
+          if (code >= 0 && code <= 11171) {          // 한글 음절: 글자 모양(획 덩어리)대로 조각내기 — buildPieces()가 채움
             s.className = "syl";
-            s.innerHTML = `<span class="real">${ch}</span>` + clips.map(cp => `<span class="jm" style="clip-path:${cp}">${ch}</span>`).join("");
+            s.innerHTML = `<span class="real">${ch}</span>`;
           } else { s.className = "ch"; s.textContent = ch; }
           s.style.setProperty("--i", n++);
           f.appendChild(s);
@@ -52,6 +39,53 @@
     split(h1);
     $$(".syl, .ch", h1).forEach(e => e.setAttribute("aria-hidden", "true"));
     h1.classList.add("split");
+    // 글자를 실제 글꼴로 그린 뒤, 서로 붙어 있지 않은 획 덩어리(자음·모음)별로 분리해서 조각으로 만든다
+    const buildPieces = () => {
+      const S = Math.max(2, (devicePixelRatio || 1) * 1.6);
+      $$(".syl", h1).forEach(syl => {
+        const real = $(".real", syl), ch = real.textContent, cs = getComputedStyle(real);
+        const size = parseFloat(cs.fontSize), H = real.offsetHeight;
+        const cv = document.createElement("canvas"), ctx = cv.getContext("2d", { willReadFrequently: true });
+        ctx.font = `${cs.fontWeight} ${size * S}px ${cs.fontFamily}`;
+        const adv = ctx.measureText(ch).width / S, W = Math.ceil(adv) + 2;
+        cv.width = Math.ceil(W * S); cv.height = Math.ceil(H * S);
+        ctx.font = `${cs.fontWeight} ${size * S}px ${cs.fontFamily}`;
+        ctx.fillStyle = cs.color; ctx.textBaseline = "alphabetic";
+        const m = ctx.measureText(ch), asc = m.fontBoundingBoxAscent ?? size * .88, desc = m.fontBoundingBoxDescent ?? size * .12;
+        ctx.fillText(ch, 1 * S, (cv.height - (asc + desc)) / 2 + asc);
+        const img = ctx.getImageData(0, 0, cv.width, cv.height), d = img.data, w = cv.width, h = cv.height;
+        const lab = new Int32Array(w * h), comps = [];
+        for (let i = 0; i < w * h; i++) {
+          if (lab[i] || d[i * 4 + 3] < 8) continue;
+          const id = comps.length + 1, stack = [i], px = [];
+          lab[i] = id;
+          while (stack.length) {
+            const p = stack.pop(); px.push(p);
+            const x = p % w, y = (p / w) | 0;
+            for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+              const nx = x + dx, ny = y + dy;
+              if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+              const q = ny * w + nx;
+              if (!lab[q] && d[q * 4 + 3] >= 8) { lab[q] = id; stack.push(q); }
+            }
+          }
+          comps.push(px);
+        }
+        $$(".jm", syl).forEach(e => e.remove());
+        comps.forEach(px => {
+          const c2 = document.createElement("canvas"); c2.width = w; c2.height = h;
+          const x2 = c2.getContext("2d"), o = x2.createImageData(w, h);
+          for (const p of px) { const k = p * 4; o.data[k] = d[k]; o.data[k + 1] = d[k + 1]; o.data[k + 2] = d[k + 2]; o.data[k + 3] = d[k + 3]; }
+          x2.putImageData(o, 0, 0);
+          c2.className = "jm"; c2.style.width = W + "px"; c2.style.left = "-1px"; c2.style.height = H + "px";
+          syl.appendChild(c2);
+        });
+        syl.style.setProperty("--w", adv + "px");
+      });
+      if (window.__fxFrame) window.__fxFrame();
+    };
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(buildPieces);
+    let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(buildPieces, 250); });
   }
 
   // 3) 히어로: 스크롤하는 동안 화면에 고정(sticky)되어 장면이 바뀜
@@ -163,6 +197,7 @@
     secs.forEach(s2 => { if (s2.getBoundingClientRect().top < vh() * .4) cur = s2.id; });
     links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
   }
+  window.__fxFrame = frame;
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   addEventListener("scroll", req, { passive: true });
   addEventListener("resize", req);
