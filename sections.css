@@ -7,7 +7,7 @@
 .studio-stats{margin-top:56px}
 
 /* 작업 방식: 서비스 = 클릭으로 펼치는 목록 */
-#studio-services.acc{grid-template-columns:1fr;gap:0;border-bottom:1px solid var(--fg)}
+#studio-services.acc{grid-template-columns:1fr;gap:0;margin-bottom:8px}
 #studio-services.acc .card{display:grid;grid-template-columns:140px 1fr 36px;column-gap:20px;align-items:baseline;padding:26px 0;border-top:1px solid var(--fg);cursor:pointer;position:static;top:auto}
 #studio-services.acc .card + .card{border-top-color:var(--line)}
 #studio-services.acc .card .period{grid-column:1;grid-row:1}

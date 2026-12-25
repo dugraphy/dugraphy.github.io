@@ -133,12 +133,12 @@ section > h2::before{display:block;margin-bottom:22px;font-size:12px;font-weight
 #about > h2::before{content:"[ 01 / About ]"}
 #works > h2::before{content:"[ 02 / Works ]"}
 #design > h2::before{content:"[ 03 / Design ]"}
-#method > h2::before{content:"[ 04 / Method ]"}
+#method > h2::before{content:"[ 04 / Role ]"}
 #skills > h2::before{content:"[ 05 / Skills ]"}
 #career > h2::before{content:"[ 06 / Career ]"}
 #contact > h2::before{content:"[ 07 / Contact ]"}
 section > h2 small{margin-top:18px;font-size:15px;letter-spacing:-.01em}
-h3.sub{padding-top:22px;border-top:1px solid var(--fg);font-size:1.4rem;letter-spacing:-.03em}
+h3.sub{font-size:1.4rem;letter-spacing:-.03em}
 @keyframes titleIn{from{opacity:0;clip-path:inset(0 100% 0 0);translate:-28px 0}to{opacity:1;clip-path:inset(0 0 0 0);translate:0 0}}
 @media(max-width:700px){
   section > h2{font-size:1.9rem;margin-bottom:28px}
