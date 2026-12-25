@@ -174,7 +174,7 @@ const MO_H = 844;    // 모바일 화면 세로 (iPhone 15 Pro 비율)
 // 3D 폰(three.js)은 모바일 화면이 필요할 때 처음 불러온다 (처음 접속 속도를 위해)
 let phone3dPromise = null;
 const load3D = () => phone3dPromise ||= window.Phone3D ? Promise.resolve(window.Phone3D)
-  : import("./phone3d.js?v=13").then(() => window.Phone3D);
+  : import("./phone3d.js?v=29").then(() => window.Phone3D);
 
 // el 안에 "페이지 탭 + PC/모바일 전환 + iframe" 뷰어를 만든다 (모바일은 아이폰 15 Pro 3D 모델)
 function mountViewer(el, item, { lazy = true } = {}) {
@@ -288,36 +288,17 @@ function mountViewer(el, item, { lazy = true } = {}) {
   return { stop() { dead = true; clearInterval(clockTimer); clearTimeout(waitTimer); frame.src = "about:blank"; if (ctrl) ctrl.dispose(); } };
 }
 
-// 메인 뷰어 + 작업 카드(카테고리 필터)
+// 작업 카드(카테고리 필터) → 누르면 팝업에서 PC/모바일 화면 보기
 (function () {
   const W = CONFIG.works;
-  const viewer = $("#viewer");
-  viewer.innerHTML = `<div class="v-info"></div><div class="v-mount"></div>`;
-  const info = viewer.querySelector(".v-info"), mount = viewer.querySelector(".v-mount");
   const filter = $("#case-filter"), grid = $("#case-grid");
-  let current = -1, cat = "all";
-
-  function pick(i, { lazy = false } = {}) {
-    current = i;
-    const s = W[i];
-    info.innerHTML = `<span class="period">${esc(CAT[s.cat])}</span>
-      <strong>${esc(s.title)}</strong>
-      ${s.type ? `<span class="muted">${esc(s.type)}</span>` : ""}
-      ${s.period ? `<span class="muted">${esc(s.period)}</span>` : ""}
-      ${s.share ? `<span class="share">${esc(s.share)}</span>` : ""}
-      <span class="tags">${s.tags.map(t => `<i>${esc(t)}</i>`).join("")}</span>`;
-    mount.innerHTML = "";
-    mountViewer(mount, s, { lazy });
-    [...grid.children].forEach(b => b.classList.toggle("on", +b.dataset.i === i));
-  }
 
   const cats = [["all", "ALL"], ...Object.entries(CAT)];
   filter.innerHTML = cats.map(([k, l]) => `<button data-c="${k}">${l}</button>`).join("");
   function render(c) {
-    cat = c;
     [...filter.children].forEach(b => b.classList.toggle("on", b.dataset.c === c));
     grid.innerHTML = W.map((w, i) => ({ w, i })).filter(({ w }) => c === "all" || w.cat === c).map(({ w, i }) => `
-      <button class="thumb${i === current ? " on" : ""}" data-i="${i}">
+      <button class="thumb" data-i="${i}">
         <img src="${esc(w.img)}" alt="${esc(w.title)} 시안" loading="lazy" decoding="async" onload="this.classList.add('ld')">
         <span class="t-title">${esc(w.title)}</span>
         <span class="t-stats">${esc(CAT[w.cat])}${w.type ? " · " + esc(w.type) : ""}</span>
@@ -326,20 +307,24 @@ function mountViewer(el, item, { lazy = true } = {}) {
   filter.onclick = e => { const b = e.target.closest("button"); if (b) render(b.dataset.c); };
   grid.onclick = e => {
     const b = e.target.closest(".thumb");
-    if (!b) return;
-    pick(+b.dataset.i);
-    viewer.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (b) openWork(W[+b.dataset.i]);
   };
   render("all");
-  pick(0, { lazy: true });
 })();
 
 // 레퍼런스 썸네일 → 팝업 뷰어
 const modal = $("#modal");
 let modalView = null;
-function openModal(item) {
-  $("#m-title").textContent = item.title;
-  modalView = mountViewer($("#m-viewer"), item, { lazy: false });
+function openWork(s) {
+  $("#m-title").textContent = s.title;
+  const box = $("#m-viewer");
+  box.innerHTML = `<div class="v-info"><span class="period">${esc(CAT[s.cat])}</span>
+      ${s.type ? `<span class="muted">${esc(s.type)}</span>` : ""}
+      ${s.period ? `<span class="muted">${esc(s.period)}</span>` : ""}
+      ${s.share ? `<span class="share">${esc(s.share)}</span>` : ""}
+      <span class="tags">${s.tags.map(t => `<i>${esc(t)}</i>`).join("")}</span></div><div class="v-mount"></div>`;
+  modalView && modalView.stop();
+  modalView = mountViewer(box.querySelector(".v-mount"), s, { lazy: false });
   modal.showModal();
 }
 function closeModal() { modal.close(); }
@@ -350,7 +335,7 @@ modal.addEventListener("close", () => {
 modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 $("#m-close").onclick = closeModal;
 
-function thumbs(sel, list, onOpen = openModal) {
+function thumbs(sel, list, onOpen = (i, it) => openWork(it)) {
   $(sel).innerHTML = list.map((w, i) => `
     <button class="thumb" data-i="${i}">
       <img src="${esc(w.img)}" alt="${esc(w.title)} 시안" loading="lazy" decoding="async" onload="this.classList.add('ld')">

@@ -327,3 +327,7 @@ h1.split .ch{animation:none;opacity:.12;translate:0 0;rotate:0deg;filter:none;wi
 .syl{position:relative;display:inline-block}
 .syl .real{display:inline-block;visibility:hidden}
 .syl .jm{position:absolute;left:0;top:0;will-change:transform,opacity,filter;pointer-events:none}
+
+/* 작업 팝업: 정보 줄 + 뷰어 */
+.in-modal .v-mount{flex:1;display:flex;flex-direction:column;min-height:0}
+.in-modal .v-info{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:0 20px 8px}
