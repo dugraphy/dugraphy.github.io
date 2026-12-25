@@ -104,7 +104,7 @@
       <div class="ide-tabs">${Object.keys(NAMES).map(k => `<span data-f="${k}">${NAMES[k]}</span>`).join("")}</div>
       <span class="ide-run">▶ 실행</span></div>
     <div class="ide-body"><pre class="ide-code" aria-label="타이어 온 메인 히어로 원본 코드 (HTML, CSS, JS)"></pre>
-      <div class="ide-out" aria-hidden="true"><img src="img/dg/tireon.jpg" alt="타이어 온 메인 화면">
+      <div class="ide-out" aria-hidden="true"><img src="img/dg/tireon.jpg" alt="타이어 온 메인 화면"><iframe class="ide-frame" title="타이어 온 메인 화면" tabindex="-1" loading="lazy"></iframe>
         <div class="ide-ctl"><a href="https://tireon.co.kr/" target="_blank" rel="noopener">tireon.co.kr ↗</a></div></div></div></div>`;
   const place = () => { const m = $(".fx-marquee"), ab = $("#about"); if (m) m.after(tk); else if (ab) ab.before(tk); };
   setTimeout(place, 0);
@@ -132,8 +132,19 @@
     pre.scrollTop = pre.scrollHeight;
   };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // 결과 화면은 실제 사이트를 선명하게 그려 보여줌 (1440px 화면을 상자 크기에 맞춰 축소, 클릭 불가)
+  const out = $(".ide-out", tk), ifr = $(".ide-frame", tk);
+  const FW = 1440;
+  const fit = () => {
+    const k = out.clientWidth / FW;
+    ifr.style.width = (FW + 24) + "px"; ifr.style.height = (out.clientHeight / k) + "px";
+    ifr.style.transform = `scale(${k})`;
+  };
+  new ResizeObserver(fit).observe(out);
+  ifr.addEventListener("load", () => ifr.classList.add("ld"));
 
   async function cycle() {
+    if (!ifr.src) ifr.src = "https://tireon.co.kr/";
     ide.classList.remove("play"); run.classList.remove("ready", "pressed");
     $(".ide-out", tk).setAttribute("aria-hidden", "true");
     for (const f of ["html", "css", "js"]) {
