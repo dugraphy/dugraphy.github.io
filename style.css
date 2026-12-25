@@ -78,12 +78,11 @@ h3.sub small{font-size:.8rem;font-weight:400;color:var(--muted);margin-left:8px}
 .home-ind i{display:block;width:134px;height:5px;border-radius:3px;background:#000}
 .stage.three .device{left:auto;top:auto;transform-origin:50% 50%}
 .gl{position:absolute;inset:0;width:100%;height:100%;display:none!important;pointer-events:none}
-.floor,.hint,.loading3d{display:none}
+.floor,.hint{display:none}
 .stage[data-device="mo"]{background:radial-gradient(ellipse at 50% 92%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 62%),color-mix(in srgb,var(--fg) 6%,var(--bg))}
 .stage[data-device="mo"] .floor{display:block;position:absolute;left:50%;bottom:5%;width:min(300px,60%);height:30px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(0,0,0,.35),transparent 70%);filter:blur(6px)}
 .stage[data-device="mo"].three .gl{display:block!important}
 .stage[data-device="mo"].three .hint{display:block;position:absolute;left:0;right:0;bottom:12px;margin:0;text-align:center;font-size:.78rem;color:var(--muted);z-index:4;pointer-events:none}
-.stage.is-loading .loading3d{display:block;position:absolute;inset:0;margin:0;display:grid;place-items:center;color:var(--muted);font-size:.9rem;z-index:5;pointer-events:none}
 .stage[data-device="mo"].is-loading .device{visibility:hidden}
 /* 3D를 못 불러왔을 때(오프라인 등): 정면 폰 틀 */
 .stage.flat-phone[data-device="mo"] .device{left:50%;top:50%;transform-origin:center;border:10px solid #1c1c22;border-radius:48px;box-sizing:content-box;box-shadow:0 30px 60px -10px rgba(0,0,0,.45),0 0 0 2px #3a3a44}
@@ -139,7 +138,9 @@ dialog#lightbox::backdrop{background:rgba(0,0,0,.7)}
 .lb-body.poster img{max-width:min(720px,100%);height:auto}
 .lb-body.sns{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start}
 .lb-body.sns img{width:calc(33.33% - 8px);min-width:260px;height:auto}
-.lb-body img{border-radius:8px;background:var(--line)}
+.lb-body img{border-radius:8px;background:var(--line) center/cover no-repeat}
+.lb-body.poster img:not(.ld){aspect-ratio:1/1.4;width:min(720px,100%)}
+.lb-body.sns img:not(.ld){aspect-ratio:1/1}
 .thumb.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
 .v-note{margin:0;padding:10px 18px;font-size:.85rem;color:var(--muted)}
 .stage.img{aspect-ratio:auto;height:auto;max-height:70vh;overflow:auto;background:var(--bg)}
@@ -220,3 +221,22 @@ html{scroll-padding-top:84px}
   dialog#lightbox{width:94vw;max-height:88vh}
   dialog#modal{width:96vw;height:90vh}
 }
+
+/* ---------- 로딩 중 회색 자리표시(스켈레톤) ---------- */
+:root{--sk:color-mix(in srgb,var(--fg) 9%,var(--bg));--sk2:color-mix(in srgb,var(--fg) 3%,var(--bg))}
+@keyframes sk{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.skel,.skel i,.thumb img:not(.ld),.dgrid img:not(.ld){background:linear-gradient(90deg,var(--sk) 30%,var(--sk2) 50%,var(--sk) 70%);background-size:300% 100%;animation:sk 1.5s ease-in-out infinite}
+.skel{display:none;position:absolute;inset:0;z-index:6;pointer-events:none;animation:none;background:color-mix(in srgb,var(--fg) 5%,var(--bg))}
+.stage.wait .skel{display:block}
+.skel i{position:absolute;border-radius:8px;display:block}
+/* PC: 상단바 · 큰 이미지 · 문구 자리 */
+.stage[data-device="pc"] .skel i:nth-child(1){left:3%;top:5%;width:20%;height:5%}
+.stage[data-device="pc"] .skel i:nth-child(2){left:3%;top:15%;width:94%;height:50%}
+.stage[data-device="pc"] .skel i:nth-child(3){left:3%;top:71%;width:46%;height:7%}
+.stage[data-device="pc"] .skel i:nth-child(4){left:3%;top:82%;width:30%;height:5%}
+/* 모바일: 폰 모양 + 화면 안쪽 */
+.stage[data-device="mo"] .skel i:nth-child(1){left:50%;top:48%;width:min(300px,62%);height:min(640px,86%);transform:translate(-50%,-50%);border-radius:44px;animation:none;background:color-mix(in srgb,var(--fg) 14%,var(--bg))}
+.stage[data-device="mo"] .skel i:nth-child(2){left:50%;top:48%;width:calc(min(300px,62%) - 16px);height:calc(min(640px,86%) - 16px);transform:translate(-50%,-50%);border-radius:36px}
+.stage[data-device="mo"] .skel i:nth-child(3){left:50%;top:calc(48% - min(320px,43%) + 22px);width:84px;height:22px;transform:translateX(-50%);border-radius:12px;animation:none;background:color-mix(in srgb,var(--fg) 14%,var(--bg))}
+.stage[data-device="mo"] .skel i:nth-child(4){display:none}
+.thumb img:not(.ld),.dgrid img:not(.ld){color:transparent}

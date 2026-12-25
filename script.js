@@ -171,6 +171,11 @@ const PC_W = 1920;   // PC 화면 해상도 1920 x 1080 (뷰어 비율 16:9)
 const MO_W = 390;    // 모바일 화면 가로폭
 const MO_H = 844;    // 모바일 화면 세로 (iPhone 15 Pro 비율)
 
+// 3D 폰(three.js)은 모바일 화면이 필요할 때 처음 불러온다 (처음 접속 속도를 위해)
+let phone3dPromise = null;
+const load3D = () => phone3dPromise ||= window.Phone3D ? Promise.resolve(window.Phone3D)
+  : import("./phone3d.js?v=9").then(() => window.Phone3D);
+
 // el 안에 "페이지 탭 + PC/모바일 전환 + iframe" 뷰어를 만든다 (모바일은 아이폰 15 Pro 3D 모델)
 function mountViewer(el, item, { lazy = true } = {}) {
   const phoneOnly = matchMedia("(max-width:700px)").matches;
@@ -192,7 +197,7 @@ function mountViewer(el, item, { lazy = true } = {}) {
         <div class="home-ind"><i></i></div>
       </div></div>
       <p class="hint"></p>
-      <p class="loading3d">3D 폰 불러오는 중…</p>
+      <div class="skel" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>`;
   const stage = el.querySelector(".stage"), host = el.querySelector(".css-host"), dev = el.querySelector(".device");
   const frame = el.querySelector("iframe"), hint = el.querySelector(".hint");
@@ -204,30 +209,25 @@ function mountViewer(el, item, { lazy = true } = {}) {
 
   let device = pages[0].device || (phoneOnly ? "mo" : "pc"), cur = 0, loaded = false;
   let ctrl = null, ctrlState = "none", dead = false;   // ctrlState: none | loading | ready | failed
+  let frameReady = false, waitTimer = 0;
+  // 사이트나 3D 폰이 준비되기 전에는 회색 자리표시(스켈레톤)를 보여준다
+  const updateWait = () => stage.classList.toggle("wait", !frameReady || ctrlState === "loading");
+  frame.addEventListener("load", () => { frameReady = true; updateWait(); });
 
   hint.textContent = "화면에 손을 대면 폰이 멈추고 바로 조작할 수 있어요";
 
   function ensure3D() {
     if (ctrlState !== "none" || dead) return;
-    ctrlState = "loading"; stage.classList.add("is-loading");
-    const start = () => {
-      window.Phone3D.create({ stage, host, dev }).then(c => {
-        if (dead) { c.dispose(); return; }
-        ctrl = c; ctrlState = "ready";
-        stage.classList.remove("is-loading"); stage.classList.add("three");
-        layout(); if (device === "mo") ctrl.enter();
-      }).catch(err => fail(err));
-    };
-    const fail = err => {
+    ctrlState = "loading"; stage.classList.add("is-loading"); updateWait();
+    load3D().then(P => P.create({ stage, host, dev })).then(c => {
+      if (dead) { c.dispose(); return; }
+      ctrl = c; ctrlState = "ready";
+      stage.classList.remove("is-loading"); stage.classList.add("three"); updateWait();
+      layout(); if (device === "mo") ctrl.enter();
+    }).catch(err => {
       console.warn("3D 폰을 불러오지 못해 평면 폰으로 보여줍니다:", err);
-      ctrlState = "failed"; stage.classList.remove("is-loading"); stage.classList.add("flat-phone"); layout();
-    };
-    if (window.Phone3D) start();
-    else if (window.Phone3DFailed) fail(new Error("module load failed"));
-    else {
-      addEventListener("phone3d-ready", start, { once: true });
-      addEventListener("phone3d-fail", () => fail(new Error("module load failed")), { once: true });
-    }
+      ctrlState = "failed"; stage.classList.remove("is-loading"); stage.classList.add("flat-phone"); updateWait(); layout();
+    });
   }
 
   function layout() {
@@ -251,7 +251,7 @@ function mountViewer(el, item, { lazy = true } = {}) {
       else if (ctrlState === "failed") {            // 3D를 못 불러왔을 때: 정면 폰 틀
         const s = Math.min(1, (w - 60) / (MO_W + 20), (h - 40) / (MO_H + 20));
         dev.style.transform = `translate(-50%,-50%) scale(${s})`;
-      } else ensure3D();
+      } else if (loaded) ensure3D();
     }
     segBtns.forEach(b => b.classList.toggle("on", b.dataset.d === device));
   }
@@ -261,7 +261,10 @@ function mountViewer(el, item, { lazy = true } = {}) {
     const was = device;
     if (p.device) device = p.device;
     [...pagesEl.children].forEach((b, k) => b.classList.toggle("on", k === i));
-    if (load) { frame.src = p.url; loaded = true; }
+    if (load) {
+      frameReady = false; updateWait(); clearTimeout(waitTimer); waitTimer = setTimeout(() => { frameReady = true; updateWait(); }, 20000);
+      frame.src = p.url; loaded = true;
+    }
     layout();
     if (device === "mo" && was !== "mo" && ctrl) ctrl.enter();
   }
@@ -282,7 +285,7 @@ function mountViewer(el, item, { lazy = true } = {}) {
       if (ents[0].isIntersecting) { if (!loaded) show(cur); ob.disconnect(); }
     }, { rootMargin: "300px" }).observe(el);
   } else show(0);
-  return { stop() { dead = true; clearInterval(clockTimer); frame.src = "about:blank"; if (ctrl) ctrl.dispose(); } };
+  return { stop() { dead = true; clearInterval(clockTimer); clearTimeout(waitTimer); frame.src = "about:blank"; if (ctrl) ctrl.dispose(); } };
 }
 
 // 메인 뷰어 + 작업 카드(카테고리 필터)
@@ -315,7 +318,7 @@ function mountViewer(el, item, { lazy = true } = {}) {
     [...filter.children].forEach(b => b.classList.toggle("on", b.dataset.c === c));
     grid.innerHTML = W.map((w, i) => ({ w, i })).filter(({ w }) => c === "all" || w.cat === c).map(({ w, i }) => `
       <button class="thumb${i === current ? " on" : ""}" data-i="${i}">
-        <img src="${esc(w.img)}" alt="${esc(w.title)} 시안" loading="lazy">
+        <img src="${esc(w.img)}" alt="${esc(w.title)} 시안" loading="lazy" decoding="async" onload="this.classList.add('ld')">
         <span class="t-title">${esc(w.title)}</span>
         <span class="t-stats">${esc(CAT[w.cat])}${w.type ? " · " + esc(w.type) : ""}</span>
       </button>`).join("");
@@ -350,7 +353,7 @@ $("#m-close").onclick = closeModal;
 function thumbs(sel, list) {
   $(sel).innerHTML = list.map((w, i) => `
     <button class="thumb" data-i="${i}">
-      <img src="${esc(w.img)}" alt="${esc(w.title)} 시안" loading="lazy">
+      <img src="${esc(w.img)}" alt="${esc(w.title)} 시안" loading="lazy" decoding="async" onload="this.classList.add('ld')">
       <span class="t-title">${esc(w.title)}</span>
       ${w.stats ? `<span class="t-stats">${esc(w.stats)}</span>` : ""}
     </button>`).join("");
@@ -377,7 +380,7 @@ thumbs("#ref-grid", CONFIG.refs);
     [...tabs.children].forEach(b => b.classList.toggle("on", b.dataset.k === k));
     grid.className = "dgrid " + k;
     grid.innerHTML = sets[k].map((w, i) =>
-      `<button data-i="${i}"><img src="${esc(w.thumb)}" alt="${esc(w.title)}" loading="lazy"></button>`).join("");
+      `<button data-i="${i}"><img src="${esc(w.thumb)}" alt="${esc(w.title)}" loading="lazy" decoding="async" onload="this.classList.add('ld')"></button>`).join("");
   }
   function open(i) {
     const list = sets[kind];
@@ -385,7 +388,7 @@ thumbs("#ref-grid", CONFIG.refs);
     const w = list[idx];
     $("#lb-title").textContent = `${w.title}  (${idx + 1} / ${list.length})`;
     body.className = "lb-body " + kind;
-    body.innerHTML = w.full.map(u => `<img src="${esc(u)}" alt="${esc(w.title)}">`).join("");
+    body.innerHTML = w.full.map((u, k) => `<img src="${esc(u)}" alt="${esc(w.title)}" decoding="async" onload="this.classList.add('ld')"${k === 0 ? ` style="background-image:url('${esc(w.thumb)}')"` : ""}>`).join("");
     body.scrollTop = 0;
     if (!lb.open) lb.showModal();
   }
