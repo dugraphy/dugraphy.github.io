@@ -104,8 +104,13 @@
       <div class="ide-tabs">${Object.keys(NAMES).map(k => `<span data-f="${k}">${NAMES[k]}</span>`).join("")}</div>
       <span class="ide-run">▶ 실행</span></div>
     <div class="ide-body"><pre class="ide-code" aria-label="타이어 온 메인 히어로 원본 코드 (HTML, CSS, JS)"></pre>
-      <div class="ide-out" aria-hidden="true"><img src="img/dg/tireon-hero.jpg" alt="타이어 온 메인 화면">
-        <div class="ide-ctl"><a href="https://tireon.co.kr/" target="_blank" rel="noopener">tireon.co.kr ↗</a></div></div></div></div>`;
+    </div>
+    <div class="ide-out" aria-hidden="true">
+      <div class="sf-bar"><i></i><i></i><i></i>
+        <span class="sf-nav"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+        <a class="sf-url" href="https://tireon.co.kr/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>tireon.co.kr</a>
+        <span class="sf-tools"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M6 12v7h12v-7"/></svg><svg viewBox="0 0 24 24"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M10 18h7a2 2 0 002-2V9"/></svg></span></div>
+      <img src="img/dg/tireon-hero.jpg" alt="타이어 온 메인 화면"></div></div>`;
   const place = () => { const m = $(".fx-marquee"), ab = $("#about"); if (m) m.after(tk); else if (ab) ab.before(tk); };
   setTimeout(place, 0);
 
