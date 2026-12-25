@@ -111,7 +111,7 @@
 @keyframes blink{50%{opacity:0}}
 /* 결과 화면: 가운데에서 위아래로 열리고, 천천히 줌아웃 + 재생 막대 */
 .ide-prog{display:none}
-.ide-out{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;clip-path:inset(50% 0 50% 0);visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif}
+.ide-out{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;clip-path:inset(50% 0 50% 0 round 10px);visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif}
 .sf-bar{flex:none;height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;background:linear-gradient(#f3f3f3,#e6e6e6);border-bottom:1px solid #cfcfcf}
 .sf-bar > i{width:12px;height:12px;border-radius:50%;background:#ff5f57;border:1px solid rgba(0,0,0,.12)}
 .sf-bar > i:nth-child(2){background:#febc2e}.sf-bar > i:nth-child(3){background:#28c840;margin-right:10px}
@@ -123,7 +123,9 @@
 
 .ide-prog b{display:block;height:100%;width:100%;background:#fff;transform:scaleX(0);transform-origin:left}
 .ide.play .ide-out{visibility:visible;animation:outOpen .8s cubic-bezier(.7,0,.2,1) forwards}
-@keyframes outOpen{to{clip-path:inset(0 0 0 0)}}
+@keyframes outOpen{to{clip-path:inset(0 0 0 0 round 10px)}}
+.ide.play{animation:ideBg 0s .8s forwards}
+@keyframes ideBg{to{background:transparent}}
 @media(prefers-reduced-motion:reduce){.ide.play .ide-out{animation-duration:.01s}.ide-run.ready,.caret{animation:none}}
 @media(max-width:700px){.term-wrap{margin-top:36px}.ide{aspect-ratio:auto;height:330px}.ide-code{font-size:11.5px;padding:12px 14px}.ide-bar{padding:0 10px}.ide-tabs button{padding:0 8px;font-size:11.5px}}
 
