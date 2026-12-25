@@ -17,6 +17,8 @@
   onScroll();
 
   // 2) 히어로 제목: 글자가 한 자씩 튀어 오름
+  const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", JUNG = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ";
+  const JONG = ["", "ㄱ", "ㄲ", "ㄳ", "ㄴ", "ㄵ", "ㄶ", "ㄷ", "ㄹ", "ㄺ", "ㄻ", "ㄼ", "ㄽ", "ㄾ", "ㄿ", "ㅀ", "ㅁ", "ㅂ", "ㅄ", "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
   const h1 = $("#hero-title");
   if (h1) {
     let n = 0;
@@ -24,14 +26,27 @@
       if (c.nodeType === 3) {
         const f = document.createDocumentFragment();
         [...c.textContent].forEach(ch => {
-          const s = document.createElement("span");
-          s.className = "ch"; s.textContent = ch; s.style.setProperty("--i", n++);
+          const s = document.createElement("span"), code = ch.charCodeAt(0) - 0xAC00;
+          if (code >= 0 && code <= 11171) {          // 한글 음절 → 자음·모음으로 분해
+            const cho = CHO[Math.floor(code / 588)], jung = Math.floor((code % 588) / 28), jong = JONG[code % 28], f2 = !!jong;
+            const vert = [0, 1, 2, 3, 4, 5, 6, 7, 20].includes(jung), horiz = [8, 12, 13, 17, 18].includes(jung);
+            const up = f2 ? .08 : 0, S = .6;
+            const parts = [[cho, vert ? .04 : horiz ? .2 : .02, (vert ? .16 : horiz ? .02 : .02) - up],
+                           [JUNG[jung], vert ? .5 : horiz ? .2 : .32, (vert ? .16 : horiz ? .38 : .3) - up]];
+            if (f2) parts.push([jong, .24, .56]);
+            s.className = "syl";
+            s.innerHTML = `<span class="real">${ch}</span>` + parts.map(([t, x, y]) =>
+              `<span class="jm" style="left:${(x / S).toFixed(3)}em;top:${(y / S).toFixed(3)}em">${t}</span>`).join("");
+          } else { s.className = "ch"; s.textContent = ch; }
+          s.style.setProperty("--i", n++);
           f.appendChild(s);
         });
         c.replaceWith(f);
       } else if (c.nodeType === 1 && c.tagName !== "BR") split(c);
     });
+    h1.setAttribute("aria-label", h1.textContent);
     split(h1);
+    $$(".syl, .ch", h1).forEach(e => e.setAttribute("aria-hidden", "true"));
     h1.classList.add("split");
   }
 
@@ -120,12 +135,16 @@
       const big = innerWidth < 700 ? .3 : .55;
       h1.style.transform = `scale(${1 + (1 - p) * big})`;
       h1.style.letterSpacing = `${-.04 + (1 - p) * .07}em`;
-      $$(".ch", h1).forEach((c, i) => {
-        const dir = i % 2 ? 1 : -1, k = 1 - a1;
+      const k = 1 - a1, mix = clamp((a1 - .75) / .25);      // mix: 자모 → 완성 글자로 바뀌는 정도
+      const scatter = (c, i, o) => {
+        const dir = i % 2 ? 1 : -1;
         c.style.transform = k ? `translate3d(${dir * k * (24 + (i % 4) * 16)}px,${k * (70 + (i % 5) * 40) * (i % 3 ? 1 : -1)}px,0) rotate(${dir * k * 28}deg)` : "";
-        c.style.opacity = .3 + .7 * a1;
+        c.style.opacity = o;
         c.style.filter = k ? `blur(${k * 4}px)` : "";
-      });
+      };
+      $$(".ch", h1).forEach((c, i) => scatter(c, i, .3 + .7 * a1));
+      $$(".jm", h1).forEach((c, i) => scatter(c, i * 7 + 3, (.3 + .7 * a1) * (1 - mix)));
+      $$(".syl .real", h1).forEach(r => { r.style.opacity = mix; });
       pin.style.setProperty("--gs", 3.6 - p * 2.6);
       pin.style.setProperty("--go", 1 - p * .3);
       if (cue) cue.style.opacity = 1 - clamp(p * 6);

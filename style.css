@@ -321,3 +321,8 @@ section > h2.rv.in{animation:titleIn 1s cubic-bezier(.2,.8,.2,1) both}
 /* 히어로(반대 방향): 처음 등장 애니메이션 대신 스크롤이 상태를 결정 */
 h1.split .ch{animation:none;opacity:.12;translate:0 0;rotate:0deg;filter:none;will-change:transform,opacity,filter}
 .hero .eyebrow,.hero .lead,.hero .cta{animation:none}
+
+/* 한글 자모 분해 */
+.syl{position:relative;display:inline-block}
+.syl .real{display:inline-block;opacity:0}
+.syl .jm{position:absolute;font-size:.6em;line-height:1;white-space:nowrap;will-change:transform,opacity,filter}
