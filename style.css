@@ -136,10 +136,12 @@ dialog#lightbox::backdrop{background:rgba(0,0,0,.7)}
 .lb-nav button:hover{border-color:var(--accent);color:var(--accent)}
 .lb-body{flex:0 1 auto;min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px;background:var(--bg)}
 .lb-body.poster img{max-width:min(720px,100%);height:auto}
+.lb-body.ref img{max-width:min(900px,100%);height:auto}
 .lb-body.sns{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start}
 .lb-body.sns img{width:calc(33.33% - 8px);min-width:260px;height:auto}
 .lb-body img{border-radius:8px;background:var(--line) center/cover no-repeat}
 .lb-body.poster img:not(.ld){aspect-ratio:1/1.4;width:min(720px,100%)}
+.lb-body.ref img:not(.ld){aspect-ratio:1/2;width:min(900px,100%)}
 .lb-body.sns img:not(.ld){aspect-ratio:1/1}
 .thumb.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
 .v-note{margin:0;padding:10px 18px;font-size:.85rem;color:var(--muted)}
@@ -234,9 +236,7 @@ html{scroll-padding-top:84px}
 .stage[data-device="pc"] .skel i:nth-child(2){left:3%;top:15%;width:94%;height:50%}
 .stage[data-device="pc"] .skel i:nth-child(3){left:3%;top:71%;width:46%;height:7%}
 .stage[data-device="pc"] .skel i:nth-child(4){left:3%;top:82%;width:30%;height:5%}
-/* 모바일: 폰 모양 + 화면 안쪽 */
-.stage[data-device="mo"] .skel i:nth-child(1){left:50%;top:48%;width:min(300px,62%);height:min(640px,86%);transform:translate(-50%,-50%);border-radius:44px;animation:none;background:color-mix(in srgb,var(--fg) 14%,var(--bg))}
-.stage[data-device="mo"] .skel i:nth-child(2){left:50%;top:48%;width:calc(min(300px,62%) - 16px);height:calc(min(640px,86%) - 16px);transform:translate(-50%,-50%);border-radius:36px}
-.stage[data-device="mo"] .skel i:nth-child(3){left:50%;top:calc(48% - min(320px,43%) + 22px);width:84px;height:22px;transform:translateX(-50%);border-radius:12px;animation:none;background:color-mix(in srgb,var(--fg) 14%,var(--bg))}
-.stage[data-device="mo"] .skel i:nth-child(4){display:none}
+/* 모바일: 그냥 회색 박스 */
+.stage[data-device="mo"] .skel i{display:none}
+.stage[data-device="mo"] .skel{background:linear-gradient(90deg,var(--sk) 30%,var(--sk2) 50%,var(--sk) 70%);background-size:300% 100%;animation:sk 1.5s ease-in-out infinite}
 .thumb img:not(.ld),.dgrid img:not(.ld){color:transparent}

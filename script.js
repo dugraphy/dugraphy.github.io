@@ -174,7 +174,7 @@ const MO_H = 844;    // 모바일 화면 세로 (iPhone 15 Pro 비율)
 // 3D 폰(three.js)은 모바일 화면이 필요할 때 처음 불러온다 (처음 접속 속도를 위해)
 let phone3dPromise = null;
 const load3D = () => phone3dPromise ||= window.Phone3D ? Promise.resolve(window.Phone3D)
-  : import("./phone3d.js?v=9").then(() => window.Phone3D);
+  : import("./phone3d.js?v=10").then(() => window.Phone3D);
 
 // el 안에 "페이지 탭 + PC/모바일 전환 + iframe" 뷰어를 만든다 (모바일은 아이폰 15 Pro 3D 모델)
 function mountViewer(el, item, { lazy = true } = {}) {
@@ -350,16 +350,18 @@ modal.addEventListener("close", () => {
 modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 $("#m-close").onclick = closeModal;
 
-function thumbs(sel, list) {
+function thumbs(sel, list, onOpen = openModal) {
   $(sel).innerHTML = list.map((w, i) => `
     <button class="thumb" data-i="${i}">
       <img src="${esc(w.img)}" alt="${esc(w.title)} 시안" loading="lazy" decoding="async" onload="this.classList.add('ld')">
       <span class="t-title">${esc(w.title)}</span>
       ${w.stats ? `<span class="t-stats">${esc(w.stats)}</span>` : ""}
     </button>`).join("");
-  $(sel).onclick = e => { const b = e.target.closest(".thumb"); if (b) openModal(list[b.dataset.i]); };
+  $(sel).onclick = e => { const b = e.target.closest(".thumb"); if (b) onOpen(+b.dataset.i, list[b.dataset.i]); };
 }
-thumbs("#ref-grid", CONFIG.refs);
+// 레퍼런스는 포스터처럼 긴 이미지 한 장으로 보여준다 (reference/○○.html 과 같은 이름의 .jpg)
+CONFIG.refs.forEach(r => { r.full = r.pages[0].url.replace(/\.html$/, ".jpg"); });
+thumbs("#ref-grid", CONFIG.refs, i => window.openLightboxSet("ref", i));
 
 // ---------- 포스터 · 카드뉴스 ----------
 (function () {
@@ -369,14 +371,15 @@ thumbs("#ref-grid", CONFIG.refs);
     poster: Array.from({ length: CONFIG.posterCount }, (_, i) => ({
       title: `포스터 ${i + 1}`, thumb: `img/design/poster/${pad(i + 1)}.jpg`, full: [`${base}poster/poster_${i + 1}.jpg`] })),
     sns: Array.from({ length: CONFIG.snsCount }, (_, i) => ({
-      title: `카드뉴스 ${i + 1}`, thumb: `img/design/sns/${pad(i + 1)}_1.jpg`, full: [1, 2, 3].map(k => `${base}sns/${pad(i + 1)}/0${k}.jpg`) }))
+      title: `카드뉴스 ${i + 1}`, thumb: `img/design/sns/${pad(i + 1)}_1.jpg`, full: [1, 2, 3].map(k => `${base}sns/${pad(i + 1)}/0${k}.jpg`) })),
+    ref: CONFIG.refs.map(r => ({ title: r.title, thumb: r.img, full: [r.full] }))
   };
   const tabs = $("#design-tabs"), grid = $("#design-grid"), lb = $("#lightbox"), body = $("#lb-body");
-  let kind = "poster", idx = 0;
+  let kind = "poster", idx = 0, gridKind = "poster";
 
   tabs.innerHTML = `<button data-k="poster">포스터 (${CONFIG.posterCount})</button><button data-k="sns">카드뉴스 (${CONFIG.snsCount})</button>`;
   function render(k) {
-    kind = k;
+    kind = gridKind = k;
     [...tabs.children].forEach(b => b.classList.toggle("on", b.dataset.k === k));
     grid.className = "dgrid " + k;
     grid.innerHTML = sets[k].map((w, i) =>
@@ -393,7 +396,8 @@ thumbs("#ref-grid", CONFIG.refs);
     if (!lb.open) lb.showModal();
   }
   tabs.onclick = e => { const b = e.target.closest("button"); if (b) render(b.dataset.k); };
-  grid.onclick = e => { const b = e.target.closest("button"); if (b) open(+b.dataset.i); };
+  grid.onclick = e => { const b = e.target.closest("button"); if (b) { kind = gridKind; open(+b.dataset.i); } };
+  window.openLightboxSet = (k, i) => { kind = k; open(i); };
   $("#lb-prev").onclick = () => open(idx - 1);
   $("#lb-next").onclick = () => open(idx + 1);
   $("#lb-close").onclick = () => lb.close();
