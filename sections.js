@@ -127,6 +127,7 @@
   const trimGap = () => {
     const hero = $(".hero"), pin = $(".hero-pin"), cta = $(".hero .cta");
     if (!hero || !pin || !cta) return;
+    if (coarse) { hero.style.marginBottom = ""; return; }
     hero.style.marginBottom = "0px";
     const gap = pin.offsetHeight - (cta.offsetTop + cta.offsetHeight);
     hero.style.marginBottom = -Math.max(0, gap - 8) + "px";

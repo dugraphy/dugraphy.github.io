@@ -137,3 +137,10 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh) * 2.2)}
 .hero-pin{height:var(--hvh,100svh)}
 section[id]{scroll-margin-top:64px}
 html,body{overscroll-behavior-y:none}
+
+/* 터치 기기: 히어로 고정(sticky)·스크롤 연동 해제 — 카톡 등 인앱 브라우저에서 주소창/하단바가 접히며 흔들리는 문제 방지 */
+@media (pointer:coarse){
+  section.hero.fx-hero-wrap{min-height:0;padding:0}
+  .hero-pin{position:relative;height:auto;justify-content:flex-start;padding:56px 0 20px}
+  .hero-cue{display:none}
+}
