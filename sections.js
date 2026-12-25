@@ -94,28 +94,12 @@
   });
 
 
-  // ----- SVG 티커: 코드로 그린 원형 일러스트가 스크롤 따라 흐름 (사진·영상 없이 SVG만 사용) -----
-  const ART = [
-    `<rect x="42" y="56" width="116" height="88" rx="6"/><path d="M42 76h116"/><circle class="d" cx="54" cy="66" r="2.5"/><circle class="d" cx="64" cy="66" r="2.5"/><circle class="d" cx="74" cy="66" r="2.5"/><path d="M58 94h50M58 108h84M58 122h36"/>`,
-    `<path d="M80 72 52 100l28 28M120 72l28 28-28 28" /><path class="pulse" d="M110 66 90 134"/>`,
-    `<path d="M78 62v82l22-20 14 32 14-7-14-31 30-2z"/><circle class="ring" cx="78" cy="62" r="14"/><circle class="ring r2" cx="78" cy="62" r="14"/>`,
-    `<rect x="48" y="48" width="48" height="60" rx="3"/><rect x="104" y="48" width="48" height="28" rx="3"/><rect x="104" y="84" width="48" height="24" rx="3"/><rect x="48" y="116" width="104" height="36" rx="3"/>`,
-    `<rect x="70" y="40" width="60" height="120" rx="12"/><path d="M92 50h16"/><rect x="80" y="64" width="40" height="30" rx="3"/><path d="M80 106h40M80 118h28M80 130h34"/>`,
-    `<text x="100" y="116" text-anchor="middle" font-size="68" font-weight="700" letter-spacing="-3" class="t">Aa</text><path d="M56 132h88"/>`,
-    `<path class="draw" d="M44 138C60 54 100 54 100 100S140 146 156 62"/><rect class="d" x="40" y="134" width="8" height="8"/><rect class="d" x="152" y="58" width="8" height="8"/><path d="M48 138 66 98M152 62l-18 40" stroke-dasharray="3 4"/>`,
-    `<circle cx="82" cy="88" r="32"/><circle cx="118" cy="88" r="32"/><circle cx="100" cy="120" r="32"/>`
-  ];
+  // ----- SVG 터미널: 코드를 치고 배포하는 모습을 SVG(+CSS)만으로 그림 (영상 없음) -----
   const tk = document.createElement("div");
-  tk.className = "svg-ticker"; tk.setAttribute("aria-hidden", "true");
-  const set = ART.map((a, i) => `<svg class="${i % 2 ? "" : "inv"}" viewBox="0 0 200 200"><circle class="bgc" cx="100" cy="100" r="99"/><g class="art">${a}</g></svg>`).join("");
-  tk.innerHTML = `<div class="st-track">${set}${set}${set}</div>`;
+  tk.className = "term-wrap";
+  tk.innerHTML = `<svg class="tm" viewBox="0 0 800 340" role="img" aria-label="터미널에서 코드를 작성하고 배포하는 애니메이션"><defs><clipPath id="tc0"><rect class="w0 wp" x="24" y="66" width="752" height="28"/></clipPath><clipPath id="tc1"><rect class="w1 wp" x="24" y="96" width="752" height="28"/></clipPath><clipPath id="tc2"><rect class="w2 wp" x="24" y="126" width="752" height="28"/></clipPath><clipPath id="tc3"><rect class="w3 wp" x="24" y="156" width="752" height="28"/></clipPath><clipPath id="tc4"><rect class="w4 wp" x="24" y="186" width="752" height="28"/></clipPath><clipPath id="tc5"><rect class="w5 wp" x="24" y="216" width="752" height="28"/></clipPath><clipPath id="tc6"><rect class="w6 wp" x="24" y="246" width="752" height="28"/></clipPath><clipPath id="tc7"><rect class="w7 wp" x="24" y="276" width="752" height="28"/></clipPath></defs><rect class="tw" x="1" y="1" width="798" height="338" rx="10"/><path class="tl" d="M1 44h798"/><circle class="td" cx="26" cy="23" r="6"/><circle class="td" cx="46" cy="23" r="6"/><circle class="td" cx="66" cy="23" r="6"/><text class="tt" x="400" y="28" text-anchor="middle">dongwook — portfolio — zsh</text><g clip-path="url(#tc0)"><text x="28" y="86" class="pr" xml:space="preserve">$ code portfolio/index.html</text></g><g clip-path="url(#tc1)"><text x="28" y="116" class="" xml:space="preserve">&lt;section class="hero"&gt;</text></g><g clip-path="url(#tc2)"><text x="28" y="146" class="" xml:space="preserve">  &lt;h1&gt;Hello, I'm Dongwook.&lt;/h1&gt;</text></g><g clip-path="url(#tc3)"><text x="28" y="176" class="" xml:space="preserve">  &lt;p&gt;Web Designer · Publisher&lt;/p&gt;</text></g><g clip-path="url(#tc4)"><text x="28" y="206" class="" xml:space="preserve">&lt;/section&gt;</text></g><g clip-path="url(#tc5)"><text x="28" y="236" class="pr" xml:space="preserve">$ git push origin portfolio</text></g><g clip-path="url(#tc6)"><text x="28" y="266" class="ok" xml:space="preserve">✓ deployed → dugraphy.github.io</text></g><g clip-path="url(#tc7)"><text x="28" y="296" class="pr" xml:space="preserve">$ </text><rect class="cur" x="46" y="281" width="9" height="19"/></g></svg>`;
   const place = () => { const m = $(".fx-marquee"), ab = $("#about"); if (m) m.after(tk); else if (ab) ab.before(tk); };
   setTimeout(place, 0);
-  const track = $(".st-track", tk);
-  function ticker() {
-    const w = track.scrollWidth / 3;
-    track.style.transform = `translate3d(${(-w + ((scrollY * .5) % w)).toFixed(1)}px,0,0)`;
-  }
 
   // ----- 스크롤 연동 -----
   const timeline = $("#timeline"), steps = $$("#studio-process li");
@@ -124,7 +108,6 @@
   function frame() {
     ticking = false;
     const vh = innerHeight;
-    if (!reduce) ticker();
     // 소개 문장: 화면 아래→중앙을 지나는 동안 단어가 차례로 진해짐
     if (words.length) {
       const r = about.getBoundingClientRect();
