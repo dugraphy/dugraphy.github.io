@@ -7,6 +7,14 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
+  // 카톡·인스타 등 인앱 브라우저는 스크롤할 때 위아래 바가 접혔다 펴지며 innerHeight가 계속 변함
+  // → 터치 기기에서는 가로 폭이 바뀔 때(회전)만 화면 높이를 갱신해 레이아웃이 흔들리지 않게 고정
+  const coarse = matchMedia("(pointer:coarse)").matches;
+  let lastW = innerWidth;
+  const setVH = () => { window.__vh = innerHeight; document.documentElement.style.setProperty("--hvh", innerHeight + "px"); };
+  setVH();
+  addEventListener("resize", () => { if (!coarse || innerWidth !== lastW) { lastW = innerWidth; setVH(); } });
+
   // ----- 소개: 단어별로 진해지는 문장 -----
   const about = $("#about-text");
   let words = [];
@@ -123,7 +131,7 @@
     const gap = pin.offsetHeight - (cta.offsetTop + cta.offsetHeight);
     hero.style.marginBottom = -Math.max(0, gap - 8) + "px";
   };
-  setTimeout(trimGap, 60); addEventListener("load", trimGap); addEventListener("resize", trimGap);
+  setTimeout(trimGap, 60); addEventListener("load", trimGap); let tgW = innerWidth; addEventListener("resize", () => { if (innerWidth !== tgW || !coarse) { tgW = innerWidth; trimGap(); } });
 
   const ide = $(".ide", tk), pre = $(".ide-code", tk), run = $(".ide-run", tk);
   // 폰(700px 이하)에서는 브라우저 바 없이 모바일 화면만, PC는 사파리 창 + PC 화면
@@ -180,7 +188,7 @@
   let ticking = false;
   function frame() {
     ticking = false;
-    const vh = innerHeight;
+    const vh = window.__vh || innerHeight;
     // 소개 문장: 화면 아래→중앙을 지나는 동안 단어가 차례로 진해짐
     if (words.length) {
       const r = about.getBoundingClientRect();

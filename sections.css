@@ -131,3 +131,9 @@
 @media(max-width:700px){.term-wrap{margin-top:36px}.ide{aspect-ratio:auto;height:460px}.ide-code{font-size:10.5px;padding:12px 14px}.ide-bar{padding:0 10px}.ide-tabs span{padding:0 7px;font-size:11px}.ide-bar{height:36px;gap:6px}.ide-bar > i{width:7px;height:7px}.ide-tabs{margin-left:6px}.ide-run{height:22px;padding:0 9px;font-size:11px}}
 
 @media(max-width:700px){.sf-bar{display:none}.ide-out{border-radius:10px}.ide-out picture,.ide-out img{height:100%}}
+
+/* 인앱 브라우저(카톡 등): 바가 접혀도 히어로 높이가 흔들리지 않도록 고정 px 사용 */
+section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh) * 2.2)}
+.hero-pin{height:var(--hvh,100svh)}
+section[id]{scroll-margin-top:64px}
+html,body{overscroll-behavior-y:none}

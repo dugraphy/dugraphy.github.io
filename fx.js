@@ -7,7 +7,7 @@
 
   // 0) 리니어 스크롤(Lenis): 휠을 부드럽게 보간. 터치 기기는 기본(네이티브) 스크롤 유지
   let lenis = null;
-  if (window.Lenis) {
+  if (window.Lenis && !matchMedia("(pointer:coarse)").matches) {
     lenis = new Lenis({ lerp: .09, wheelMultiplier: 1, smoothWheel: true });
     const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
@@ -161,7 +161,7 @@
 
   // ===== 스크롤 연동 효과 =====
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const vh = () => innerHeight;
+  const vh = () => window.__vh || innerHeight;
   const enter = el => { const r = el.getBoundingClientRect(); return clamp((vh() - r.top) / (vh() * .6)); };
 
   const viewer = $("#viewer");
