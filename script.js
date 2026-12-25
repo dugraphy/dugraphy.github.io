@@ -302,7 +302,6 @@ function mountViewer(el, item, { lazy = true } = {}) {
         <img src="${esc(w.img)}" alt="${esc(w.title)} 시안" loading="lazy" decoding="async" onload="this.classList.add('ld')">
         <span class="t-title">${esc(w.title)}</span>
         <span class="t-stats">${esc(CAT[w.cat])}${w.type ? " · " + esc(w.type) : ""}</span>
-        <span class="t-links">${w.pages.map(p => `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.label)} 바로가기 ↗</a>`).join("")}</span>
       </div>`).join("");
   }
   filter.onclick = e => { const b = e.target.closest("button"); if (b) render(b.dataset.c); };
