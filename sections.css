@@ -128,6 +128,6 @@
 .ide.play{animation:ideBg 0s .8s forwards}
 @keyframes ideBg{to{background:transparent}}
 @media(prefers-reduced-motion:reduce){.ide.play .ide-out{animation-duration:.01s}.ide-run.ready,.caret{animation:none}}
-@media(max-width:700px){.term-wrap{margin-top:36px}.ide{aspect-ratio:auto;height:330px}.ide-code{font-size:11.5px;padding:12px 14px}.ide-bar{padding:0 10px}.ide-tabs span{padding:0 7px;font-size:11px}.ide-bar{height:36px;gap:6px}.ide-bar > i{width:7px;height:7px}.ide-tabs{margin-left:6px}.ide-run{height:22px;padding:0 9px;font-size:11px}}
+@media(max-width:700px){.term-wrap{margin-top:36px}.ide{aspect-ratio:auto;height:460px}.ide-code{font-size:10.5px;padding:12px 14px}.ide-bar{padding:0 10px}.ide-tabs span{padding:0 7px;font-size:11px}.ide-bar{height:36px;gap:6px}.ide-bar > i{width:7px;height:7px}.ide-tabs{margin-left:6px}.ide-run{height:22px;padding:0 9px;font-size:11px}}
 
 @media(max-width:700px){.sf-bar{display:none}.ide-out{border-radius:10px}.ide-out picture,.ide-out img{height:100%}}

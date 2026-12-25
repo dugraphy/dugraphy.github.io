@@ -126,14 +126,7 @@
 
   // 4) 마퀴(흐르는 큰 글자) — 스크롤 속도에 따라 빨라짐
   const about = $("#about");
-  if (about) {
-    const words = ["WEB DESIGN", "PUBLISHING", "RESPONSIVE", "UI / UX", "MAINTENANCE", "BRANDING"];
-    const row = words.map(w => `<span>${w}</span><i>✦</i>`).join("");
-    const m = document.createElement("div");
-    m.className = "fx-marquee"; m.setAttribute("aria-hidden", "true");
-    m.innerHTML = `<div class="mq-track">${row}${row}${row}${row}</div>`;
-    about.before(m);
-  }
+
 
   // 5) 스크롤 등장 (순서대로 떠오름)
   const sel = "section > h2, .sub, .about-text, .studio-stats li, .grid > .card, .steps li, .chips > *, .skill-desc li, .timeline .row, .contact-list li, #viewer, #mail";
