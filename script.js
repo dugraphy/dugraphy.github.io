@@ -356,7 +356,7 @@ CONFIG.refs.forEach(r => { r.full = r.pages[0].url.replace(/\.html$/, ".jpg"); }
       title: `포스터 ${i + 1}`, thumb: `img/design/poster/${pad(i + 1)}.jpg`, full: [`${base}poster/poster_${i + 1}.jpg`] })),
     sns: Array.from({ length: CONFIG.snsCount }, (_, i) => ({
       title: `카드뉴스 ${i + 1}`, thumb: `img/design/sns/${pad(i + 1)}_1.jpg`, full: [1, 2, 3].map(k => `${base}sns/${pad(i + 1)}/0${k}.jpg`) })),
-    ref: CONFIG.refs.map(r => ({ title: r.title, thumb: r.img, full: [r.full] }))
+    ref: CONFIG.refs.map(r => ({ title: r.title, stats: r.stats, thumb: r.img, full: [r.full] }))
   };
   const tabs = $("#design-tabs"), grid = $("#design-grid"), lb = $("#lightbox"), body = $("#lb-body");
   let kind = "poster", idx = 0, gridKind = "poster";
@@ -367,13 +367,13 @@ CONFIG.refs.forEach(r => { r.full = r.pages[0].url.replace(/\.html$/, ".jpg"); }
     [...tabs.children].forEach(b => b.classList.toggle("on", b.dataset.k === k));
     grid.className = "dgrid " + k;
     grid.innerHTML = sets[k].map((w, i) =>
-      `<button data-i="${i}"><img src="${esc(w.thumb)}" alt="${esc(w.title)}" loading="lazy" decoding="async" onload="this.classList.add('ld')"></button>`).join("");
+      `<button data-i="${i}"><img src="${esc(w.thumb)}" alt="${esc(w.title)}" loading="lazy" decoding="async" onload="this.classList.add('ld')">${w.stats ? `<span class="t-title">${esc(w.title)}</span><span class="t-stats">${esc(w.stats)}</span>` : ""}</button>`).join("");
   }
   function open(i) {
     const list = sets[kind];
     idx = (i + list.length) % list.length;
     const w = list[idx];
-    $("#lb-title").textContent = `${w.title}  (${idx + 1} / ${list.length})`;
+    $("#lb-title").textContent = `${w.title}${w.stats ? " · " + w.stats : ""}  (${idx + 1} / ${list.length})`;
     body.className = "lb-body " + kind;
     if (kind === "sns") {
       body.innerHTML = `<div class="ig"><div class="ig-top"><i></i><b>dugraphic</b></div>

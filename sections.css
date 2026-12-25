@@ -78,6 +78,9 @@
 /* ===== 섹션마다 다른 디자인 (배경색 동일, 섹션 제목 크기 동일) ===== */
 .dgrid.ref{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 .dgrid.ref img{aspect-ratio:4/3;object-position:top}
+.dgrid.ref button{text-align:left;display:block}
+.dgrid.ref .t-title{display:block;padding:12px 0 2px;font-size:15px;font-weight:700;letter-spacing:-.02em}
+.dgrid.ref .t-stats{display:block;padding:0 0 4px;font-size:12.5px;line-height:1.5;color:var(--muted)}
 #skills .chips span{font-size:clamp(1.8rem,5vw,3.6rem);letter-spacing:-.05em}
 #contact-text{max-width:640px}
 .contact-list li{font-size:clamp(1.2rem,3vw,2.2rem)}
