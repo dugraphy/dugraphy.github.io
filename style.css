@@ -299,9 +299,21 @@ h1.split .ch{display:inline-block;opacity:0;translate:0 .7em;rotate:6deg;filter:
 html,body{overflow-x:clip}
 
 /* 스크롤 연동 */
-.hero .eyebrow,.hero .lead,.hero .cta,h1{will-change:transform,opacity}
-section > h2{will-change:transform}
 .studio-stats li,.grid > .card,.steps li{position:relative;top:var(--py,0)}
 .steps li,.timeline .row{opacity:.45;transition:opacity .4s}
 .steps li.focus,.timeline .row.focus{opacity:1}
 .nav nav a.active{color:var(--accent);font-weight:700}
+
+/* 히어로: 스크롤 고정 장면 */
+section.hero.fx-hero-wrap{min-height:220vh;padding:0}
+.hero-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:40px}
+.hero-pin h1{transform-origin:0 60%;will-change:transform}
+.hero-pin h1.ready .ch{animation:none;opacity:1;translate:0 0;rotate:0deg;filter:none}
+.hero-pin .eyebrow,.hero-pin .lead,.hero-pin .cta{will-change:transform,opacity}
+.fx-hero::before{inset:-10vh -30vw;transform:scale(var(--gs,1));opacity:var(--go,.7);translate:none;transition:none}
+.hero-cue{position:absolute;left:0;bottom:26px;display:flex;align-items:center;gap:12px;font-size:.72rem;letter-spacing:.3em;color:var(--muted)}
+.hero-cue i{display:block;width:1px;height:40px;background:linear-gradient(var(--accent),transparent);animation:cue 1.6s ease-in-out infinite;transform-origin:0 0}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* 섹션 제목: 스크롤 연동이 아닌 등장 애니메이션 */
+section > h2.rv.in{animation:titleIn 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes titleIn{from{opacity:0;clip-path:inset(0 100% 0 0);translate:-28px 0;letter-spacing:.06em}to{opacity:1;clip-path:inset(0 0 0 0);translate:0 0;letter-spacing:-.02em}}

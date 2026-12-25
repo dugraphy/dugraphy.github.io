@@ -35,11 +35,20 @@
     h1.classList.add("split");
   }
 
-  // 3) 히어로 배경 빛 (스크롤에 따라 위치 이동)
+  // 3) 히어로: 스크롤하는 동안 화면에 고정(sticky)되어 장면이 바뀜
   const hero = $(".hero");
+  let pin = null, cue = null;
   if (hero) {
-    hero.classList.add("fx-hero");
-    hero.classList.add("drift");
+    pin = document.createElement("div");
+    pin.className = "hero-pin fx-hero";
+    while (hero.firstChild) pin.appendChild(hero.firstChild);
+    cue = document.createElement("div");
+    cue.className = "hero-cue"; cue.innerHTML = "<span>SCROLL</span><i></i>";
+    pin.appendChild(cue);
+    hero.appendChild(pin);
+    hero.classList.add("fx-hero-wrap");
+    const last = $$(".ch", h1).pop();
+    if (last) last.addEventListener("animationend", () => h1.classList.add("ready"));
   }
 
   // 4) 마퀴(흐르는 큰 글자) — 스크롤 속도에 따라 빨라짐
@@ -89,7 +98,6 @@
   const vh = () => innerHeight;
   const enter = el => { const r = el.getBoundingClientRect(); return clamp((vh() - r.top) / (vh() * .6)); };
 
-  const heads = $$("section > h2");
   const viewer = $("#viewer");
   const par = $$(".studio-stats li, .grid > .card, .steps li").map((el, i) => ({ el, k: ((i % 3) - 1) * 14 }));
   const focusItems = $$(".steps li, .timeline .row");
@@ -102,16 +110,27 @@
     ticking = false;
     const y = scrollY;
     if (hero) {
-      const p = clamp(y / (vh() * .8));
-      const inner = [$(".hero .eyebrow"), h1, $(".hero .lead"), $(".hero .cta")];
-      inner.forEach((el, i) => { if (el) { el.style.transform = `translate3d(0,${-p * (50 + i * 16)}px,0) scale(${1 - p * .06})`; el.style.opacity = 1 - p * 1.05; } });
-      hero.style.setProperty("--py", y * .35 + "px");
+      const total = Math.max(1, hero.offsetHeight - vh());
+      const p = clamp(y / total);                       // 0 → 1 : 히어로 전체 진행도
+      const p1 = clamp(p / .45), p2 = clamp((p - .45) / .55);
+      const eb = $(".eyebrow", pin), ld = $(".lead", pin), ct = $(".cta", pin);
+      [eb, ld, ct].forEach((el, i) => { if (el) { el.style.opacity = 1 - clamp(p1 * 1.6 - i * .15); el.style.transform = `translate3d(0,${-p1 * (30 + i * 20)}px,0)`; } });
+      // 1단계: 제목이 커지며 글자 간격이 벌어짐 / 2단계: 글자가 흩어지며 사라짐
+      h1.style.transform = `scale(${1 + p1 * (innerWidth < 700 ? .28 : .5)})`;
+      h1.style.letterSpacing = `${-.04 + p1 * .06}em`;
+      $$(".ch", h1).forEach((c, i) => {
+        const dir = i % 2 ? 1 : -1;
+        c.style.transform = p2 ? `translate3d(${dir * p2 * (20 + (i % 4) * 14)}px,${-p2 * (60 + (i % 5) * 36)}px,0) rotate(${dir * p2 * 24}deg)` : "";
+        c.style.opacity = p2 ? 1 - p2 * 1.6 : "";
+      });
+      pin.style.setProperty("--gs", 1 + p * 2.6);
+      pin.style.setProperty("--go", .7 + p * .3);
+      if (cue) cue.style.opacity = 1 - clamp(p * 6);
     }
     if (marq) {
       const w = marq.scrollWidth / 4;
       marq.style.transform = `translate3d(${-((y * .9) % w)}px,0,0)`;
     }
-    heads.forEach(h => { const p = enter(h); h.style.transform = `translate3d(${(1 - p) * -70}px,0,0)`; });
     if (viewer) { const p = enter(viewer); viewer.style.transform = `scale(${.9 + p * .1})`; viewer.style.transformOrigin = "50% 0"; }
     par.forEach(({ el, k }) => { const r = el.getBoundingClientRect(); const c = (r.top + r.height / 2 - vh() / 2) / vh(); el.style.setProperty("--py", (c * k * -2) + "px"); });
     focusItems.forEach(el => { const r = el.getBoundingClientRect(); el.classList.toggle("focus", Math.abs(r.top + r.height / 2 - vh() * .55) < vh() * .22); });
