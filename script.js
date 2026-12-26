@@ -30,7 +30,7 @@ const CONFIG = {
     { title: "온지프롤로의원", cat: "clinic", img: "img/dg/onzy.jpg", type: "반응형 랜딩페이지 (1p)", period: "2023.10 ~ 2024.01", share: "기여도 100%",
       tags: ["Photoshop", "HTML5", "CSS3", "JavaScript", "jQuery", "SEO"],
       pages: [{ label: "랜딩", url: "https://dugraphy.github.io/onzy/main.html" }] },
-    { title: "에스클래스성형외과의원", cat: "clinic", img: "img/sclass.jpg", type: "적응형 메인페이지 (PC, MO)", period: "2024.11 ~ 2024.12", share: "기여도 70%",
+    { title: "에스클래스성형외과의원", cat: "clinic", img: "img/sclass.jpg", type: "적응형 메인페이지 (PC 1p, MO 1p)", period: "2024.11 ~ 2024.12", share: "기여도 70%",
       tags: ["HTML5", "CSS3", "JavaScript", "jQuery"],
       pages: [
         { label: "PC", url: "https://dugraphy.github.io/sclass/pc-index.html", device: "pc" },
@@ -43,7 +43,7 @@ const CONFIG = {
       pages: [{ label: "사이트", url: "https://bebrick.kr/" }] },
     { title: "메종드파팡", cat: "commerce", type: "반응형 쇼핑몰 (11p)", img: "img/dg/maison.jpg", tags: ["HTML5", "CSS", "JavaScript", "Photoshop"],
       pages: [{ label: "사이트", url: "https://maisondeparfum.co.kr/" }] },
-    { title: "리맵", cat: "commerce", type: "적응형 쇼핑몰 (26p)", img: "img/dg/remap.jpg", tags: ["상세이미지", "상품등록", "HTML5", "CSS", "JavaScript", "Photoshop"],
+    { title: "리맵", cat: "commerce", type: "적응형 쇼핑몰 (PC 13p, MO 13p)", img: "img/dg/remap.jpg", tags: ["상세이미지", "상품등록", "HTML5", "CSS", "JavaScript", "Photoshop"],
       pages: [{ label: "사이트", url: "https://remap.kr/" }] },
     { title: "타이어 온", cat: "commerce", type: "반응형 홈페이지 (8p)", img: "img/dg/tireon.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://tireon.co.kr/" }] },
