@@ -130,9 +130,9 @@
 
   // 5) 스크롤 등장 (순서대로 떠오름)
   const sel = "section > h2, .sub, .about-text, .studio-stats li, .grid > .card, .steps li, .chips > *, .skill-desc li, .timeline .row, .contact-list li, #viewer, #mail";
+  // 화면에 들어올 때마다 다시 재생(나가면 초기화) — 한 번만 하지 않고 반복
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add("in"); io.unobserve(e.target);
+    e.target.classList.toggle("in", e.isIntersecting);
   }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
   $$(sel).forEach(el => {
     const sibs = el.parentElement ? [...el.parentElement.children] : [];
@@ -143,17 +143,21 @@
 
   // 6) 숫자 카운트업 (66+ → 0부터 올라감)
   const cio = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    cio.unobserve(e.target);
-    const el = e.target, t = el.textContent, mt = t.match(/\d[\d,]*\.?\d*/);
+    const el = e.target;
+    if (el.dataset.orig === undefined) el.dataset.orig = el.textContent;
+    const t = el.dataset.orig;
+    el._run = (el._run || 0) + 1; const run = el._run;      // 이전 카운트 취소
+    if (!e.isIntersecting) { el.textContent = t; return; }  // 나가면 원래 값으로(다음에 다시 0부터)
+    const mt = t.match(/\d[\d,]*\.?\d*/);
     if (!mt) return;
     const raw = mt[0], dec = (raw.split(".")[1] || "").length, to = parseFloat(raw.replace(/,/g, ""));
     const comma = raw.includes(","), t0 = performance.now();
     (function step(now) {
+      if (el._run !== run) return;
       const p = Math.min(1, (now - t0) / 1400), v = to * (1 - Math.pow(1 - p, 3));
-      let s = v.toFixed(dec);
-      if (comma) s = Number(s).toLocaleString("en-US", { minimumFractionDigits: dec });
-      el.textContent = t.replace(raw, s);
+      let s2 = v.toFixed(dec);
+      if (comma) s2 = Number(s2).toLocaleString("en-US", { minimumFractionDigits: dec });
+      el.textContent = t.replace(raw, s2);
       if (p < 1) requestAnimationFrame(step); else el.textContent = t;
     })(t0);
   }), { threshold: .6 });
