@@ -300,7 +300,8 @@ function mountViewer(el, item, { lazy = true } = {}) {
       <div class="thumb" role="button" tabindex="0" data-i="${i}">
         <img src="${esc(w.img)}" alt="${esc(w.title)} 시안" loading="lazy" decoding="async" onload="this.classList.add('ld')">
         <span class="t-title">${esc(w.title)}</span>
-        <span class="t-stats">${esc(CAT[w.cat])}${w.type ? " · " + esc(w.type) : ""}</span>
+        <span class="t-stats">${esc(CAT[w.cat])} · ${esc(w.type || w.tags.filter(t => !/^(Photoshop|Illustrator)$/.test(t)).slice(0, 4).join(", "))}</span>
+        ${w.period ? `<span class="t-period">${esc(w.period)}</span>` : ""}
       </div>`).join("");
   }
   filter.onclick = e => { const b = e.target.closest("button"); if (b) render(b.dataset.c); };
