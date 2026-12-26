@@ -240,3 +240,5 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2.7)}
 .contact-list .cp{border-color:var(--brand);color:var(--brand)}
 .contact-list .cp:active,.contact-list .cp:hover{background:var(--brand);color:var(--brand-ink)}
 .hero-pin .hero-cue i{background:linear-gradient(var(--brand),transparent)}
+
+section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
