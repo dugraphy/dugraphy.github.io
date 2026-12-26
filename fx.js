@@ -106,6 +106,8 @@
     };
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(buildPieces);
     let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(buildPieces, 250); });
+    // 조각(캔버스)은 만들 때의 글자색으로 칠해지므로, 테마(라이트/다크)가 바뀌면 새 색으로 다시 만든다
+    new MutationObserver(() => requestAnimationFrame(buildPieces)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
 
   // 3) 히어로: 스크롤하는 동안 화면에 고정(sticky)되어 장면이 바뀜
