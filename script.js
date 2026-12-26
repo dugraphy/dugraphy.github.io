@@ -18,19 +18,19 @@ const CONFIG = {
   // pages: 페이지 탭 (device: "pc" 또는 "mo"로 고정하면 PC/모바일 전환 버튼 대신 탭으로 구분)
   // type·period·share는 선택 항목
   works: [
-    { title: "지유네피부과의원", cat: "clinic", img: "img/dg/jiune.jpg", type: "반응형 홈페이지 (26p)", period: "2023.06 ~ 2023.11 · 이후 유지보수", share: "기여도 100%",
+    { title: "지유네피부과의원", cat: "clinic", img: "img/dg/jiune.jpg", type: "반응형 홈페이지 (26p)", period: "2023.06 ~ 2023.11", share: "기여도 100%",
       tags: ["Photoshop", "HTML5", "CSS3", "JavaScript", "jQuery", "SEO"],
       pages: [{ label: "메인", url: "https://dugraphy.github.io/jiune/main.html" }] },
-    { title: "로아르피부과의원", cat: "clinic", img: "img/dg/loar.jpg", type: "반응형 서브페이지 (3p)", period: "2024.08 ~ 2024.11 · 이후 유지보수", share: "기여도 100%",
+    { title: "로아르피부과의원", cat: "clinic", img: "img/dg/loar.jpg", type: "반응형 서브페이지 (3p)", period: "2024.08 ~ 2024.11", share: "기여도 100%",
       tags: ["Photoshop", "HTML5", "CSS3", "JavaScript", "jQuery", "SEO"],
       pages: [
         { label: "울쎄라", url: "https://dugraphy.github.io/loar/ulthera.html" },
         { label: "써마지", url: "https://dugraphy.github.io/loar/thermage.html" },
         { label: "울써마지", url: "https://dugraphy.github.io/loar/ulthermage.html" }] },
-    { title: "온지프롤로의원", cat: "clinic", img: "img/dg/onzy.jpg", type: "반응형 랜딩페이지 (1p)", period: "2023.10 ~ 2024.01 · 이후 유지보수", share: "기여도 100%",
+    { title: "온지프롤로의원", cat: "clinic", img: "img/dg/onzy.jpg", type: "반응형 랜딩페이지 (1p)", period: "2023.10 ~ 2024.01", share: "기여도 100%",
       tags: ["Photoshop", "HTML5", "CSS3", "JavaScript", "jQuery", "SEO"],
       pages: [{ label: "랜딩", url: "https://dugraphy.github.io/onzy/main.html" }] },
-    { title: "에스클래스성형외과의원", cat: "clinic", img: "img/sclass.jpg", type: "적응형 메인페이지 (PC, MO)", period: "2024.11 ~ 2024.12 · 이후 유지보수", share: "기여도 70%",
+    { title: "에스클래스성형외과의원", cat: "clinic", img: "img/sclass.jpg", type: "적응형 메인페이지 (PC, MO)", period: "2024.11 ~ 2024.12", share: "기여도 70%",
       tags: ["HTML5", "CSS3", "JavaScript", "jQuery"],
       pages: [
         { label: "PC", url: "https://dugraphy.github.io/sclass/pc-index.html", device: "pc" },
