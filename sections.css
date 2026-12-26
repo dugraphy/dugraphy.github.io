@@ -148,3 +148,14 @@ html.inapp .hero-cue{display:none}
 .v-links{margin-left:auto;padding:0}
 .t-links a,.v-links a{font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 .t-links a:hover,.v-links a:hover{color:var(--muted)}
+
+/* 모바일 메뉴: 보이는 화면 높이에 정확히 맞춤(주소창·하단바가 변해도 top/bottom 0 으로 따라감) + 항목이 스크롤 없이 들어가도록 */
+@media(max-width:700px){
+  .nav.open{inset:0;height:auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  .nav.open nav a{padding:11px 4px}
+  .nav.open nav .gnb-foot{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-width:700px){
+  .nav.open nav{gap:0}
+  .nav.open nav .gnb-foot{margin-top:auto;gap:2px}
+}
