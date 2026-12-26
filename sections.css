@@ -159,3 +159,5 @@ html.inapp .hero-cue{display:none}
   .nav.open nav{gap:0}
   .nav.open nav .gnb-foot{margin-top:auto;gap:2px}
 }
+
+#contact-text:empty{display:none}

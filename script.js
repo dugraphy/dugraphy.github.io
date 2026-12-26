@@ -6,8 +6,8 @@ const CONFIG = {
 
   // 작업 실적
   stats: [
-    ["66+", "제작 웹사이트", "프리랜서 활동 · 2026년 11월 기준"],
-    ["640+", "연간 유지보수 처리", "프리랜서 활동 기준 연간 처리 건수"],
+    ["66+", "제작 웹사이트", "2026년 11월 기준"],
+    ["640+", "연간 유지보수 처리", "연간 건수 기준"],
     ["85/100", "평균 SEO 점수", "PageSpeed Insights 기준"],
     ["2.7s", "평균 페이지 속도", "PageSpeed Insights 기준"],
     ["5년+", "디자인팀 재직 경력", "2019.02 ~ 2024.12 합산"],
@@ -107,7 +107,7 @@ const CONFIG = {
     ["Lightroom", "사진 촬영 및 이미지 보정"]
   ],
   career: [
-    ["현재", "프리랜서 웹 디자이너 · 퍼블리셔 (활동명 디유그래픽 DUgraphic) · 홈페이지 제작·유지보수 · 부산"],
+    ["현재", "프리랜서 웹 디자이너 · 퍼블리셔 (활동명 디유그래픽 DUgraphic) · 홈페이지 제작·유지보수"],
     ["2022.02 ~ 2024.12", "병원컨설팅 컨펌 디자인팀 사원 ~ 대리"],
     ["2019.02 ~ 2021.07", "주식회사 동심컴퍼니 디자인팀 사원 ~ 주임"],
     ["수료", "그린컴퓨터아카데미 반응형 웹디자인(UIUX) & 웹퍼블리셔 과정"],
@@ -117,8 +117,8 @@ const CONFIG = {
 
   email: "aqua2470@naver.com",
   phone: "010-5874-9316",
-  kakao: "@aplus2470",
-  contactText: "채용 · 면접 · 협업 제안 모두 환영합니다. 편한 방법으로 연락 주세요."
+  kakao: "aplus2470",
+  contactText: ""
 };
 // ===========================================
 
@@ -152,8 +152,7 @@ $("#contact-list").innerHTML = [
   ["전화", CONFIG.phone, "tel:" + CONFIG.phone.replace(/-/g, "")],
   ["이메일", CONFIG.email, "mailto:" + CONFIG.email],
   ["카카오톡", CONFIG.kakao, ""],
-  ["인스타그램", "@dugraphic", "https://www.instagram.com/dugraphic/"],
-  ["프리랜서 사이트", "dugraphic.com", "https://dugraphic.com/"]
+  ["인스타그램", "@dugraphic", "https://www.instagram.com/dugraphic/"]
 ].map(([k, v, h]) => `<li><span>${esc(k)}</span>${h ? `<a href="${esc(h)}">${esc(v)}</a>` : esc(v)}</li>`).join("");
 $("#skill-list").innerHTML = CONFIG.skills.map(s => `<span>${esc(s)}</span>`).join("");
 $("#skill-desc").innerHTML = CONFIG.skillDesc.map(([k, v]) => `<li><b>${esc(k)}</b>${esc(v)}</li>`).join("");
