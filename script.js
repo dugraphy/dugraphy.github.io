@@ -35,25 +35,25 @@ const CONFIG = {
       pages: [
         { label: "PC", url: "https://dugraphy.github.io/sclass/pc-index.html", device: "pc" },
         { label: "모바일", url: "https://dugraphy.github.io/sclass/mo-index.html", device: "mo" }] },
-    { title: "리턴항노화센터", cat: "clinic", img: "img/dg/return.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+    { title: "리턴항노화센터", cat: "clinic", type: "반응형 홈페이지 (2p)", img: "img/dg/return.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://aqua247201066982.imweb.me/" }] },
-    { title: "칠링세레머니클럽", cat: "commerce", img: "img/dg/chilling.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+    { title: "칠링세레머니클럽", cat: "commerce", type: "반응형 쇼핑몰 (16p)", img: "img/dg/chilling.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://chillingceremony.club/" }] },
-    { title: "비브릭", cat: "commerce", img: "img/dg/bebrick.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+    { title: "비브릭", cat: "commerce", type: "반응형 쇼핑몰 (13p)", img: "img/dg/bebrick.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://bebrick.kr/" }] },
-    { title: "메종드파팡", cat: "commerce", img: "img/dg/maison.jpg", tags: ["HTML5", "CSS", "JavaScript", "Photoshop"],
+    { title: "메종드파팡", cat: "commerce", type: "반응형 쇼핑몰 (11p)", img: "img/dg/maison.jpg", tags: ["HTML5", "CSS", "JavaScript", "Photoshop"],
       pages: [{ label: "사이트", url: "https://maisondeparfum.co.kr/" }] },
-    { title: "리맵", cat: "commerce", img: "img/dg/remap.jpg", tags: ["상세이미지", "상품등록", "HTML5", "CSS", "JavaScript", "Photoshop"],
+    { title: "리맵", cat: "commerce", type: "PC 쇼핑몰 (13p)", img: "img/dg/remap.jpg", tags: ["상세이미지", "상품등록", "HTML5", "CSS", "JavaScript", "Photoshop"],
       pages: [{ label: "사이트", url: "https://remap.kr/" }] },
-    { title: "타이어 온", cat: "commerce", img: "img/dg/tireon.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+    { title: "타이어 온", cat: "commerce", type: "반응형 홈페이지 (8p)", img: "img/dg/tireon.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://tireon.co.kr/" }] },
-    { title: "시네마스테이", cat: "lodging", img: "img/dg/cinemastay.jpg", tags: ["HTML5", "CSS", "JavaScript", "Photoshop"],
+    { title: "시네마스테이", cat: "lodging", type: "반응형 홈페이지 (5p)", img: "img/dg/cinemastay.jpg", tags: ["HTML5", "CSS", "JavaScript", "Photoshop"],
       pages: [{ label: "사이트", url: "https://aqua2472010612054.imweb.me/" }] },
-    { title: "게스트하우스 디어문", cat: "lodging", img: "img/dg/dearmoon.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+    { title: "게스트하우스 디어문", cat: "lodging", type: "반응형 랜딩페이지 (1p)", img: "img/dg/dearmoon.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://dearmoonhostel.com/" }] },
-    { title: "소중한마케팅", cat: "branding", img: "img/dg/sojung.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+    { title: "소중한마케팅", cat: "branding", type: "반응형 랜딩페이지 (1p)", img: "img/dg/sojung.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://sojunghan.company/" }] },
-    { title: "온리그래퍼", cat: "branding", img: "img/dg/onlygrapher.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+    { title: "온리그래퍼", cat: "branding", type: "반응형 홈페이지 (27p)", img: "img/dg/onlygrapher.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://onlygrapher.co.kr/" }] }
   ],
 
@@ -300,8 +300,7 @@ function mountViewer(el, item, { lazy = true } = {}) {
       <div class="thumb" role="button" tabindex="0" data-i="${i}">
         <img src="${esc(w.img)}" alt="${esc(w.title)} 시안" loading="lazy" decoding="async" onload="this.classList.add('ld')">
         <span class="t-title">${esc(w.title)}</span>
-        <span class="t-stats">${esc(CAT[w.cat])} · ${esc(w.type || w.tags.filter(t => !/^(Photoshop|Illustrator)$/.test(t)).slice(0, 4).join(", "))}</span>
-        ${w.period ? `<span class="t-period">${esc(w.period)}</span>` : ""}
+        <span class="t-stats">${esc(CAT[w.cat])}${w.type ? " · " + esc(w.type) : ""}</span>
       </div>`).join("");
   }
   filter.onclick = e => { const b = e.target.closest("button"); if (b) render(b.dataset.c); };
