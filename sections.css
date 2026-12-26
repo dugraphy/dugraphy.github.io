@@ -228,7 +228,7 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2.7)}
 
 /* ===== 브랜드 컬러: 블루 #0056b3 (다크 모드는 대비를 위해 밝은 블루) — 글자·선·버튼 같은 핵심 부분에만 ===== */
 :root{--brand:#0056b3;--brand-ink:#fff}
-[data-theme="dark"]{--brand:#5aa2f0;--brand-ink:#0b0b0b}
+[data-theme="dark"]{--brand:#F5CE4A;--brand-ink:#0b0b0b}
 .logo span,h1 em,.studio-stats b,.steps i{color:var(--brand)}
 .nav nav a.active{color:var(--brand)}
 .btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
