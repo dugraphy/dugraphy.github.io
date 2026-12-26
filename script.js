@@ -43,7 +43,7 @@ const CONFIG = {
       pages: [{ label: "사이트", url: "https://bebrick.kr/" }] },
     { title: "메종드파팡", cat: "commerce", type: "반응형 쇼핑몰 (11p)", img: "img/dg/maison.jpg", tags: ["HTML5", "CSS", "JavaScript", "Photoshop"],
       pages: [{ label: "사이트", url: "https://maisondeparfum.co.kr/" }] },
-    { title: "리맵", cat: "commerce", type: "PC 쇼핑몰 (13p)", img: "img/dg/remap.jpg", tags: ["상세이미지", "상품등록", "HTML5", "CSS", "JavaScript", "Photoshop"],
+    { title: "리맵", cat: "commerce", type: "적응형 쇼핑몰 (26p)", img: "img/dg/remap.jpg", tags: ["상세이미지", "상품등록", "HTML5", "CSS", "JavaScript", "Photoshop"],
       pages: [{ label: "사이트", url: "https://remap.kr/" }] },
     { title: "타이어 온", cat: "commerce", type: "반응형 홈페이지 (8p)", img: "img/dg/tireon.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://tireon.co.kr/" }] },
