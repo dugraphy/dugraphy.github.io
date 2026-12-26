@@ -191,3 +191,27 @@ section > h2.rv.in{translate:0 0}
 #case-grid .thumb .t-cat{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
 #case-grid .thumb .t-stats{font-size:13px;margin-top:4px}
 #case-grid .thumb .t-period{margin-top:0;padding-bottom:6px}
+
+/* ===== 글자 크기 통일 (비슷한 크기끼리 6단계로 묶음) =====
+   12 라벨·캡션·메타 / 14 보조 본문·버튼·메뉴 / 16 본문·카드 제목 / 18 소제목·리드 / 20 단계 제목 / 22 중제목
+   (섹션 제목·소개/연락 큰 문구·큰 숫자 같은 디스플레이 글자는 화면 폭에 따라 커지므로 그대로 둠) */
+:root{--fs-xs:12px;--fs-sm:14px;--fs-md:16px;--fs-lg:18px;--fs-xl:20px;--fs-2xl:22px}
+body{font-size:var(--fs-md)}
+/* 12 */
+.eyebrow,.hero-cue,.studio-stats small,.card .period,.v-info .period,.card .tags i,.v-info .tags i,
+.skill-panel small,.contact-list li span,.contact-list .cp,.t-links a,.v-links a,footer,.timeline .when small,
+#case-grid .thumb .t-period,#case-grid .thumb .t-cat,section > h2::before{font-size:var(--fs-xs)}
+footer,footer span{font-size:var(--fs-xs)}
+/* 14 */
+.nav nav,.btn,.studio-stats span,.card p,.steps span,.skill-desc,.v-info .share,.timeline .when,
+.v-tabs button,.v-pages button,.seg button,.filter button,#case-grid .thumb .t-stats,.dgrid.ref .t-stats,
+h2 small,h3.sub small,section > h2 small,.chips-note{font-size:var(--fs-sm)}
+/* 16 */
+.skill-panel p,.thumb .t-title,.dgrid.ref .t-title,#case-grid .thumb .t-title,.m-head strong,.logo,#logo,.nav .logo{font-size:var(--fs-md)}
+/* 18 */
+.lead,#hero-sub,.hero-sub,.lb-nav button{font-size:var(--fs-lg)}
+/* 20 / 22 */
+.steps b{font-size:var(--fs-xl)}
+h3.sub{font-size:var(--fs-2xl)}
+#theme{font-size:var(--fs-sm)}
+.timeline .what{font-size:var(--fs-lg)}
