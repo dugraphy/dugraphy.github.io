@@ -131,9 +131,11 @@
   // 5) 스크롤 등장 (순서대로 떠오름)
   const sel = "section > h2, .sub, .about-text, .studio-stats li, .grid > .card, .steps li, .chips > *, .skill-desc li, .timeline .row, .contact-list li, #viewer, #mail";
   // 화면에 들어올 때마다 다시 재생(나가면 초기화) — 한 번만 하지 않고 반복
+  // 들어올 때(12% 이상 보임) 재생, 완전히 벗어났을 때만 초기화 — 경계에서 깜빡이지 않게 간격(히스테리시스)을 둠
   const io = new IntersectionObserver(es => es.forEach(e => {
-    e.target.classList.toggle("in", e.isIntersecting);
-  }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+    if (e.isIntersecting && e.intersectionRatio >= .12) e.target.classList.add("in");
+    else if (!e.isIntersecting) e.target.classList.remove("in");
+  }), { threshold: [0, .12], rootMargin: "0px 0px -6% 0px" });
   $$(sel).forEach(el => {
     const sibs = el.parentElement ? [...el.parentElement.children] : [];
     el.style.setProperty("--d", Math.min(sibs.indexOf(el), 8) * 60 + "ms");

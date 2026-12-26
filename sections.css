@@ -173,3 +173,8 @@ h1 .ch{white-space:pre}
 @media(prefers-reduced-motion:reduce){.studio-stats li::after{transform:none;transition:none}}
 /* 태블릿: 6개가 4+2로 어긋나지 않게 3열 × 2줄 */
 @media(min-width:701px) and (max-width:999px){.studio-stats{grid-template-columns:repeat(3,1fr)}}
+
+/* 섹션 제목: 왼쪽→오른쪽(클립) 대신 아래에서 위로 올라오며 나타남. 반복 재생 */
+section > h2.rv.in{animation:none;clip-path:none}
+section > h2.rv{translate:0 56px;scale:1}
+section > h2.rv.in{translate:0 0}
