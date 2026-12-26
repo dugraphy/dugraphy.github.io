@@ -217,3 +217,8 @@ h3.sub{font-size:var(--fs-2xl)}
 .timeline .what{font-size:var(--fs-lg)}
 
 section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2.7)}
+
+/* 스크롤 안내: 첫 화면 아래 가운데, 흩어진 글자 위에 또렷하게 */
+.hero-pin .hero-cue{position:fixed;left:50%;right:auto;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);flex-direction:column;gap:10px;z-index:6;pointer-events:none;color:var(--fg);font-size:var(--fs-xs);font-weight:700;letter-spacing:.32em;text-indent:.32em}
+.hero-pin .hero-cue i{height:46px;width:2px;background:linear-gradient(var(--fg),transparent)}
+.hero-pin .hero-cue{padding:12px 18px 0;background:color-mix(in srgb,var(--bg) 88%,transparent)}
