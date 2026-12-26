@@ -163,3 +163,8 @@ html.inapp .hero-cue{display:none}
 #contact-text:empty{display:none}
 
 h1 .ch{white-space:pre}
+
+/* 소개 수치: 위쪽 선 대신 [ 01 ] 번호 라벨 */
+.studio-stats{counter-reset:st;row-gap:36px}
+.studio-stats li{border-top:0;padding:0;counter-increment:st}
+.studio-stats li::before{content:"[ 0" counter(st) " ]";display:block;margin-bottom:12px;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--muted)}
