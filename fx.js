@@ -184,9 +184,14 @@
     if (hero) {
       // 반대 방향: 흩어지고 큰 상태에서 시작 → 스크롤할수록 모여서 제자리로
       const total = Math.max(1, hero.offsetHeight - vh());
-      const p = document.documentElement.classList.contains("inapp") ? 1 : clamp(y / total);   // 인앱 브라우저만 고정·스크롤 연동 없이 완성된 상태로
-      const a1 = clamp(p / .6);                         // 글자가 모이는 정도
-      const a2 = clamp((p - .5) / .5);                  // 나머지 문구가 나타나는 정도
+      const tp = document.documentElement.classList.contains("inapp") ? 1 : clamp(y / total);   // 인앱 브라우저만 고정·스크롤 연동 없이 완성된 상태로
+      // 스크롤 값을 바로 쓰지 않고 한 박자 늦게 부드럽게 따라가게 함(끊김 없이 이어지는 느낌)
+      if (hero._sp === undefined || tp === 1 && document.documentElement.classList.contains("inapp")) hero._sp = tp;
+      hero._sp += (tp - hero._sp) * .1;
+      if (Math.abs(tp - hero._sp) < .0006) hero._sp = tp; else req();
+      const p = hero._sp;
+      const a1 = clamp(p / .78);                        // 글자가 모이는 정도(구간을 길게)
+      const a2 = clamp((p - .6) / .4);                  // 나머지 문구가 나타나는 정도
       const eb = $(".eyebrow", pin), ld = $(".lead", pin), ct = $(".cta", pin);
       [eb, ld, ct].forEach((el, i) => { if (el) { const q = clamp(a2 * 1.4 - i * .2); el.style.opacity = q; el.style.transform = `translate3d(0,${(1 - q) * 40}px,0)`; } });
       const big = innerWidth < 700 ? .3 : .55;

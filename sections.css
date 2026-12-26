@@ -215,3 +215,5 @@ h2 small,h3.sub small,section > h2 small,.chips-note{font-size:var(--fs-sm)}
 h3.sub{font-size:var(--fs-2xl)}
 #theme{font-size:var(--fs-sm)}
 .timeline .what{font-size:var(--fs-lg)}
+
+section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2.7)}
