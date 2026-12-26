@@ -225,3 +225,18 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2.7)}
 /* 스크롤 안내 받침: 네모 배경 대신, 아래로 갈수록 바탕색에 자연스럽게 녹아드는 그라데이션 */
 .hero-pin .hero-cue{left:0;right:0;bottom:0;transform:none;align-items:center;padding:90px 0 max(22px,env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg) 62%)}
 .hero-pin .hero-cue i{height:38px;background:linear-gradient(var(--fg),var(--muted))}
+
+/* ===== 브랜드 컬러: 블루 #0056b3 (다크 모드는 대비를 위해 밝은 블루) — 글자·선·버튼 같은 핵심 부분에만 ===== */
+:root{--brand:#0056b3;--brand-ink:#fff}
+[data-theme="dark"]{--brand:#5aa2f0;--brand-ink:#0b0b0b}
+.logo span,h1 em,.studio-stats b,.steps i{color:var(--brand)}
+.nav nav a.active{color:var(--brand)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.primary:hover{opacity:1;background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.studio-stats li::after{background:var(--brand)}
+.v-tabs button.on,.v-pages button.on{color:var(--brand);border-bottom-color:var(--brand)}
+#case-grid .thumb:hover img{border-color:var(--brand)}
+.chips span.on{color:var(--brand)}
+.contact-list .cp{border-color:var(--brand);color:var(--brand)}
+.contact-list .cp:active,.contact-list .cp:hover{background:var(--brand);color:var(--brand-ink)}
+.hero-pin .hero-cue i{background:linear-gradient(var(--brand),transparent)}
