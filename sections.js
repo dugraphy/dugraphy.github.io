@@ -143,6 +143,18 @@
   const mq = matchMedia("(max-width:700px)"), shot = $(".ide-out img", tk);
   const pickShot = () => { shot.src = mq.matches ? "img/dg/tireon-hero-m.jpg" : "img/dg/tireon-hero.jpg"; };
   pickShot(); mq.addEventListener("change", pickShot);
+  // PC: 에디터 높이를 index.html 코드 분량에 맞춤 (폰은 기존 고정 높이 유지)
+  const fitIde = () => {
+    if (mq.matches) { ide.style.height = ""; ide.style.aspectRatio = ""; return; }
+    const t = pre.cloneNode(false);
+    t.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;height:auto;width:" + pre.clientWidth + "px";
+    t.textContent = FILES.html.replace(/\s+$/, "") + " ";
+    pre.parentNode.appendChild(t);
+    const h = t.offsetHeight; t.remove();
+    if (h) { ide.style.aspectRatio = "auto"; ide.style.height = ($(".ide-bar", tk).offsetHeight + h) + "px"; }
+  };
+  mq.addEventListener("change", fitIde); addEventListener("resize", fitIde); addEventListener("load", fitIde);
+  setTimeout(fitIde, 100); document.fonts && document.fonts.ready && document.fonts.ready.then(fitIde);
   const tabEls = $$(".ide-tabs span", tk);
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   // 한 번에 토큰을 나눠 색을 입힘 (태그/선택자/키워드는 굵게, 문자열·주석은 회색)

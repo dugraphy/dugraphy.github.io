@@ -242,3 +242,6 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2.7)}
 .hero-pin .hero-cue i{background:linear-gradient(var(--brand),transparent)}
 
 section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
+
+/* 사파리 창 주소표시줄 영역 높이 축소 (PC만) */
+@media(min-width:701px){.sf-bar{height:34px}.sf-url{height:22px;font-size:12px}.sf-bar svg{width:14px;height:14px}.sf-bar > i{width:10px;height:10px}}
