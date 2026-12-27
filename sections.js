@@ -153,7 +153,7 @@
     const h = t.offsetHeight; t.remove();
     if (h) { ide.style.aspectRatio = "auto"; ide.style.height = ($(".ide-bar", tk).offsetHeight + h) + "px"; }
   };
-  mq.addEventListener("change", fitIde); addEventListener("resize", fitIde); addEventListener("load", fitIde);
+  mq.addEventListener("change", fitIde); addEventListener("resize", fitIde); addEventListener("load", fitIde); setTimeout(fitIde, 400);
   setTimeout(fitIde, 100); document.fonts && document.fonts.ready && document.fonts.ready.then(fitIde);
   const tabEls = $$(".ide-tabs span", tk);
   const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

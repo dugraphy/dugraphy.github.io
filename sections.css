@@ -245,3 +245,11 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
 
 /* 사파리 창 주소표시줄 영역 높이 축소 (PC만) */
 @media(min-width:701px){.sf-bar{height:34px}.sf-url{height:22px;font-size:12px}.sf-bar svg{width:14px;height:14px}.sf-bar > i{width:10px;height:10px}}
+/* 터미널 상단바와 사파리 주소표시줄을 같은 높이(32px)로 슬림하게 (PC만) */
+@media(min-width:701px){
+  .ide-bar,.sf-bar{height:32px}
+  .ide-tabs span{height:24px;line-height:24px;font-size:12px}
+  .ide-run{height:22px;padding:0 12px;font-size:12px}
+  .ide-bar > i{width:10px;height:10px}
+  .sf-url{height:20px;font-size:12px}
+}
