@@ -837,3 +837,6 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
 
 /* 연락: 링크형 버튼(바로가기)도 복사 버튼과 같은 모양 */
 .contact-list a.cp{display:inline-flex;align-items:center;text-decoration:none}
+
+/* 카드 분류 라벨(COMMERCE/CLINIC 등)은 제목보다 작게 */
+#case-grid .thumb .t-cat{font-size:10px;letter-spacing:.06em}
