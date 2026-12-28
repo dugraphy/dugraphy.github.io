@@ -1,22 +1,5 @@
-// ============ 여기만 수정하세요 ============
+// ============ 작업·디자인 데이터는 여기서 수정 (소개·경력·기술·연락 문구는 index.html에 직접 있습니다) ============
 const CONFIG = {
-  name: "이동욱",
-  tagline: "디자인 경력 7년, 디자이너의 눈으로 구현하는 퍼블리셔입니다.",
-  about: "식품 판매 회사 디자인팀을 거쳐, 병원 컨설팅 회사에서는 인하우스 디자이너로 병원 홈페이지를 디자인하고 퍼블리싱했습니다. 프리랜서로는 기획부터 디자인, 퍼블리싱, SEO, 유지보수까지 직접 맡아 쇼핑몰·병원·숙박·브랜딩 사이트를 제작했습니다. 디자인을 전공하고 7년간 디자인해 온 퍼블리셔로서, 반응형과 인터랙션은 물론 SEO와 페이지 속도까지 고려해 완성도 높은 화면을 만듭니다.",
-
-  // 작업 실적
-  stats: [
-    ["66+", "제작 웹사이트", "2026년 11월 기준"],
-    ["640+", "연간 유지보수 처리", "연간 건수 기준"],
-    ["85/100", "평균 SEO 점수", "PageSpeed Insights 기준"],
-    ["2.7s", "평균 페이지 속도", "PageSpeed Insights 기준"],
-    ["7년+", "총 디자인 경력", "2019.02 ~ 현재"],
-    ["95%", "크로스브라우징 호환", "PC 크롬·웨일·엣지 / 모바일 사파리·크롬"]
-  ],
-
-  // 주요 작업 — cat: commerce / clinic / lodging / branding
-  // pages: 페이지 탭 (device: "pc" 또는 "mo"로 고정하면 PC/모바일 전환 버튼 대신 탭으로 구분)
-  // type·period·share는 선택 항목
   works: [
     { title: "지유네피부과의원", cat: "clinic", img: "img/dg/jiune.jpg", type: "반응형 홈페이지 (26p)", period: "2023.06 ~ 2023.11", share: "기여도 100%",
       tags: ["Photoshop", "HTML5", "CSS3", "JavaScript", "jQuery", "SEO"],
@@ -81,43 +64,6 @@ const CONFIG = {
   designBase: "https://dugraphy.github.io/2025_pf/img/",
   posterCount: 30,
   snsCount: 14,
-
-  // 담당 업무
-  services: [
-    ["DESIGN", "웹 디자인", "홈페이지 구조 설계와 UI 시안 제작. 쇼핑몰·병원·브랜딩 사이트의 메인·서브·랜딩 페이지를 디자인했습니다."],
-    ["PUBLISHING", "웹 퍼블리싱", "HTML5 · CSS3 · JavaScript · jQuery로 PC·모바일 반응형을 구현하고, 크로스브라우징과 속도·SEO까지 챙깁니다."],
-    ["PROMOTION", "홍보 디자인", "병원 포스터, 카드뉴스, 티몬·아이디어스 상세페이지 등 이미지 홍보물을 기획 의도에 맞춰 제작했습니다."]
-  ],
-  process: [
-    ["요구사항 파악", "목표·타겟·일정 확인, 참고 자료 정리"],
-    ["구조 설계", "메뉴 구성, 페이지 구조, 방문자 동선 설계"],
-    ["UI 디자인", "브랜드 아이덴티티를 반영한 시안 제작·수정"],
-    ["퍼블리싱", "PC·모바일 반응형 구현, 인터랙션, 속도 개선"],
-    ["최적화 · QC", "크로스브라우징 검수, 검색엔진(SEO) 최적화"],
-    ["유지보수", "콘텐츠 수정, 기능 추가, 오류 대응"]
-  ],
-
-  skills: ["Web Design", "Adobe Photoshop", "Adobe Illustrator", "HTML5", "CSS3", "JavaScript", "jQuery", "반응형 웹", "SEO"],
-  skillDesc: [
-    ["HTML", "레이아웃 구성 및 위치 선정"],
-    ["CSS", "웹사이트 내 수정 및 디자인 구현"],
-    ["JavaScript", "동작, 슬라이드쇼 등 다양한 인터랙션 구현"],
-    ["Photoshop", "이미지 보정 및 누끼 작업"],
-    ["Illustrator", "브랜드 로고, 기업 IR/PR"]
-  ],
-  career: [
-    ["현재", "프리랜서 웹 디자이너 · 퍼블리셔 (활동명 디유그래픽 DUgraphic) · 홈페이지 제작·유지보수"],
-    ["2022.02 ~ 2024.12", "병원컨설팅 컨펌 디자인팀 사원 ~ 대리"],
-    ["2019.02 ~ 2021.07", "주식회사 동심컴퍼니 디자인팀 사원 ~ 주임"],
-    ["수료", "그린컴퓨터아카데미 반응형 웹디자인(UIUX) & 웹퍼블리셔 과정"],
-    ["졸업", "동의과학대학교 산업디자인과 (3.8 / 4.5)"],
-    ["자격증", "컴퓨터그래픽스운용기능사 (2011.07)"]
-  ],
-
-  email: "aqua2470@naver.com",
-  phone: "010-5874-9316",
-  kakao: "aplus2470",
-  contactText: ""
 };
 // ===========================================
 
@@ -135,34 +81,6 @@ $("#theme").onclick = () => {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   localStorage.setItem("theme", root.dataset.theme);
 };
-
-// 정적 텍스트
-function setName(name) {
-  $("#hero-title").innerHTML = `웹 UI 디자이너 <br>퍼블리셔 <em>${esc(name)}</em>`;
-  $("#foot-name").textContent = name;
-  document.title = `${name} | Portfolio 2027`;
-}
-setName(CONFIG.name);
-$("#hero-sub").textContent = CONFIG.tagline;
-$("#about-text").textContent = CONFIG.about;
-$("#contact-text").textContent = CONFIG.contactText;
-$("#mail").href = "mailto:" + CONFIG.email;
-$("#contact-list").innerHTML = [
-  ["전화", CONFIG.phone, "tel:" + CONFIG.phone.replace(/-/g, "")],
-  ["이메일", CONFIG.email, "mailto:" + CONFIG.email],
-  ["카카오톡", CONFIG.kakao, ""],
-  ["인스타그램", "@dugraphic", "https://www.instagram.com/dugraphic/"]
-].map(([k, v, h]) => `<li><span>${esc(k)}</span>${h ? `<a href="${esc(h)}">${esc(v)}</a>` : esc(v)}</li>`).join("");
-$("#skill-list").innerHTML = CONFIG.skills.map(s => `<span>${esc(s)}</span>`).join("");
-$("#skill-desc").innerHTML = CONFIG.skillDesc.map(([k, v]) => `<li><b>${esc(k)}</b>${esc(v)}</li>`).join("");
-$("#timeline").innerHTML = CONFIG.career.map(([w, t]) =>
-  `<div class="row"><div class="when">${esc(w)}</div><div class="what">${esc(t)}</div></div>`).join("");
-$("#studio-stats").innerHTML = CONFIG.stats.map(([n, l, s]) =>
-  `<li><b>${esc(n)}</b><span>${esc(l)}</span><small>${esc(s)}</small></li>`).join("");
-$("#studio-services").innerHTML = CONFIG.services.map(([k, t, d]) =>
-  `<div class="card"><span class="period">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
-$("#studio-process").innerHTML = CONFIG.process.map(([t, d], i) =>
-  `<li><i>${String(i + 1).padStart(2, "0")}</i><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join("");
 
 // ---------- 작업 뷰어 (페이지 안에서 바로 보기) ----------
 const PC_W = 1920;   // PC 화면 해상도 1920 x 1080 (뷰어 비율 16:9)
