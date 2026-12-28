@@ -125,7 +125,7 @@
         <a class="sf-url" href="https://tireon.co.kr/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>tireon.co.kr</a>
         <span class="sf-tools"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M6 12v7h12v-7"/></svg><svg viewBox="0 0 24 24"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M10 18h7a2 2 0 002-2V9"/></svg></span></div>
       <picture><source media="(max-width:700px)" srcset="img/dg/tireon-hero-m.jpg"><img src="img/dg/tireon-hero.jpg" alt="타이어 온 메인 화면"></picture></div></div>`;
-  const place = () => { const m = $(".fx-marquee"), ab = $("#about"); if (m) m.after(tk); else if (ab) ab.after(tk); };   // 소개(수치) 다음에 배치
+  const place = () => { const m = $(".fx-marquee"), ab = $("#about"); if (m) m.after(tk); else if (ab) ab.append(tk); };   // 소개(수치) 다음에 배치
   setTimeout(place, 0);
   // 히어로(100vh 고정 영역) 아래 남는 빈 공간을 없애 다른 섹션 간격과 맞춤
   const trimGap = () => {
