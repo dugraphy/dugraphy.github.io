@@ -840,3 +840,6 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
 
 /* 카드 분류 라벨(COMMERCE/CLINIC 등)은 제목보다 작게 */
 #case-grid .thumb .t-cat{font-size:10px;letter-spacing:.06em}
+
+/* 섹션 부제는 한 줄로 */
+section > h2 small{white-space:nowrap}
