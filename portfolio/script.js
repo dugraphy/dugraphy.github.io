@@ -217,7 +217,7 @@ function mountViewer(el, item, { lazy = true } = {}) {
     [...filter.children].forEach(b => b.classList.toggle("on", b.dataset.c === c));
     grid.innerHTML = W.map((w, i) => ({ w, i })).filter(({ w }) => c === "all" || w.cat === c).map(({ w, i }) => `
       <div class="thumb" role="button" tabindex="0" data-i="${i}">
-        <img src="${esc(w.img)}" alt="${esc(w.title)} 시안" loading="lazy" decoding="async" onload="this.classList.add('ld')">
+        <img src="${esc(w.img)}?v=2" alt="${esc(w.title)} 시안" loading="lazy" decoding="async" onload="this.classList.add('ld')">
         <span class="t-title">${esc(w.title)}<em class="t-cat">${esc(CAT[w.cat])}</em></span>
         ${w.type ? `<span class="t-stats">${esc(w.type)}</span>` : ""}
         ${(w.period || w.share) ? `<span class="t-period">${[w.period, w.share].filter(Boolean).map(esc).join(" · ")}</span>` : ""}
@@ -264,7 +264,7 @@ $("#m-close").onclick = closeModal;
 function thumbs(sel, list, onOpen = (i, it) => openWork(it)) {
   $(sel).innerHTML = list.map((w, i) => `
     <button class="thumb" data-i="${i}">
-      <img src="${esc(w.img)}" alt="${esc(w.title)} 시안" loading="lazy" decoding="async" onload="this.classList.add('ld')">
+      <img src="${esc(w.img)}?v=2" alt="${esc(w.title)} 시안" loading="lazy" decoding="async" onload="this.classList.add('ld')">
       <span class="t-title">${esc(w.title)}</span>
       ${w.stats ? `<span class="t-stats">${esc(w.stats)}</span>` : ""}
     </button>`).join("");
