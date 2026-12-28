@@ -30,6 +30,8 @@ const CONFIG = {
       pages: [{ label: "사이트", url: "https://remap.kr/" }] },
     { title: "타이어 온", cat: "commerce", type: "반응형 홈페이지 (8p)", period: "2026.09 ~ 2026.10", share: "기여도 100%", img: "img/dg/tireon.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://tireon.co.kr/" }] },
+    { title: "로에", cat: "commerce", type: "반응형 쇼핑몰 (리뉴얼)", period: "", share: "기여도 100%", img: "img/dg/loe.jpg", tags: ["HTML5", "CSS", "JavaScript", "Photoshop"],
+      pages: [{ label: "사이트", url: "https://line-of-essential.co.kr/" }] },
     { title: "시네마스테이", cat: "lodging", type: "반응형 홈페이지 (5p)", period: "2025.05 ~ 2025.06", share: "기여도 100%", img: "img/dg/cinemastay.jpg", tags: ["HTML5", "CSS", "JavaScript", "Photoshop"],
       pages: [{ label: "사이트", url: "https://aqua2472010612054.imweb.me/" }] },
     { title: "게스트하우스 디어문", cat: "lodging", type: "반응형 랜딩페이지 (1p)", period: "2025.03 ~ 2025.04", share: "기여도 100%", img: "img/dg/dearmoon.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
