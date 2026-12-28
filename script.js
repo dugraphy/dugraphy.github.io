@@ -77,10 +77,10 @@ const root = document.documentElement;
 const saved = localStorage.getItem("theme") ||
   (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 root.dataset.theme = saved;
-$("#theme").onclick = () => {
+document.querySelectorAll("#theme, #theme-fab").forEach(btn => btn.onclick = () => {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   localStorage.setItem("theme", root.dataset.theme);
-};
+});
 
 // ---------- 작업 뷰어 (페이지 안에서 바로 보기) ----------
 const PC_W = 1920;   // PC 화면 해상도 1920 x 1080 (뷰어 비율 16:9)

@@ -799,3 +799,18 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
 @media(max-width:700px){#studio-process li:last-child,#timeline .row:last-child{padding-bottom:0}}
 .t-period{padding-bottom:0}
 #case-grid .thumb .t-period{padding-bottom:0}
+
+/* 햄버거 선 두께 2px */
+.burger i{height:2px}
+
+/* 플로팅 테마 버튼 (모바일) */
+.theme-fab{display:none}
+@media(max-width:700px){
+  .nav nav #theme{display:none}
+  .theme-fab{display:flex;align-items:center;justify-content:center;position:fixed;right:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:60;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--fg);font-size:1.05rem;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  html:has(.nav.open) .theme-fab{display:none}
+  /* 메뉴 하단 연락처: 아이콘 */
+  .nav nav .gnb-foot{flex-direction:row;gap:10px;padding:14px 0 max(18px,env(safe-area-inset-bottom))}
+  .nav nav .gnb-foot a.ico{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);color:var(--fg)}
+  .gnb-foot .ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+}
