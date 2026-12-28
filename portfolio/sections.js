@@ -54,7 +54,6 @@
   if (list && descList) {
     const rows = $$("li", descList).map(li => [$("b", li).textContent, li.textContent.replace($("b", li).textContent, "")]);
     const extra = {
-      "Web Design": "기획 의도에 맞춘 화면 구성과 시각 디자인",
       "반응형 웹": "PC · 태블릿 · 모바일 어디서든 같은 완성도로",
       "SEO": "검색에 잘 노출되도록 구조 · 메타 · 속도 최적화"
     };
