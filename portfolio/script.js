@@ -213,15 +213,64 @@ function mountViewer(el, item, { lazy = true } = {}) {
 
   const cats = [["all", "ALL"], ...Object.entries(CAT)];
   filter.innerHTML = cats.map(([k, l]) => `<button data-c="${k}">${l}</button>`).join("");
-  function render(c) {
-    [...filter.children].forEach(b => b.classList.toggle("on", b.dataset.c === c));
-    grid.innerHTML = W.map((w, i) => ({ w, i })).filter(({ w }) => c === "all" || w.cat === c).map(({ w, i }) => `
+  // 카드는 한 번만 만들어 두고(이미지도 다시 받지 않음), 카테고리를 누르면 보이는 카드만 바꿔 끼운다
+  const cards = W.map((w, i) => {
+    const t = document.createElement("template");
+    t.innerHTML = `
       <div class="thumb" role="button" tabindex="0" data-i="${i}">
         <img src="${esc(w.img)}?v=2" alt="${esc(w.title)} 시안" loading="lazy" decoding="async" onload="this.classList.add('ld')">
         <span class="t-title">${esc(w.title)}<em class="t-cat">${esc(CAT[w.cat])}</em></span>
         ${w.type ? `<span class="t-stats">${esc(w.type)}</span>` : ""}
         ${(w.period || w.share) ? `<span class="t-period">${[w.period, w.share].filter(Boolean).map(esc).join(" · ")}</span>` : ""}
-      </div>`).join("");
+      </div>`.trim();
+    return t.content.firstElementChild;
+  });
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let current = null, token = 0;
+  // 나가는 카드: 순서대로 작아지며 사라짐 → 남는 카드: 새 자리로 미끄러짐 → 들어오는 카드: 통통 튀며 등장
+  async function render(c) {
+    if (c === current) return;
+    const first = current === null;
+    current = c;
+    const my = ++token;
+    [...filter.children].forEach(b => b.classList.toggle("on", b.dataset.c === c));
+    const want = W.map((w, i) => i).filter(i => c === "all" || W[i].cat === c);
+    const wantSet = new Set(want);
+    const prev = [...grid.children];
+    prev.forEach(el => el.getAnimations().forEach(a => a.cancel()));
+    grid.getAnimations().forEach(a => a.cancel());
+    grid.style.minHeight = "";
+    if (first || reduceMotion.matches || !prev.length) { grid.replaceChildren(...want.map(i => cards[i])); return; }
+
+    const oldH = grid.offsetHeight;
+    const leaving = prev.filter(el => !wantSet.has(+el.dataset.i));
+    if (leaving.length) {
+      grid.style.minHeight = oldH + "px";
+      await Promise.all(leaving.map((el, k) => el.animate(
+        [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.84) translateY(14px) rotate(-2deg)" }],
+        { duration: 280, delay: k * 35, easing: "cubic-bezier(.5,0,.9,.4)", fill: "forwards" }
+      ).finished.catch(() => {})));
+      if (my !== token) return;
+    }
+    const firstRects = new Map(prev.filter(el => wantSet.has(+el.dataset.i)).map(el => [el, el.getBoundingClientRect()]));
+    leaving.forEach(el => el.getAnimations().forEach(a => a.cancel()));
+    grid.style.minHeight = "";
+    grid.replaceChildren(...want.map(i => cards[i]));
+
+    let n = 0;
+    want.forEach(i => {
+      const el = cards[i], r0 = firstRects.get(el);
+      if (r0) {                                                   // 남는 카드: 이전 자리에서 새 자리로
+        const r1 = el.getBoundingClientRect(), dx = r0.left - r1.left, dy = r0.top - r1.top;
+        if (dx || dy) el.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }], { duration: 620, easing: "cubic-bezier(.2,.9,.25,1)" });
+      } else {                                                     // 새 카드: 통통 튀며 등장
+        el.animate(
+          [{ opacity: 0, transform: "translateY(34px) scale(.86) rotate(2deg)" }, { opacity: 1, transform: "none" }],
+          { duration: 640, delay: 120 + n++ * 55, easing: "cubic-bezier(.34,1.56,.64,1)", fill: "backwards" });
+      }
+    });
+    const newH = grid.offsetHeight;                                // 줄어들 때는 아래 내용이 한 번에 끌려오지 않게 높이를 천천히 줄임
+    if (newH < oldH) grid.animate([{ minHeight: oldH + "px" }, { minHeight: newH + "px" }], { duration: 620, easing: "cubic-bezier(.2,.9,.25,1)" });
   }
   filter.onclick = e => { const b = e.target.closest("button"); if (b) render(b.dataset.c); };
   grid.onclick = e => {

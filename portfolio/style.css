@@ -856,3 +856,8 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
 
 /* 한글 본문은 단어 단위로 줄바꿈 (글자 중간에서 끊기지 않게) */
 main p,main li,main small,main h3,.t-title,.what{word-break:keep-all;overflow-wrap:break-word}
+
+/* 모바일·터치: 주요 작업 카드 호버 효과 없음 */
+@media(hover:none),(max-width:700px){
+  #case-grid .thumb:hover img{border-color:var(--line)}
+}
