@@ -93,7 +93,7 @@
   $$("#contact-list li").forEach(li => {
     const a = $("a", li), label = $("span", li).textContent;
     const val = a ? a.textContent : li.textContent.replace(label, "").trim();
-    if (!/전화|이메일|카카오/.test(label)) return;
+    if (!/전화|이메일/.test(label)) return;
     const b = document.createElement("button");
     b.className = "cp"; b.type = "button"; b.textContent = "복사";
     b.addEventListener("click", async () => {
