@@ -861,3 +861,9 @@ main p,main li,main small,main h3,.t-title,.what{word-break:keep-all;overflow-wr
 @media(hover:none),(max-width:700px){
   #case-grid .thumb:hover img{border-color:var(--line)}
 }
+
+/* 카테고리·탭 줄: 가로 스크롤바를 숨기고 썸네일과 간격을 넉넉히 */
+.v-tabs{scrollbar-width:none;-ms-overflow-style:none}
+.v-tabs::-webkit-scrollbar{display:none}
+.v-tabs.flat{padding-bottom:32px}
+@media(max-width:700px){.v-tabs.flat{padding-bottom:30px}}

@@ -337,12 +337,38 @@ CONFIG.refs.forEach(r => { r.full = r.pages[0].url.replace(/\.html$/, ".jpg"); }
   let kind = "poster", idx = 0, gridKind = "poster";
 
   tabs.innerHTML = `<button data-k="poster">포스터 (${CONFIG.posterCount})</button><button data-k="sns">카드뉴스 (${CONFIG.snsCount})</button><button data-k="ref">상세페이지 (${CONFIG.refs.length})</button>`;
-  function render(k) {
+  const reduceM = matchMedia("(prefers-reduced-motion: reduce)");
+  let shown = null, dToken = 0;
+  // 탭을 바꾸면: 기존 카드가 차례로 사라지고 → 새 카드가 통통 튀며 등장 (모션 감소 설정이면 바로 교체)
+  async function render(k) {
+    if (k === shown) return;
+    const firstTime = shown === null;
+    shown = k;
+    const my = ++dToken;
     kind = gridKind = k;
     [...tabs.children].forEach(b => b.classList.toggle("on", b.dataset.k === k));
+    const old = [...grid.children];
+    old.forEach(el => el.getAnimations().forEach(a => a.cancel()));
+    const anim = !firstTime && !reduceM.matches && old.length > 0;
+    const oldH = grid.offsetHeight;
+    if (anim) {
+      grid.style.minHeight = oldH + "px";
+      await Promise.all(old.slice(0, 16).map((el, i) => el.animate(
+        [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.88) translateY(12px)" }],
+        { duration: 240, delay: Math.min(i, 9) * 24, easing: "cubic-bezier(.5,0,.9,.4)", fill: "forwards" }).finished.catch(() => {})));
+      if (my !== dToken) return;
+    }
     grid.className = "dgrid " + k;
     grid.innerHTML = sets[k].map((w, i) =>
       `<button data-i="${i}"><img src="${esc(w.thumb)}" alt="${esc(w.title)}" loading="lazy" decoding="async" onload="this.classList.add('ld')">${w.stats ? `<span class="t-title">${esc(w.title)}</span><span class="t-stats">${esc(w.stats)}</span>` : ""}</button>`).join("");
+    grid.style.minHeight = "";
+    if (anim) {
+      [...grid.children].slice(0, 16).forEach((el, i) => el.animate(
+        [{ opacity: 0, transform: "translateY(30px) scale(.88) rotate(2deg)" }, { opacity: 1, transform: "none" }],
+        { duration: 620, delay: 100 + Math.min(i, 11) * 50, easing: "cubic-bezier(.34,1.56,.64,1)", fill: "backwards" }));
+      const newH = grid.offsetHeight;
+      if (newH < oldH) grid.animate([{ minHeight: oldH + "px" }, { minHeight: newH + "px" }], { duration: 620, easing: "cubic-bezier(.2,.9,.25,1)" });
+    }
   }
   function open(i) {
     const list = sets[kind];
