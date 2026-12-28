@@ -253,3 +253,4 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
   .ide-bar > i{width:10px;height:10px}
   .sf-url{height:20px;font-size:12px}
 }
+.skill-desc[hidden]{display:none}
