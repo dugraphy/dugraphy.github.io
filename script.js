@@ -97,14 +97,13 @@ const CONFIG = {
     ["유지보수", "콘텐츠 수정, 기능 추가, 오류 대응"]
   ],
 
-  skills: ["Web Design", "Adobe Photoshop", "Adobe Illustrator", "Adobe Lightroom", "HTML5", "CSS3", "JavaScript", "jQuery", "반응형 웹", "SEO"],
+  skills: ["Web Design", "Adobe Photoshop", "Adobe Illustrator", "HTML5", "CSS3", "JavaScript", "jQuery", "반응형 웹", "SEO"],
   skillDesc: [
     ["HTML", "레이아웃 구성 및 위치 선정"],
     ["CSS", "웹사이트 내 수정 및 디자인 구현"],
     ["JavaScript", "동작, 슬라이드쇼 등 다양한 인터랙션 구현"],
     ["Photoshop", "이미지 보정 및 누끼 작업"],
-    ["Illustrator", "브랜드 로고, 기업 IR/PR"],
-    ["Lightroom", "사진 촬영 및 이미지 보정"]
+    ["Illustrator", "브랜드 로고, 기업 IR/PR"]
   ],
   career: [
     ["현재", "프리랜서 웹 디자이너 · 퍼블리셔 (활동명 디유그래픽 DUgraphic) · 홈페이지 제작·유지보수"],
