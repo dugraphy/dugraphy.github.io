@@ -192,7 +192,8 @@
     ide.classList.add("play");                          // 결과 화면 재생
     $(".ide-out", tk).setAttribute("aria-hidden", "false");
     await sleep(6000);
-    ide.classList.remove("play"); await sleep(900);
+    ide.classList.remove("play"); show("html"); paint("html", 0, true);   // 다시 시작 전에 이전 코드(js)가 비치지 않도록 바로 비움
+    await sleep(900);
     cycle();
   }
   if (reduce) { show("html"); paint("html", FILES.html.length, false); }

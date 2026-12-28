@@ -853,3 +853,6 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
   .contact-list a:not(.cp){display:inline-flex;align-items:center;min-height:44px}
   .contact-list .cp{min-height:44px;min-width:56px;justify-content:center}
 }
+
+/* 한글 본문은 단어 단위로 줄바꿈 (글자 중간에서 끊기지 않게) */
+main p,main li,main small,main h3,.t-title,.what{word-break:keep-all;overflow-wrap:break-word}
