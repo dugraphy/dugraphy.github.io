@@ -300,3 +300,13 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
 @media(max-width:700px){#timeline .row,#studio-process li{padding:22px 0 22px 30px}}
 /* 점 중심을 선 중심(x=0.5px)에 정확히 맞춤 */
 #timeline .row::before,#studio-process li::before{left:-4px}
+
+/* 로고: 기본(라이트) = 블루, 다크 모드 = 옐로우 */
+.nav .logo{display:inline-flex;align-items:center;line-height:0}
+.nav .logo img{display:block;height:28px;width:auto}
+.nav .logo .logo-y{display:none}
+[data-theme="dark"] .nav .logo .logo-b{display:none}
+[data-theme="dark"] .nav .logo .logo-y{display:block}
+@media(max-width:700px){.nav .logo img{height:24px}}
+.nav .logo img{height:34px}
+@media(max-width:700px){.nav .logo img{height:28px}}
