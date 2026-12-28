@@ -298,3 +298,5 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
 #timeline .row::before,#studio-process li::before{left:-5px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--muted);background:var(--bg)}
 #timeline .row.passed::before,#studio-process li.passed::before{background:var(--brand);border-color:var(--brand);transform:scale(1.25)}
 @media(max-width:700px){#timeline .row,#studio-process li{padding:22px 0 22px 30px}}
+/* 점 중심을 선 중심(x=0.5px)에 정확히 맞춤 */
+#timeline .row::before,#studio-process li::before{left:-4px}
