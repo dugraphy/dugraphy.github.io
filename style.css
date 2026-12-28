@@ -834,3 +834,6 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
   .to-top{right:16px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 54px)}
   html:has(.nav.open) .to-top{display:none}
 }
+
+/* 연락: 링크형 버튼(바로가기)도 복사 버튼과 같은 모양 */
+.contact-list a.cp{display:inline-flex;align-items:center;text-decoration:none}
