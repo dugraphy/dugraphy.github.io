@@ -290,3 +290,11 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
 #timeline .row:first-child .when{color:var(--brand);font-weight:700}
 #timeline .what{font-size:var(--fs-lg);line-height:1.5}
 @media(max-width:700px){#timeline .row{grid-template-columns:1fr;padding:20px 0 20px 30px}}
+
+/* 레일 통일: 두 섹션 모두 첫 점 ~ 마지막 점 사이에 같은 선, 같은 점, 같은 간격 */
+#timeline::before,#studio-process::before{top:var(--rt,0);height:var(--rh,100%);width:1px;left:0}
+#timeline::after,#studio-process::after{top:var(--rt,0);height:calc(var(--prog,0) * var(--rh,100%));width:2px;left:-.5px;background:var(--brand)}
+#timeline .row,#studio-process li{padding:30px 0 30px 40px}
+#timeline .row::before,#studio-process li::before{left:-5px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--muted);background:var(--bg)}
+#timeline .row.passed::before,#studio-process li.passed::before{background:var(--brand);border-color:var(--brand);transform:scale(1.25)}
+@media(max-width:700px){#timeline .row,#studio-process li{padding:22px 0 22px 30px}}

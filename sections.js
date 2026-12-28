@@ -213,18 +213,18 @@
       const n = words.length * p;
       words.forEach((w, i) => w.classList.toggle("lit", i < n));
     }
-    // 경력: 세로선이 스크롤만큼 그려짐
-    if (timeline) {
-      const r = timeline.getBoundingClientRect();
-      timeline.style.setProperty("--prog", clamp((vh * .6 - r.top) / r.height).toFixed(3));
-      $$(".row", timeline).forEach(row => row.classList.toggle("passed", row.getBoundingClientRect().top < vh * .6));
-    }
-    // 진행 과정: 선이 그려지며 지나간 단계는 켜짐
-    if (stepsBox) {
-      const r = stepsBox.getBoundingClientRect();
-      stepsBox.style.setProperty("--prog", clamp((vh * .6 - r.top) / r.height).toFixed(3));
-      steps.forEach(li => { li.classList.toggle("passed", li.getBoundingClientRect().top < vh * .6); });
-    }
+    // 경력·진행 과정: 같은 방식의 레일 — 첫 점에서 마지막 점까지 선이 그려지고, 선 끝이 닿은 점이 켜짐
+    [[timeline, ".row"], [stepsBox, "li"]].forEach(([box, sel]) => {
+      if (!box) return;
+      const rows = $$(sel, box); if (!rows.length) return;
+      const bt = box.getBoundingClientRect().top;
+      const mid = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2 - bt; };
+      const a = mid(rows[0]), z = mid(rows[rows.length - 1]), tip = vh * .6 - bt;
+      box.style.setProperty("--rt", a.toFixed(1) + "px");
+      box.style.setProperty("--rh", (z - a).toFixed(1) + "px");
+      box.style.setProperty("--prog", clamp((tip - a) / Math.max(1, z - a)).toFixed(3));
+      rows.forEach(r => r.classList.toggle("passed", mid(r) <= tip));
+    });
   }
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   addEventListener("scroll", req, { passive: true });
