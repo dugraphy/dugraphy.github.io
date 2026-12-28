@@ -13,7 +13,7 @@ const CONFIG = {
     { title: "온지프롤로의원", cat: "clinic", img: "img/dg/onzy.jpg", type: "반응형 랜딩페이지 (1p)", period: "2023.10 ~ 2024.01", share: "기여도 100%",
       tags: ["Photoshop", "HTML5", "CSS3", "JavaScript", "jQuery", "SEO"],
       pages: [{ label: "랜딩", url: "https://dugraphy.github.io/onzy/main.html" }] },
-    { title: "에스클래스성형외과의원", cat: "clinic", img: "img/sclass.jpg", type: "적응형 메인페이지 (PC 1p, MO 1p)", period: "2024.11 ~ 2024.12", share: "기여도 70%",
+    { title: "에스클래스성형외과의원", cat: "clinic", img: "img/dg/sclass.jpg", type: "적응형 메인페이지 (PC 1p, MO 1p)", period: "2024.11 ~ 2024.12", share: "기여도 70%",
       tags: ["HTML5", "CSS3", "JavaScript", "jQuery"],
       pages: [
         { label: "PC", url: "https://dugraphy.github.io/sclass/pc-index.html", device: "pc" },
