@@ -231,3 +231,11 @@
   addEventListener("resize", req);
   frame();
 })();
+
+
+// 맨 위로 버튼: 첫 화면을 지나 스크롤하면 나타남
+(() => {
+  const btn = document.getElementById("to-top"); if (!btn) return;
+  const upd = () => btn.classList.toggle("show", scrollY > innerHeight * .8);
+  addEventListener("scroll", upd, { passive: true }); upd();
+})();
