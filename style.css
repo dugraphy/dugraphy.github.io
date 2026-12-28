@@ -814,3 +814,13 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
   .nav nav .gnb-foot a.ico{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--line);color:var(--fg)}
   .gnb-foot .ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 }
+
+/* 모바일 전체화면 메뉴: 큰 글자 + 번호, 현재 위치는 브랜드색, 빈 공간은 항목이 나눠 채움 */
+@media(max-width:700px){
+  #gnb{counter-reset:gnb}
+  .nav.open nav{padding-top:12px}
+  .nav.open nav > a{display:flex;align-items:baseline;gap:18px;padding:0 4px;min-height:clamp(64px,10.5vh,92px);align-items:center;font-size:1.6rem;font-weight:700;letter-spacing:-.03em;text-decoration:none}
+  .nav.open nav > a::before{counter-increment:gnb;content:counter(gnb,decimal-leading-zero);min-width:26px;font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--muted)}
+  .nav.open nav > a.active{color:var(--brand);text-decoration:none}
+  .nav.open nav > a.active::before{color:var(--brand)}
+}
