@@ -103,7 +103,7 @@ const CONFIG = {
     ["CSS", "웹사이트 내 수정 및 디자인 구현"],
     ["JavaScript", "동작, 슬라이드쇼 등 다양한 인터랙션 구현"],
     ["Photoshop", "이미지 보정 및 누끼 작업"],
-    ["Illustrator", "브랜드 로고, 기업 IR/PR, 브로슈어 제작"],
+    ["Illustrator", "브랜드 로고, 기업 IR/PR"],
     ["Lightroom", "사진 촬영 및 이미지 보정"]
   ],
   career: [

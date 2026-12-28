@@ -254,3 +254,13 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
   .sf-url{height:20px;font-size:12px}
 }
 .skill-desc[hidden]{display:none}
+
+/* 기술 스택 설명 패널: 눈에 띄게 (큰 제목 + 진한 설명 + 브랜드색 상단선) */
+#skills .skill-panel{margin-top:44px;padding-top:30px;border-top:3px solid var(--brand);gap:12px 20px;min-height:150px}
+#skills .skill-panel strong{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.2;letter-spacing:-.04em}
+#skills .skill-panel p{font-size:clamp(1.05rem,1.7vw,1.35rem);line-height:1.6;color:var(--fg);font-weight:500;letter-spacing:-.02em}
+#skills .skill-panel small{color:var(--brand);font-weight:700;padding-top:14px}
+#skills .skill-panel strong{font-size:clamp(2.1rem,4.6vw,3.4rem)}
+#skills .skill-panel p{font-size:clamp(1.25rem,2.4vw,1.65rem);line-height:1.55}
+#skills .skill-panel{min-height:190px}
+@media(max-width:700px){#skills .skill-panel{min-height:170px}}
