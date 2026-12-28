@@ -842,4 +842,4 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
 #case-grid .thumb .t-cat{font-size:10px;letter-spacing:.06em}
 
 /* 섹션 부제는 한 줄로 */
-section > h2 small{white-space:nowrap}
+@media(min-width:701px){section > h2 small{white-space:nowrap}}
