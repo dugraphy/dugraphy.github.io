@@ -744,7 +744,7 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
 #skills .skill-panel small{color:var(--brand);font-weight:700;padding-top:14px}
 #skills .skill-panel strong{font-size:clamp(2.1rem,4.6vw,3.4rem)}
 #skills .skill-panel p{font-size:clamp(1.25rem,2.4vw,1.65rem);line-height:1.55}
-#skills .skill-panel{min-height:190px}
+#skills .skill-panel{min-height:140px}
 @media(max-width:700px){#skills .skill-panel{min-height:170px}}
 
 /* 업무 프로세스: 레일 + 단계 점 + 브랜드색 진행선으로 완성도 있게 */
@@ -792,3 +792,10 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
 @media(max-width:700px){.nav .logo img{height:24px}}
 .nav .logo img{height:34px}
 @media(max-width:700px){.nav .logo img{height:28px}}
+
+/* 섹션 아래 여백 통일: 마지막 줄 안쪽의 남는 여백 제거 → 눈에 보이는 간격 = section padding-bottom */
+#studio-process li:last-child,#timeline .row:last-child{padding-bottom:0}
+#case-grid .thumb,.dgrid > *,#studio-services .card{padding-bottom:0}
+@media(max-width:700px){#studio-process li:last-child,#timeline .row:last-child{padding-bottom:0}}
+.t-period{padding-bottom:0}
+#case-grid .thumb .t-period{padding-bottom:0}
