@@ -18,7 +18,7 @@ const CONFIG = {
       pages: [
         { label: "PC", url: "https://dugraphy.github.io/sclass/pc-index.html", device: "pc" },
         { label: "모바일", url: "https://dugraphy.github.io/sclass/mo-index.html", device: "mo" }] },
-    { title: "리턴항노화센터", cat: "clinic", type: "반응형 홈페이지 (2p)", period: "2025.08", share: "기여도 100%", img: "img/dg/return.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+    { title: "리턴항노화센터", cat: "clinic", type: "반응형 홈페이지 (2p)", period: "2025.08 ~ 2025.08", share: "기여도 100%", img: "img/dg/return.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://aqua247201066982.imweb.me/" }] },
     { title: "칠링세레머니클럽", cat: "commerce", type: "반응형 쇼핑몰 (16p)", period: "2025.04 ~ 2025.05", share: "기여도 100%", img: "img/dg/chilling.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://chillingceremony.club/" }] },
@@ -36,7 +36,7 @@ const CONFIG = {
       pages: [{ label: "사이트", url: "https://dearmoonhostel.com/" }] },
     { title: "소중한마케팅", cat: "branding", type: "반응형 랜딩페이지 (1p)", period: "2025.06 ~ 2025.07", share: "기여도 100%", img: "img/dg/sojung.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://sojunghan.company/" }] },
-    { title: "온리그래퍼", cat: "branding", type: "반응형 홈페이지 (27p)", period: "2026.04", share: "기여도 100%", img: "img/dg/onlygrapher.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+    { title: "온리그래퍼", cat: "branding", type: "반응형 홈페이지 (27p)", period: "2026.04 ~ 2026.04", share: "기여도 100%", img: "img/dg/onlygrapher.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://onlygrapher.co.kr/" }] }
   ],
 
