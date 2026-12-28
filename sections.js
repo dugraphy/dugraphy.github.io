@@ -217,6 +217,7 @@
     if (timeline) {
       const r = timeline.getBoundingClientRect();
       timeline.style.setProperty("--prog", clamp((vh * .6 - r.top) / r.height).toFixed(3));
+      $$(".row", timeline).forEach(row => row.classList.toggle("passed", row.getBoundingClientRect().top < vh * .6));
     }
     // 진행 과정: 선이 그려지며 지나간 단계는 켜짐
     if (stepsBox) {

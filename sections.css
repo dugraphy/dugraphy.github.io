@@ -277,3 +277,16 @@ section.hero.fx-hero-wrap{min-height:calc(var(--hvh,100vh)*2)}
 #studio-process li.passed span{color:var(--fg)}
 #studio-process li:last-child{border-bottom:0}
 @media(max-width:700px){#studio-process li{grid-template-columns:56px 1fr;padding:22px 0 22px 30px}#studio-process li span{grid-column:2;font-size:var(--fs-sm)}#studio-process li i{font-size:1.8rem}}
+
+/* 경력·학력: 업무 프로세스와 같은 레일 + 점 + 브랜드색 진행선 */
+#timeline::before{background:var(--line)}
+#timeline::after{background:var(--brand);width:2px;left:-.5px}
+#timeline .row{grid-template-columns:200px 1fr;align-items:center;gap:6px 28px;padding:26px 0 26px 40px;border-bottom:1px solid var(--line);opacity:.5}
+#timeline .row:last-child{border-bottom:0}
+#timeline .row.passed{opacity:1}
+#timeline .row::before{left:-5px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--bg);border:1.5px solid var(--muted);transition:background .3s,border-color .3s,transform .3s}
+#timeline .row.passed::before{background:var(--brand);border-color:var(--brand);transform:scale(1.25)}
+#timeline .when{font-size:var(--fs-sm);font-weight:600;letter-spacing:.01em}
+#timeline .row:first-child .when{color:var(--brand);font-weight:700}
+#timeline .what{font-size:var(--fs-lg);line-height:1.5}
+@media(max-width:700px){#timeline .row{grid-template-columns:1fr;padding:20px 0 20px 30px}}
