@@ -92,7 +92,21 @@ const MO_H = 844;    // 모바일 화면 세로 (iPhone 15 Pro 비율)
 // 3D 폰(three.js)은 모바일 화면이 필요할 때 처음 불러온다 (처음 접속 속도를 위해)
 let phone3dPromise = null;
 const load3D = () => phone3dPromise ||= window.Phone3D ? Promise.resolve(window.Phone3D)
-  : import("./phone3d.js?v=29").then(() => window.Phone3D);
+  : import("./phone3d.js?v=30").then(() => window.Phone3D);
+
+// 팝업이 열리기 전에 미리 준비해 둔다: (1) 접속이 한가해지면 3D 폰·모델 파일을 받아 두고, (2) 카드에 손/마우스가 닿으면 그 사이트에 미리 연결해 둔다
+(function () {
+  const saver = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ""));
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 1500));
+  if (!saver) addEventListener("load", () => idle(() => setTimeout(() => load3D().then(P => P.preload && P.preload()).catch(() => {}), 1200), { timeout: 5000 }));
+  const warmed = new Set();
+  window.warmSite = item => item.pages.forEach(p => {
+    let o; try { o = new URL(p.url).origin; } catch (e) { return; }
+    if (warmed.has(o)) return; warmed.add(o);
+    const l = document.createElement("link"); l.rel = "preconnect"; l.href = o; l.crossOrigin = ""; document.head.appendChild(l);
+    const d = document.createElement("link"); d.rel = "dns-prefetch"; d.href = o; document.head.appendChild(d);
+  });
+})();
 
 // el 안에 "페이지 탭 + PC/모바일 전환 + iframe" 뷰어를 만든다 (모바일은 아이폰 15 Pro 3D 모델)
 function mountViewer(el, item, { lazy = true } = {}) {
@@ -273,6 +287,7 @@ function mountViewer(el, item, { lazy = true } = {}) {
     if (newH < oldH) grid.animate([{ minHeight: oldH + "px" }, { minHeight: newH + "px" }], { duration: 620, easing: "cubic-bezier(.2,.9,.25,1)" });
   }
   filter.onclick = e => { const b = e.target.closest("button"); if (b) render(b.dataset.c); };
+  ["pointerover", "touchstart", "focusin"].forEach(ev => grid.addEventListener(ev, e => { const t = e.target.closest && e.target.closest(".thumb"); if (t) window.warmSite(W[+t.dataset.i]); }, { passive: true }));
   grid.onclick = e => {
     if (e.target.closest("a")) return;   // 바로가기 링크는 팝업 없이 새 탭으로
     const b = e.target.closest(".thumb");

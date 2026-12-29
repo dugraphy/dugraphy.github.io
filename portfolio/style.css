@@ -876,3 +876,7 @@ main p,main li,main small,main h3,.t-title,.what{word-break:keep-all;overflow-wr
 html{scrollbar-gutter:stable}
 html:has(dialog[open]),html:has(.nav.open){overflow:hidden}
 dialog{overscroll-behavior:contain}
+
+/* 팝업의 "사이트 바로가기": 다크 = 노랑, 라이트 = 파랑 (브랜드 색) */
+.v-links a{color:var(--brand)}
+.v-links a:hover{color:var(--brand);opacity:.75}

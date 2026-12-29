@@ -151,5 +151,5 @@ export async function create({ stage, host, dev }) {
   };
 }
 
-window.Phone3D = { create };
+window.Phone3D = { create, preload: () => loadModel().catch(() => {}) };
 window.dispatchEvent(new Event("phone3d-ready"));
