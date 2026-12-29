@@ -52,16 +52,20 @@
   // ----- 기술: 클릭하면 설명이 바뀌는 패널 -----
   const list = $("#skill-list"), descList = $("#skill-desc");
   if (list && descList) {
-    const rows = $$("li", descList).map(li => [$("b", li).textContent, li.textContent.replace($("b", li).textContent, "")]);
-    const extra = {
-      "반응형 웹": "PC · 태블릿 · 모바일 어디서든 같은 완성도로",
-      "SEO": "검색에 잘 노출되도록 구조 · 메타 · 속도 최적화"
+    // 도구마다: 한 줄 요약 + 실제로 쓰는 방식 3가지
+    const SK = {
+      "Adobe Photoshop": ["이미지 보정 및 누끼 작업", ["웹 이미지 · 배너 · 상세페이지 시안 제작", "제품 사진 보정, 누끼 및 합성", "포스터 · 카드뉴스 등 홍보물 디자인"]],
+      "Adobe Illustrator": ["브랜드 로고, 기업 IR/PR", ["벡터 기반 로고 · 아이콘 · 일러스트 제작", "기업 소개서(IR/PR) 등 인쇄물 디자인", "해상도에 상관없이 깨지지 않는 그래픽 파일 제작"]],
+      "Figma": ["웹 UI 디자인 시안 제작", ["PC · 모바일 화면별 레이아웃 시안 설계", "컬러 · 폰트 · 버튼 등 디자인 기준 정리", "시안을 바탕으로 바로 퍼블리싱 진행"]],
+      "HTML5": ["레이아웃 구성 및 위치 선정", ["의미에 맞는 태그로 구조를 설계하는 시맨틱 마크업", "웹 표준과 접근성을 고려한 코딩", "검색엔진이 읽기 쉬운 문서 구조 구성"]],
+      "CSS3": ["웹사이트 내 수정 및 디자인 구현", ["Flex · Grid 기반의 안정적인 레이아웃", "미디어쿼리로 화면 크기별 디자인 대응", "호버 · 전환 · 애니메이션으로 사용성 향상"]],
+      "JavaScript": ["동작, 슬라이드쇼 등 다양한 인터랙션 구현", ["슬라이더 · 탭 · 팝업 등 화면 인터랙션 구현", "스크롤에 반응하는 효과 구현", "폼 입력 확인 등 사용자 동작 처리"]],
+      "jQuery": ["기존 사이트 유지보수와 빠른 기능 구현", ["운영 중인 사이트의 스크립트 수정 및 유지보수", "슬라이드 · 메뉴 등 플러그인 연동", "간단한 동작을 빠르게 구현"]],
+      "반응형 웹": ["PC · 태블릿 · 모바일 어디서든 같은 완성도로", ["화면 너비에 맞춰 레이아웃이 자연스럽게 바뀌는 반응형 제작", "PC와 모바일을 따로 구성하는 적응형 제작", "실제 기기에서 확인하며 사용성 점검"]],
+      "SEO": ["검색에 잘 노출되도록 구조 · 메타 · 속도 최적화", ["제목 · 설명 · OG 태그 등 메타 정보 작성", "제목 구조와 이미지 대체 텍스트 정리", "이미지 용량 줄이기 등 로딩 속도 개선"]],
+      "Claude": ["AI 코딩 보조 도구로 퍼블리싱 작업 속도 향상, 직접 검수 후 적용", ["반복되는 코드 작성과 수정 속도 향상", "구현 방법을 비교하며 더 나은 방향 탐색", "결과물은 직접 검수하고 확인한 뒤 적용"]]
     };
-    const find = name => {
-      const n = name.toLowerCase();
-      const hit = rows.find(([k]) => n.includes(k.toLowerCase())) || (n === "jquery" ? rows.find(([k]) => k === "JavaScript") : null);
-      return hit ? hit[1] : (extra[name] || "");
-    };
+    const find = name => (SK[name] || ["", []]);
     const chips = $$("span", list);
     chips.forEach(c => { c.setAttribute("role", "button"); c.setAttribute("tabindex", "0"); });
     const panel = document.createElement("div");
@@ -73,7 +77,8 @@
       chips.forEach(o => o.classList.toggle("on", o === c));
       const name = c.textContent;
       panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
-      panel.innerHTML = `<small>[ ${String(chips.indexOf(c) + 1).padStart(2, "0")} / ${String(chips.length).padStart(2, "0")} ]</small><strong>${name}</strong><p>${find(name)}</p>`;
+      const [lead, pts] = find(name);
+      panel.innerHTML = `<small>[ ${String(chips.indexOf(c) + 1).padStart(2, "0")} / ${String(chips.length).padStart(2, "0")} ]</small><strong>${name}</strong><p>${lead}</p><ul class="sk-points">${pts.map(t => `<li>${t}</li>`).join("")}</ul>`;
     };
     list.addEventListener("click", e => { const c = e.target.closest("span"); if (c) pick(c); });
     list.addEventListener("keydown", e => {

@@ -892,3 +892,16 @@ dialog{overscroll-behavior:contain}
 /* 팝업 정보 줄: 작업 툴 태그는 항상 두 번째 줄, 사이트 바로가기는 첫 줄 오른쪽 */
 .in-modal .v-info .v-links{order:2}
 .in-modal .v-info .tags{order:3;flex-basis:100%}
+
+/* 기술 패널: 한 줄 요약 아래에 활용 방식 3가지 */
+#skills .skill-panel small{grid-row:1/4}
+#skills .skill-panel p{margin-bottom:4px}
+.sk-points{grid-column:2;list-style:none;margin:6px 0 0;padding:0;display:grid;gap:0}
+.sk-points li{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-top:1px solid var(--line);font-size:clamp(.95rem,1.5vw,1.08rem);line-height:1.55;color:var(--muted);letter-spacing:-.01em}
+.sk-points li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--brand);transform:translateY(-1px)}
+#skills .skill-panel.swap .sk-points li{animation:fadeUp .5s ease both}
+#skills .skill-panel.swap .sk-points li:nth-child(2){animation-delay:.08s}
+#skills .skill-panel.swap .sk-points li:nth-child(3){animation-delay:.16s}
+@media(max-width:700px){.sk-points{grid-column:1}.sk-points li{padding:12px 0}}
+@media(prefers-reduced-motion:reduce){#skills .skill-panel.swap .sk-points li{animation:none}}
+@media(max-width:700px){#skills .skill-panel{min-height:375px}}
