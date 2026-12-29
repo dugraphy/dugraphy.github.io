@@ -337,7 +337,7 @@ h1.split .ch{animation:none;opacity:.12;translate:0 0;rotate:0deg;filter:none;wi
 
 /* 부드러운 스크롤 (Lenis) */
 html.lenis,html.lenis body{height:auto}
-.lenis.lenis-stopped{overflow:clip}
+.lenis.lenis-stopped{overflow:hidden}
 /* 소개 통계: 데스크톱에서는 한 줄 */
 @media(min-width:1000px){.studio-stats{grid-template-columns:repeat(6,1fr)}}
 
@@ -871,3 +871,8 @@ main p,main li,main small,main h3,.t-title,.what{word-break:keep-all;overflow-wr
 /* 카드를 누르는 순간 살짝 눌리는 느낌 */
 #case-grid .thumb,.dgrid button{-webkit-tap-highlight-color:transparent;transition:transform .35s cubic-bezier(.2,.9,.2,1)}
 #case-grid .thumb:active,.dgrid button:active{transform:scale(.965);transition-duration:.12s}
+
+/* 팝업·모바일 메뉴가 열려 있는 동안: 뒤 페이지는 스크롤되지 않고, 스크롤바가 사라져도 가로 폭이 변하지 않게 자리를 유지 */
+html{scrollbar-gutter:stable}
+html:has(dialog[open]),html:has(.nav.open){overflow:hidden}
+dialog{overscroll-behavior:contain}
