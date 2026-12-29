@@ -881,7 +881,10 @@ dialog{overscroll-behavior:contain}
 .v-links a{color:var(--brand)}
 .v-links a:hover{color:var(--brand);opacity:.75}
 
-/* 테마 전환 모션: 기본 페이드를 끄고, 새 화면이 원형으로 번져 덮는다 (script.js setTheme) */
+/* 테마 전환 모션 (script.js setTheme): 기본 페이드를 끄고 새 화면을 가장자리 모양대로 덮는다 */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-old(root){z-index:1}
 ::view-transition-new(root){z-index:2}
+.theme-band{position:fixed;inset:0;background:var(--brand);pointer-events:none;view-transition-name:band}
+::view-transition-group(band),::view-transition-old(band),::view-transition-new(band){animation:none;mix-blend-mode:normal}
+::view-transition-old(band){display:none}

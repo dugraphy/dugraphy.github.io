@@ -79,22 +79,52 @@ const root = document.documentElement;
 const saved = localStorage.getItem("theme") ||
   (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 root.dataset.theme = saved;
-// 테마 전환: 누른 버튼 자리에서 새 색이 물감처럼 번져 나간다 (View Transitions API, 미지원/모션 감소 설정이면 즉시 전환)
-function setTheme(next, x, y) {
+// 테마 전환: 다크로 갈 때는 위에서 아래로, 라이트로 갈 때는 아래에서 위로 물감이 흘러내리듯 덮는다.
+// 가장자리는 줄마다 속도가 달라 울퉁불퉁하게 흐르고, 앞쪽에는 새 테마의 포인트 색이 젖은 물감처럼 한 겹 먼저 지나간다.
+// (View Transitions API. 미지원/모션 감소 설정이면 즉시 전환)
+function setTheme(next) {
   const apply = () => { root.dataset.theme = next; localStorage.setItem("theme", next); };
   if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) { apply(); return; }
-  const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const down = next === "dark", W = innerWidth, H = innerHeight;
+  const N = 44, SPREAD = .42, BAND = Math.max(26, H * .05), STEPS = 36, DUR = 760;
+  // 줄마다 다른 지연값(0~1): 큰 물결 + 작은 물결 + 무작위를 섞어 자연스럽게
+  const ph = [Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28];
+  const noise = Array.from({ length: N + 1 }, (_, i) => {
+    const t = i / N;
+    return Math.min(1, Math.max(0, .5 + .27 * Math.sin(t * 5 + ph[0]) + .17 * Math.sin(t * 13 + ph[1]) + .12 * Math.sin(t * 31 + ph[2]) + (Math.random() - .5) * .16));
+  });
+  const ease = t => .55 * (t * t * (3 - 2 * t)) + .45 * (1 - (1 - t) * (1 - t)) + Math.sin(t * Math.PI) * .012;       // 빠르게 흘러내리다 살짝 얹히며 멈춤
+  const edge = (i, p) => (p * (1 + SPREAD) - SPREAD * noise[i]) * H;              // i번째 줄의 가장자리 높이
+  const Y = y => down ? y : H - y;
+  const poly = (p, extra) => {
+    const e = [], f = [];
+    for (let i = 0; i <= N; i++) {
+      const x = (W * i / N).toFixed(1), y0 = edge(i, p);
+      e.push(`${x}px ${Y(y0).toFixed(1)}px`);
+      f.push(`${x}px ${Y(y0 + extra * (.6 + noise[(i * 7) % (N + 1)] * .8)).toFixed(1)}px`);
+    }
+    const top = down ? 0 : H;
+    return extra
+      ? `polygon(${e.join(",")},${f.reverse().join(",")})`
+      : `polygon(0px ${top}px,${W}px ${top}px,${e.reverse().join(",")})`;
+  };
+  const frames = extra => Array.from({ length: STEPS + 1 }, (_, k) => ({ clipPath: poly(ease(k / STEPS), extra), offset: k / STEPS }));
   root.classList.add("theme-vt");
-  const t = document.startViewTransition(apply);
-  t.ready.then(() => root.animate(
-    { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
-    { duration: 650, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" })).catch(() => {});
-  t.finished.finally(() => root.classList.remove("theme-vt"));
+  const t = document.startViewTransition(() => {
+    apply();
+    const band = document.createElement("div");
+    band.className = "theme-band";
+    document.body.appendChild(band);
+    root.__band = band;
+  });
+  t.ready.then(() => {
+    const opt = { duration: DUR, easing: "linear", fill: "both" };
+    root.animate(frames(0), { ...opt, pseudoElement: "::view-transition-new(root)" });
+    root.animate(frames(BAND), { ...opt, pseudoElement: "::view-transition-new(band)" });
+  }).catch(() => {});
+  t.finished.finally(() => { root.classList.remove("theme-vt"); root.__band && root.__band.remove(); root.__band = null; });
 }
-document.querySelectorAll("#theme, #theme-fab").forEach(btn => btn.onclick = e => {
-  const b = btn.getBoundingClientRect();
-  setTheme(root.dataset.theme === "dark" ? "light" : "dark", e.clientX || b.left + b.width / 2, e.clientY || b.top + b.height / 2);
-});
+document.querySelectorAll("#theme, #theme-fab").forEach(btn => btn.onclick = () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
 
 // ---------- 작업 뷰어 (페이지 안에서 바로 보기) ----------
 const PC_W = 1920;   // PC 화면 해상도 1920 x 1080 (뷰어 비율 16:9)
