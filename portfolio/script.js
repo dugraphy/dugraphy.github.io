@@ -86,16 +86,21 @@ function setTheme(next) {
   const apply = () => { root.dataset.theme = next; localStorage.setItem("theme", next); };
   if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) { apply(); return; }
   const down = next === "dark", W = innerWidth, H = innerHeight;
-  const N = 72, STEPS = 44, DUR = 900;
-  const A = Math.min(H * .07, W < 700 ? 46 : 70);              // 파도 높이
+  const N = 110, STEPS = 46, DUR = 950;
+  const A = Math.min(H * .085, W < 700 ? 54 : 84);              // 파도 높이
   const BAND = Math.max(30, H * .055);                          // 포인트 색 물결 두께
-  const ph = Math.random() * 6.28;
+  const R = () => Math.random() * 6.28;
+  const ph = [R(), R(), R(), R(), R()];
   const ease = t => .5 * (t * t * (3 - 2 * t)) + .5 * (1 - (1 - t) * (1 - t));
-  // 가장자리 높이: 전체가 내려오면서 파도가 옆으로 흘러간다 (시작·끝에서는 화면 밖에 있도록 ±A 여유)
+  // 가장자리 높이: 큰 물결(1~2개) + 중간 물결 + 잔물결을 서로 다른 속도·방향으로 겹쳐서 불규칙하게.
+  // 가로 위치마다 큰 물결의 세기가 달라져(변조) 큰 파도 사이로 작은 물결이 교차해 지나간다.
   const edge = (i, p, k) => {
-    const x = i / N;
-    const wave = Math.sin(x * Math.PI * 2 * 1.6 - p * 9 + ph + k) * .65 + Math.sin(x * Math.PI * 2 * 3.1 - p * 14 + ph * 2) * .35;
-    return p * (H + 2.4 * A) - 1.2 * A + A * wave;
+    const x = i / N * Math.PI * 2;
+    const big = Math.sin(x * 1.3 - p * 7 + ph[0] + k) * (.55 + .45 * Math.sin(x * .7 + ph[3]));
+    const mid = Math.sin(x * 3.4 + p * 12 + ph[1]) * (.5 + .5 * Math.sin(x * 1.9 - p * 3 + ph[4]));
+    const small = Math.sin(x * 8.3 - p * 21 + ph[2]) * (.55 + .45 * Math.sin(x * 2.6 + p * 5 + ph[0]));
+    const wave = big * .62 + mid * .3 + small * .2 + Math.sin(x * 14 + p * 17 + ph[3]) * .06;
+    return p * (H + 2.8 * A) - 1.4 * A + A * wave;
   };
   const Y = y => down ? y : H - y;
   const poly = (p, band) => {
