@@ -276,20 +276,53 @@ function mountViewer(el, item, { lazy = true } = {}) {
   grid.onclick = e => {
     if (e.target.closest("a")) return;   // 바로가기 링크는 팝업 없이 새 탭으로
     const b = e.target.closest(".thumb");
-    if (b) openWork(W[+b.dataset.i]);
+    if (b) openWork(W[+b.dataset.i], b);
   };
   grid.onkeydown = e => {
     if (e.key !== "Enter" || e.target.closest("a")) return;
     const b = e.target.closest(".thumb");
-    if (b) openWork(W[+b.dataset.i]);
+    if (b) openWork(W[+b.dataset.i], b);
   };
   render("all");
 })();
 
+// ---------- 팝업 열기·닫기 모션: 누른 카드에서 커지며 열리고, 닫을 때 그 자리로 작아지며 사라짐 ----------
+const motionOK = () => !matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fromRect(dlg, origin, fallback) {
+  const d = dlg.getBoundingClientRect(), r = origin && origin.isConnected ? origin.getBoundingClientRect() : null;
+  if (!r || !r.width || !d.width) return fallback;
+  const dx = (r.left + r.width / 2) - (d.left + d.width / 2), dy = (r.top + r.height / 2) - (d.top + d.height / 2);
+  return `translate(${dx}px,${dy}px) scale(${Math.max(.16, Math.min(.9, r.width / d.width))})`;
+}
+function showDlg(dlg, origin) {
+  if (origin) dlg._origin = origin;
+  if (dlg.open) return;
+  dlg._anims && dlg._anims.forEach(a => a.cancel());
+  dlg.showModal();
+  if (!motionOK()) return;
+  const from = fromRect(dlg, dlg._origin, "translateY(28px) scale(.94)");
+  const a = dlg.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }], { duration: 520, easing: "cubic-bezier(.2,.9,.2,1)" });
+  dlg._anims = [a];
+  try { dlg._anims.push(dlg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: "ease-out", pseudoElement: "::backdrop" })); } catch (e) {}
+}
+function hideDlg(dlg) {
+  if (!dlg.open || dlg._closing) return;
+  if (!motionOK()) { dlg.close(); return; }
+  dlg._closing = true;
+  dlg._anims && dlg._anims.forEach(a => a.cancel());
+  const to = fromRect(dlg, dlg._origin, "translateY(20px) scale(.95)");
+  const a = dlg.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: to }], { duration: 320, easing: "cubic-bezier(.5,0,.9,.4)", fill: "forwards" });
+  dlg._anims = [a];
+  try { dlg._anims.push(dlg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: "ease-in", fill: "forwards", pseudoElement: "::backdrop" })); } catch (e) {}
+  a.finished.then(() => { dlg.close(); }).catch(() => {}).finally(() => { dlg._anims && dlg._anims.forEach(x => x.cancel()); dlg._anims = null; dlg._closing = false; });
+}
+// ESC 로 닫을 때도 같은 모션
+["modal", "lightbox"].forEach(id => { const d = document.getElementById(id); d && d.addEventListener("cancel", e => { e.preventDefault(); hideDlg(d); }); });
+
 // 레퍼런스 썸네일 → 팝업 뷰어
 const modal = $("#modal");
 let modalView = null;
-function openWork(s) {
+function openWork(s, origin) {
   $("#m-title").textContent = s.title;
   const box = $("#m-viewer");
   box.innerHTML = `<div class="v-info"><span class="period">${esc(CAT[s.cat])}</span>
@@ -300,9 +333,9 @@ function openWork(s) {
       <span class="v-links">${s.pages.map(p => `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.label)} 바로가기 ↗</a>`).join("")}</span></div><div class="v-mount"></div>`;
   modalView && modalView.stop();
   modalView = mountViewer(box.querySelector(".v-mount"), s, { lazy: false });
-  modal.showModal();
+  showDlg(modal, origin);
 }
-function closeModal() { modal.close(); }
+function closeModal() { hideDlg(modal); }
 modal.addEventListener("close", () => {
   if (modal.open) return;   // 닫자마자 다시 열린 경우(close 이벤트는 비동기)에는 지우지 않는다
   modalView && modalView.stop(); $("#m-viewer").innerHTML = "";
@@ -383,12 +416,12 @@ CONFIG.refs.forEach(r => { r.full = r.pages[0].url.replace(/\.html$/, ".jpg"); }
         <span class="ig-n">1/${w.full.length}</span>
         <div class="ig-dots">${w.full.map((_, k) => `<i${k ? "" : ' class="on"'}></i>`).join("")}</div></div>`;
       igInit(body.querySelector(".ig"));
-      if (!lb.open) lb.showModal();
+      if (!lb.open) showDlg(lb, lbOrigin);
       return;
     }
     body.innerHTML = w.full.map((u, k) => `<img src="${esc(u)}" alt="${esc(w.title)}" decoding="async" onload="this.classList.add('ld')"${k === 0 ? ` style="background-image:url('${esc(w.thumb)}')"` : ""}>`).join("");
     body.scrollTop = 0;
-    if (!lb.open) lb.showModal();
+    if (!lb.open) showDlg(lb, lbOrigin);
   }
   function igInit(ig) {
     const tr = ig.querySelector(".ig-track"), n = tr.children.length, dots = ig.querySelectorAll(".ig-dots i");
@@ -406,12 +439,13 @@ CONFIG.refs.forEach(r => { r.full = r.pages[0].url.replace(/\.html$/, ".jpg"); }
     ig.go = d => { const c = cur() + d; if (c < 0 || c >= n) return false; go(c); return true; };
   }
   tabs.onclick = e => { const b = e.target.closest("button"); if (b) render(b.dataset.k); };
-  grid.onclick = e => { const b = e.target.closest("button"); if (b) { kind = gridKind; open(+b.dataset.i); } };
+  let lbOrigin = null;
+  grid.onclick = e => { const b = e.target.closest("button"); if (b) { kind = gridKind; lbOrigin = b; open(+b.dataset.i); } };
   window.openLightboxSet = (k, i) => { kind = k; open(i); };
   $("#lb-prev").onclick = () => open(idx - 1);
   $("#lb-next").onclick = () => open(idx + 1);
-  $("#lb-close").onclick = () => lb.close();
-  lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+  $("#lb-close").onclick = () => hideDlg(lb);
+  lb.addEventListener("click", e => { if (e.target === lb) hideDlg(lb); });
   lb.addEventListener("close", () => { if (!lb.open) body.innerHTML = ""; });
   lb.addEventListener("keydown", e => {
     const ig = body.querySelector(".ig");

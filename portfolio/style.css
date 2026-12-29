@@ -867,3 +867,7 @@ main p,main li,main small,main h3,.t-title,.what{word-break:keep-all;overflow-wr
 .v-tabs::-webkit-scrollbar{display:none}
 .v-tabs.flat{padding-bottom:32px}
 @media(max-width:700px){.v-tabs.flat{padding-bottom:30px}}
+
+/* 카드를 누르는 순간 살짝 눌리는 느낌 */
+#case-grid .thumb,.dgrid button{-webkit-tap-highlight-color:transparent;transition:transform .35s cubic-bezier(.2,.9,.2,1)}
+#case-grid .thumb:active,.dgrid button:active{transform:scale(.965);transition-duration:.12s}
