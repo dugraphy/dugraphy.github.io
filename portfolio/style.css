@@ -880,3 +880,8 @@ dialog{overscroll-behavior:contain}
 /* 팝업의 "사이트 바로가기": 다크 = 노랑, 라이트 = 파랑 (브랜드 색) */
 .v-links a{color:var(--brand)}
 .v-links a:hover{color:var(--brand);opacity:.75}
+
+/* 테마 전환 모션: 기본 페이드를 끄고, 새 화면이 원형으로 번져 덮는다 (script.js setTheme) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}

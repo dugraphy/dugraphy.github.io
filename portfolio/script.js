@@ -79,9 +79,21 @@ const root = document.documentElement;
 const saved = localStorage.getItem("theme") ||
   (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 root.dataset.theme = saved;
-document.querySelectorAll("#theme, #theme-fab").forEach(btn => btn.onclick = () => {
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  localStorage.setItem("theme", root.dataset.theme);
+// 테마 전환: 누른 버튼 자리에서 새 색이 물감처럼 번져 나간다 (View Transitions API, 미지원/모션 감소 설정이면 즉시 전환)
+function setTheme(next, x, y) {
+  const apply = () => { root.dataset.theme = next; localStorage.setItem("theme", next); };
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) { apply(); return; }
+  const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  root.classList.add("theme-vt");
+  const t = document.startViewTransition(apply);
+  t.ready.then(() => root.animate(
+    { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+    { duration: 650, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" })).catch(() => {});
+  t.finished.finally(() => root.classList.remove("theme-vt"));
+}
+document.querySelectorAll("#theme, #theme-fab").forEach(btn => btn.onclick = e => {
+  const b = btn.getBoundingClientRect();
+  setTheme(root.dataset.theme === "dark" ? "light" : "dark", e.clientX || b.left + b.width / 2, e.clientY || b.top + b.height / 2);
 });
 
 // ---------- 작업 뷰어 (페이지 안에서 바로 보기) ----------
