@@ -1,65 +1,65 @@
 // ============ 작업·디자인 데이터는 여기서 수정 (소개·경력·기술·연락 문구는 index.html에 직접 있습니다) ============
 const CONFIG = {
   works: [
-    { title: "지유네피부과의원", cat: "clinic", img: "img/dg/jiune.jpg", type: "반응형 홈페이지 (26p)", period: "2023.06 ~ 2023.11", share: "기여도 100%",
+    { title: "지유네피부과의원", cat: "clinic", img: "img/dg/jiune.webp", type: "반응형 홈페이지 (26p)", period: "2023.06 ~ 2023.11", share: "기여도 100%",
       tags: ["Photoshop", "HTML5", "CSS3", "JavaScript", "jQuery", "SEO"],
       pages: [{ label: "메인", url: "https://dugraphy.github.io/jiune/main.html" }] },
-    { title: "로아르피부과의원", cat: "clinic", img: "img/dg/loar.jpg", type: "반응형 서브페이지 (3p)", period: "2024.08 ~ 2024.11", share: "기여도 100%",
+    { title: "로아르피부과의원", cat: "clinic", img: "img/dg/loar.webp", type: "반응형 서브페이지 (3p)", period: "2024.08 ~ 2024.11", share: "기여도 100%",
       tags: ["Photoshop", "HTML5", "CSS3", "JavaScript", "jQuery", "SEO"],
       pages: [
         { label: "울쎄라", url: "https://dugraphy.github.io/loar/ulthera.html" },
         { label: "써마지", url: "https://dugraphy.github.io/loar/thermage.html" },
         { label: "울써마지", url: "https://dugraphy.github.io/loar/ulthermage.html" }] },
-    { title: "온지프롤로의원", cat: "clinic", img: "img/dg/onzy.jpg", type: "반응형 랜딩페이지 (1p)", period: "2023.10 ~ 2024.01", share: "기여도 100%",
+    { title: "온지프롤로의원", cat: "clinic", img: "img/dg/onzy.webp", type: "반응형 랜딩페이지 (1p)", period: "2023.10 ~ 2024.01", share: "기여도 100%",
       tags: ["Photoshop", "HTML5", "CSS3", "JavaScript", "jQuery", "SEO"],
       pages: [{ label: "랜딩", url: "https://dugraphy.github.io/onzy/main.html" }] },
-    { title: "에스클래스성형외과의원", cat: "clinic", img: "img/dg/sclass.jpg", type: "적응형 메인페이지 (PC 1p, MO 1p)", period: "2024.11 ~ 2024.12", share: "기여도 70%",
+    { title: "에스클래스성형외과의원", cat: "clinic", img: "img/dg/sclass.webp", type: "적응형 메인페이지 (PC 1p, MO 1p)", period: "2024.11 ~ 2024.12", share: "기여도 70%",
       tags: ["HTML5", "CSS3", "JavaScript", "jQuery"],
       pages: [
         { label: "PC", url: "https://dugraphy.github.io/sclass/pc-index.html", device: "pc" },
         { label: "모바일", url: "https://dugraphy.github.io/sclass/mo-index.html", device: "mo" }] },
-    { title: "리턴항노화센터", cat: "clinic", type: "반응형 홈페이지 (2p)", period: "2025.08 ~ 2025.08 (약 2주)", share: "기여도 100%", img: "img/dg/return.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+    { title: "리턴항노화센터", cat: "clinic", type: "반응형 홈페이지 (2p)", period: "2025.08 ~ 2025.08 (약 2주)", share: "기여도 100%", img: "img/dg/return.webp", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://aqua247201066982.imweb.me/" }] },
-    { title: "칠링세레머니클럽", cat: "commerce", type: "반응형 쇼핑몰 (16p)", period: "2025.04 ~ 2025.05 (약 5주)", share: "기여도 100%", img: "img/dg/chilling.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+    { title: "칠링세레머니클럽", cat: "commerce", type: "반응형 쇼핑몰 (16p)", period: "2025.04 ~ 2025.05 (약 5주)", share: "기여도 100%", img: "img/dg/chilling.webp", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://chillingceremony.club/" }] },
-    { title: "비브릭", cat: "commerce", type: "반응형 쇼핑몰 (13p)", period: "2025.12 ~ 2026.02 (약 7주)", share: "기여도 100%", img: "img/dg/bebrick.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+    { title: "비브릭", cat: "commerce", type: "반응형 쇼핑몰 (13p)", period: "2025.12 ~ 2026.02 (약 7주)", share: "기여도 100%", img: "img/dg/bebrick.webp", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://bebrick.kr/" }] },
-    { title: "메종드파팡", cat: "commerce", type: "반응형 쇼핑몰 (11p)", period: "2025.04 ~ 2025.06 (약 6주)", share: "기여도 100%", img: "img/dg/maison.jpg", tags: ["HTML5", "CSS", "JavaScript", "Photoshop"],
+    { title: "메종드파팡", cat: "commerce", type: "반응형 쇼핑몰 (11p)", period: "2025.04 ~ 2025.06 (약 6주)", share: "기여도 100%", img: "img/dg/maison.webp", tags: ["HTML5", "CSS", "JavaScript", "Photoshop"],
       pages: [{ label: "사이트", url: "https://maisondeparfum.co.kr/" }] },
-    { title: "리맵", cat: "commerce", type: "적응형 쇼핑몰 (PC 13p, MO 13p)", period: "2026.02 ~ 2026.03 (약 5주)", share: "기여도 100%", img: "img/dg/remap.jpg", tags: ["상세이미지", "상품등록", "HTML5", "CSS", "JavaScript", "Photoshop"],
+    { title: "리맵", cat: "commerce", type: "적응형 쇼핑몰 (PC 13p, MO 13p)", period: "2026.02 ~ 2026.03 (약 5주)", share: "기여도 100%", img: "img/dg/remap.webp", tags: ["상세이미지", "상품등록", "HTML5", "CSS", "JavaScript", "Photoshop"],
       pages: [{ label: "사이트", url: "https://remap.kr/" }] },
-    { title: "타이어 온", cat: "commerce", type: "반응형 홈페이지 (8p)", period: "2026.09 ~ 2026.10 (약 4주)", share: "기여도 100%", img: "img/dg/tireon.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+    { title: "타이어 온", cat: "commerce", type: "반응형 홈페이지 (8p)", period: "2026.09 ~ 2026.10 (약 4주)", share: "기여도 100%", img: "img/dg/tireon.webp", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://tireon.co.kr/" }] },
-    { title: "로에", cat: "commerce", type: "반응형 쇼핑몰 (12p)", period: "2026.10 ~ 2026.10 (약 3주)", share: "기여도 100%", img: "img/dg/loe.jpg", tags: ["HTML5", "CSS", "JavaScript", "Photoshop"],
+    { title: "로에", cat: "commerce", type: "반응형 쇼핑몰 (12p)", period: "2026.10 ~ 2026.10 (약 3주)", share: "기여도 100%", img: "img/dg/loe.webp", tags: ["HTML5", "CSS", "JavaScript", "Photoshop"],
       pages: [{ label: "사이트", url: "https://line-of-essential.co.kr/" }] },
-    { title: "시네마스테이", cat: "lodging", type: "반응형 홈페이지 (5p)", period: "2025.05 ~ 2025.06 (약 3주)", share: "기여도 100%", img: "img/dg/cinemastay.jpg", tags: ["HTML5", "CSS", "JavaScript", "Photoshop"],
+    { title: "시네마스테이", cat: "lodging", type: "반응형 홈페이지 (5p)", period: "2025.05 ~ 2025.06 (약 3주)", share: "기여도 100%", img: "img/dg/cinemastay.webp", tags: ["HTML5", "CSS", "JavaScript", "Photoshop"],
       pages: [{ label: "사이트", url: "https://aqua2472010612054.imweb.me/" }] },
-    { title: "게스트하우스 디어문", cat: "lodging", type: "반응형 랜딩페이지 (1p)", period: "2025.03 ~ 2025.04 (약 2주)", share: "기여도 100%", img: "img/dg/dearmoon.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+    { title: "게스트하우스 디어문", cat: "lodging", type: "반응형 랜딩페이지 (1p)", period: "2025.03 ~ 2025.04 (약 2주)", share: "기여도 100%", img: "img/dg/dearmoon.webp", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://dearmoonhostel.com/" }] },
-    { title: "소중한마케팅", cat: "branding", type: "반응형 랜딩페이지 (1p)", period: "2025.06 ~ 2025.07 (약 3주)", share: "기여도 100%", img: "img/dg/sojung.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+    { title: "소중한마케팅", cat: "branding", type: "반응형 랜딩페이지 (1p)", period: "2025.06 ~ 2025.07 (약 3주)", share: "기여도 100%", img: "img/dg/sojung.webp", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://sojunghan.company/" }] },
-    { title: "온리그래퍼", cat: "branding", type: "반응형 홈페이지 (27p)", period: "2026.04 ~ 2026.04 (약 2주)", share: "기여도 100%", img: "img/dg/onlygrapher.jpg", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
+    { title: "온리그래퍼", cat: "branding", type: "반응형 홈페이지 (27p)", period: "2026.04 ~ 2026.04 (약 2주)", share: "기여도 100%", img: "img/dg/onlygrapher.webp", tags: ["HTML5", "CSS", "JavaScript", "SEO", "Photoshop"],
       pages: [{ label: "사이트", url: "https://onlygrapher.co.kr/" }] }
   ],
 
   // 행사·상세페이지 레퍼런스 (카드를 누르면 팝업)
   refs: [
-    { title: "티몬 (블랙딜)", img: "img/reference01.jpg", stats: "기여도 100% · 판매량 3,510 · 리뷰 1,483", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/200819.html" }] },
-    { title: "티몬 (필수특가)", img: "img/reference02.jpg", stats: "기여도 100% · 판매량 7,664 · 리뷰 2,782", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/200825.html" }] },
-    { title: "티몬 (필수특가)", img: "img/reference03.jpg", stats: "기여도 100% · 판매량 1,384 · 리뷰 534", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/201019.html" }] },
-    { title: "티몬 (블랙딜)", img: "img/reference04.jpg", stats: "기여도 100% · 판매량 1,476 · 리뷰 534", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/201111.html" }] },
-    { title: "티몬 (블랙딜)", img: "img/reference05.jpg", stats: "기여도 100% · 판매량 2,599 · 리뷰 1,040", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/210119.html" }] },
-    { title: "티몬 (블랙딜)", img: "img/reference06.jpg", stats: "기여도 100% · 판매량 872 · 리뷰 280", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/210316.html" }] },
-    { title: "티몬 (블랙딜)", img: "img/reference07.jpg", stats: "기여도 100% · 판매량 2,009 · 리뷰 896", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/200414.html" }] },
-    { title: "아이디어스 (작가)", img: "img/reference08.jpg", stats: "기여도 60% · 작품 찜 2.8만 · 팔로워 3.3천", pages: [{ label: "작가페이지", url: "https://dugraphy.github.io/reference/idus.html" }] }
+    { title: "티몬 (블랙딜)", img: "img/reference01.webp", stats: "기여도 100% · 판매량 3,510 · 리뷰 1,483", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/200819.html" }] },
+    { title: "티몬 (필수특가)", img: "img/reference02.webp", stats: "기여도 100% · 판매량 7,664 · 리뷰 2,782", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/200825.html" }] },
+    { title: "티몬 (필수특가)", img: "img/reference03.webp", stats: "기여도 100% · 판매량 1,384 · 리뷰 534", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/201019.html" }] },
+    { title: "티몬 (블랙딜)", img: "img/reference04.webp", stats: "기여도 100% · 판매량 1,476 · 리뷰 534", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/201111.html" }] },
+    { title: "티몬 (블랙딜)", img: "img/reference05.webp", stats: "기여도 100% · 판매량 2,599 · 리뷰 1,040", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/210119.html" }] },
+    { title: "티몬 (블랙딜)", img: "img/reference06.webp", stats: "기여도 100% · 판매량 872 · 리뷰 280", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/210316.html" }] },
+    { title: "티몬 (블랙딜)", img: "img/reference07.webp", stats: "기여도 100% · 판매량 2,009 · 리뷰 896", pages: [{ label: "상세", url: "https://dugraphy.github.io/reference/200414.html" }] },
+    { title: "아이디어스 (작가)", img: "img/reference08.webp", stats: "기여도 60% · 작품 찜 2.8만 · 팔로워 3.3천", pages: [{ label: "작가페이지", url: "https://dugraphy.github.io/reference/idus.html" }] }
   ],
 
   // 웹 리디자인 — 지금은 화면에 표시하지 않음 (다시 넣으려면 index.html에 #redesign-grid 영역을 만들고 thumbs("#redesign-grid", CONFIG.redesign)를 호출)
   redesign: [
-    { title: "한국예술종합학교", img: "img/karts.jpg", pages: [{ label: "메인", url: "https://dugraphy.github.io/karts/index.html" }, { label: "스타일가이드", url: "https://dugraphy.github.io/karts/styleguied.html" }] },
-    { title: "데코뷰", img: "img/decoview.jpg", pages: [{ label: "메인", url: "https://dugraphy.github.io/decoview/index.html" }, { label: "스타일가이드", url: "https://dugraphy.github.io/decoview/styleguied.html" }] },
-    { title: "야놀자", img: "img/yanolja.jpg", pages: [{ label: "메인", url: "https://dugraphy.github.io/yanolja/index.html" }, { label: "스타일가이드", url: "https://dugraphy.github.io/yanolja/styleguied.html" }] },
-    { title: "CJ 제일제당", img: "img/cjchiljedang.jpg", pages: [{ label: "메인", url: "https://dugraphy.github.io/cjchiljedang/index.html" }, { label: "스타일가이드", url: "https://dugraphy.github.io/cjchiljedang/styleguied.html" }] }
+    { title: "한국예술종합학교", img: "img/karts.webp", pages: [{ label: "메인", url: "https://dugraphy.github.io/karts/index.html" }, { label: "스타일가이드", url: "https://dugraphy.github.io/karts/styleguied.html" }] },
+    { title: "데코뷰", img: "img/decoview.webp", pages: [{ label: "메인", url: "https://dugraphy.github.io/decoview/index.html" }, { label: "스타일가이드", url: "https://dugraphy.github.io/decoview/styleguied.html" }] },
+    { title: "야놀자", img: "img/yanolja.webp", pages: [{ label: "메인", url: "https://dugraphy.github.io/yanolja/index.html" }, { label: "스타일가이드", url: "https://dugraphy.github.io/yanolja/styleguied.html" }] },
+    { title: "CJ 제일제당", img: "img/cjchiljedang.webp", pages: [{ label: "메인", url: "https://dugraphy.github.io/cjchiljedang/index.html" }, { label: "스타일가이드", url: "https://dugraphy.github.io/cjchiljedang/styleguied.html" }] }
   ],
 
   // 포스터·카드뉴스: 작은 썸네일은 img/design, 크게 볼 때는 기존 포트폴리오 저장소의 원본을 사용
@@ -376,9 +376,9 @@ CONFIG.refs.forEach(r => { r.full = r.pages[0].url.replace(/\.html$/, ".jpg"); }
   const base = CONFIG.designBase;
   const sets = {
     poster: Array.from({ length: CONFIG.posterCount }, (_, i) => ({
-      title: `포스터 ${i + 1}`, thumb: `img/design/poster/${pad(i + 1)}.jpg`, full: [`${base}poster/poster_${i + 1}.jpg`] })),
+      title: `포스터 ${i + 1}`, thumb: `img/design/poster/${pad(i + 1)}.webp`, full: [`${base}poster/poster_${i + 1}.jpg`] })),
     sns: Array.from({ length: CONFIG.snsCount }, (_, i) => ({
-      title: `카드뉴스 ${i + 1}`, thumb: `img/design/sns/${pad(i + 1)}_1.jpg`, full: [1, 2, 3].map(k => `${base}sns/${pad(i + 1)}/0${k}.jpg`) })),
+      title: `카드뉴스 ${i + 1}`, thumb: `img/design/sns/${pad(i + 1)}_1.webp`, full: [1, 2, 3].map(k => `${base}sns/${pad(i + 1)}/0${k}.jpg`) })),
     ref: CONFIG.refs.map(r => ({ title: r.title, stats: r.stats, thumb: r.img, full: [r.full] }))
   };
   const tabs = $("#design-tabs"), grid = $("#design-grid"), lb = $("#lightbox"), body = $("#lb-body");
