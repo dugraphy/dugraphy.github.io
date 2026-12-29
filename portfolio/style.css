@@ -888,3 +888,7 @@ dialog{overscroll-behavior:contain}
 .theme-band{position:fixed;inset:0;background:var(--brand);pointer-events:none;view-transition-name:band}
 ::view-transition-group(band),::view-transition-old(band),::view-transition-new(band){animation:none;mix-blend-mode:normal}
 ::view-transition-old(band){display:none}
+
+/* 팝업 정보 줄: 작업 툴 태그는 항상 두 번째 줄, 사이트 바로가기는 첫 줄 오른쪽 */
+.in-modal .v-info .v-links{order:2}
+.in-modal .v-info .tags{order:3;flex-basis:100%}
